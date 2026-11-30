@@ -590,6 +590,10 @@ function renderViewerInfo(item){
     panel.append(frame,key);
   }
   const facts=node("div","shot-facts");
+  if(item.kind==="viper"){
+    if(shot.crouch===true)facts.append(node("span",null,"앉기"));
+    if(shot.jump===true)facts.append(node("span",null,"점프샷"));
+  }
   if(item.kind==="molly"){
     if(typeof shot.crouch==="boolean")facts.append(node("span",null,shot.crouch?"앉기 O":"앉기 X"));
     if(shot.jump===true)facts.append(node("span",null,"점프 O"));

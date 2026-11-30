@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-11-30",
   "lineups": [
     {
       "id": "bind-a-molly-01",
@@ -581,6 +581,135 @@
       "filename": "A 메인에서 장막.mp4",
       "video": "바이퍼 라인업 영상파일/로터스/공격 A 라인업/장막/A 메인에서 장막.mp4",
       "addedAt": "2026-11-27"
+    },
+    {
+      "id": "sunset-atk-viper-01",
+      "kind": "viper",
+      "map": "선셋",
+      "side": "atk",
+      "site": "A",
+      "group": "장막",
+      "title": "중앙타일에서 A 사이트 장막",
+      "region": "중앙타일에서 A 사이트 장막",
+      "filename": "중앙타일에서 A 사이트 장막.mp4",
+      "video": "바이퍼 라인업 영상파일/선셋/공격/A사이트/중앙타일에서 A 사이트 장막.mp4",
+      "addedAt": "2026-11-30"
+    },
+    {
+      "id": "sunset-atk-viper-02",
+      "kind": "viper",
+      "map": "선셋",
+      "side": "atk",
+      "site": "A",
+      "group": "장막",
+      "title": "중앙타일에서 A 사이트 짧게 먹는 장막",
+      "region": "중앙타일에서 A 사이트 짧게 먹는 장막",
+      "filename": "중앙타일에서 A 사이트 짧게 먹는 장막.mp4",
+      "video": "바이퍼 라인업 영상파일/선셋/공격/A사이트/중앙타일에서 A 사이트 짧게 먹는 장막.mp4",
+      "addedAt": "2026-11-30"
+    },
+    {
+      "id": "sunset-atk-viper-03",
+      "kind": "viper",
+      "map": "선셋",
+      "side": "atk",
+      "site": "B",
+      "group": "연막",
+      "title": "공격 스폰장소에서 마켓 연막",
+      "region": "공격 스폰장소에서 마켓 연막",
+      "filename": "공격 스폰장소에서 마켓 연막 ( 점프 샷 ).mp4",
+      "video": "바이퍼 라인업 영상파일/선셋/공격/B사이트/연막/공격 스폰장소에서 마켓 연막 ( 점프 샷 ).mp4",
+      "addedAt": "2026-11-30",
+      "shot": {
+        "jump": true
+      }
+    },
+    {
+      "id": "sunset-atk-viper-04",
+      "kind": "viper",
+      "map": "선셋",
+      "side": "atk",
+      "site": "B",
+      "group": "연막",
+      "title": "공격 스폰장소에서 백사 연막",
+      "region": "공격 스폰장소에서 백사 연막",
+      "filename": "공격 스폰장소에서 백사 연막 ( 점프 샷 ).mp4",
+      "video": "바이퍼 라인업 영상파일/선셋/공격/B사이트/연막/공격 스폰장소에서 백사 연막 ( 점프 샷 ).mp4",
+      "addedAt": "2026-11-30",
+      "shot": {
+        "jump": true
+      }
+    },
+    {
+      "id": "sunset-atk-viper-05",
+      "kind": "viper",
+      "map": "선셋",
+      "side": "atk",
+      "site": "B",
+      "group": "연막",
+      "title": "중앙하단부에서 보바연막",
+      "region": "중앙하단부에서 보바연막",
+      "filename": "중앙하단부에서 보바연막 ( 점프 샷 ).mp4",
+      "video": "바이퍼 라인업 영상파일/선셋/공격/B사이트/연막/중앙하단부에서 보바연막 ( 점프 샷 ).mp4",
+      "addedAt": "2026-11-30",
+      "shot": {
+        "jump": true
+      }
+    },
+    {
+      "id": "sunset-atk-viper-06",
+      "kind": "viper",
+      "map": "선셋",
+      "side": "atk",
+      "site": "B",
+      "group": "장막",
+      "title": "B사이트 짧게먹기 장막",
+      "region": "B사이트 짧게먹기 장막",
+      "filename": "B사이트 짧게먹기 장막 ( 앉기 ).mp4",
+      "video": "바이퍼 라인업 영상파일/선셋/공격/B사이트/장막/B사이트 짧게먹기 장막 ( 앉기 ).mp4",
+      "addedAt": "2026-11-30",
+      "shot": {
+        "crouch": true
+      }
+    },
+    {
+      "id": "sunset-def-viper-07",
+      "kind": "viper",
+      "map": "선셋",
+      "side": "def",
+      "site": "A",
+      "group": "연막",
+      "title": "A메인 원웨이 연막",
+      "region": "A메인 원웨이 연막",
+      "filename": "A메인 원웨이 연막.mp4",
+      "video": "바이퍼 라인업 영상파일/선셋/수비/A사이트/연막/A메인 원웨이 연막.mp4",
+      "addedAt": "2026-11-30"
+    },
+    {
+      "id": "sunset-def-viper-08",
+      "kind": "viper",
+      "map": "선셋",
+      "side": "def",
+      "site": "A",
+      "group": "장막",
+      "title": "A터널에서 A사이트 전체장막",
+      "region": "A터널에서 A사이트 전체장막",
+      "filename": "A터널에서 A사이트 전체장막.mp4",
+      "video": "바이퍼 라인업 영상파일/선셋/수비/A사이트/장막/A터널에서 A사이트 전체장막.mp4",
+      "addedAt": "2026-11-30"
+    },
+    {
+      "id": "sunset-def-viper-09",
+      "kind": "viper",
+      "map": "선셋",
+      "side": "def",
+      "site": "A·B 공통",
+      "fullVideo": true,
+      "title": "A장막, B연막 라인업",
+      "region": "A장막, B연막 라인업",
+      "filename": "A장막, B연막 라인업.mp4",
+      "video": "바이퍼 라인업 영상파일/선셋/수비/A장막, B연막 라인업.mp4",
+      "addedAt": "2026-11-30"
     }
   ]
 }
