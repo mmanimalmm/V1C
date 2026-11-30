@@ -227,6 +227,13 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 .cat-name .new-tag{margin-left:8px;vertical-align:3px}
 .mapbtn{display:inline-flex;align-items:center;gap:7px}
 .mapbtn .new-tag{font-size:9px;padding:2px 5px}
+#recentStage{margin:0 0 24px}#recentTitle{font-size:16px;margin:0 0 8px}
+#recentItems{display:flex;flex-wrap:wrap;gap:8px}
+#recentItems button{height:auto;padding:8px 12px;text-align:left;white-space:normal}
+#recentItems small{display:block;color:var(--muted)}
+#videoStage .stage-header{flex-wrap:wrap}
+#shareStatus{margin-inline-start:8px}
+#sideStage .choice{min-height:46px}
 </style>
 </head>
 <body data-kind="ghost">
@@ -246,7 +253,10 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
   <section class="hero">
     <div class="eyebrow">LINEUP ARCHIVE / 이젠 나도 각폭러?</div>
     <h1>원하는 각을,<br><em>필요한 순간에.</em></h1>
-    <p>카테고리를 고르고, 맵 → 공격·수비 → 사이트 순서로 선택하세요. 해당 지역의 영상 썸네일을 누르면 바로 크게 재생됩니다.</p>
+    <p>카테고리와 맵을 고르면 영상이 보여요. 공격·수비와 사이트로 원하는 각을 좁혀보세요.</p>
+  </section>
+  <section id="recentStage" aria-labelledby="recentTitle" hidden>
+    <h2 id="recentTitle">최근 본 라인업</h2><div id="recentItems"></div>
   </section>
   <section class="category-grid" role="group" aria-label="라인업 유형">
     <button class="category" type="button" data-kind="ghost" aria-pressed="true">
@@ -323,6 +333,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
       <div class="stage-header video-heading">
         <span class="step-num" id="videoStep">04</span>
         <div><h2 id="videoTitle">영상 라인업</h2><p id="selectionTrail"></p></div>
+        <button type="button" class="round" id="clearFilters" hidden>맵 전체 보기</button>
         <span class="video-total" id="videoTotal" aria-live="polite"></span>
       </div>
       <div class="thumb-grid" id="results"></div>
@@ -340,7 +351,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
     <div class="modalmedia" id="viewerMedia"></div>
     <aside class="viewer-info" id="viewerInfo" aria-label="라인업 정보"></aside>
   </div>
-  <div class="modalbody"><p id="viewerNote"></p><a class="external" id="viewerLink" target="_blank" rel="noopener noreferrer" hidden>원본 링크 열기 ↗</a></div>
+  <div class="modalbody"><button type="button" id="copyLineup" class="round">이 라인업 링크 복사</button><span id="shareStatus" role="status"></span><p id="viewerNote"></p><a class="external" id="viewerLink" target="_blank" rel="noopener noreferrer" hidden>원본 링크 열기 ↗</a></div>
 </dialog>
 <script>
 (function(){
@@ -604,7 +615,41 @@ function renderViewerInfo(item){
   }
   panel.append(facts);
 }
+const recentKey="v1c-recent-lineups";
+let recentIds=[];
+try{
+  const saved=JSON.parse(localStorage.getItem(recentKey)||"[]");
+  if(Array.isArray(saved))recentIds=saved.filter(id=>typeof id==="string").slice(0,3);
+}catch{}
+function selectContext(item){
+  resetAfter("kind");
+  Object.assign(state,{kind:item.kind,map:item.map,side:item.side,site:item.site});
+  render();
+}
+function renderRecent(){
+  const box=$("recentItems");box.replaceChildren();
+  for(const id of recentIds){
+    const item=state.lineups.find(x=>x.id===id);
+    if(!item)continue;
+    const b=node("button","round",item.title||item.region);
+    b.type="button";
+    b.append(node("small",null,[item.map,SIDE[item.side],siteLabel(item.site)].join(" · ")));
+    b.onclick=()=>{selectContext(item);openViewer(item)};
+    box.append(b);
+  }
+  $("recentStage").hidden=!box.childElementCount;
+}
 function openViewer(item){
+  $("copyLineup").hidden=!item.id;
+  $("shareStatus").textContent="";
+  if(item.id){
+    recentIds=[item.id,...recentIds.filter(id=>id!==item.id)].slice(0,3);
+    try{localStorage.setItem(recentKey,JSON.stringify(recentIds))}catch{}
+    renderRecent();
+    const url=new URL(location.href);
+    url.searchParams.set("lineup",item.id);
+    history.replaceState(null,"",url);
+  }
   renderViewerInfo(item);
   const media=$("viewerMedia");media.replaceChildren();
   const src=sourceOf(item);
@@ -662,13 +707,19 @@ function renderVideos(){
   const viper=state.kind==="viper"&&!!state.site&&atSite().length>0;
   $("viperStage").hidden=!viper;
   if(viper)renderViperChoices(atSite());
-  const ready=!!state.site&&(!viper||!!state.viperGroup)&&(!molly||(!!state.plant&&!!state.throwFrom));
-  $("videoStage").hidden=!ready;
-  $("videoStep").textContent=molly?"06":viper?"05":"04";
-  if(!ready)return;
-  $("selectionTrail").textContent=[CATS[state.kind].label,state.map,SIDE[state.side],siteLabel(state.site),...(molly?[state.plant,state.throwFrom]:viper?[state.viperGroup]:[])].join("  /  ");
-  const list=viper?atSite().filter(item=>!item.fullVideo&&(item.group||"기타")===state.viperGroup):molly?atThrow():atSite();$("videoTotal").textContent=count(list);
+  $("videoStage").hidden=!state.map;
   const root=$("results");root.replaceChildren();
+  if(!state.map)return;
+  const list=byMap().filter(item=>
+    (!state.side||item.side===state.side)&&(!state.site||item.site===state.site)&&
+    (!molly||!state.plant||fieldsOf(item).plant===state.plant)&&
+    (!molly||!state.throwFrom||fieldsOf(item).throwFrom===state.throwFrom)&&
+    (!viper||!state.viperGroup||(!item.fullVideo&&(item.group||"기타")===state.viperGroup))
+  );
+  $("videoStep").hidden=true;
+  $("clearFilters").hidden=!state.side;
+  $("selectionTrail").textContent=[CATS[state.kind].label,state.map,SIDE[state.side],state.site&&siteLabel(state.site),state.plant,state.throwFrom,state.viperGroup].filter(Boolean).join(" / ");
+  $("videoTotal").textContent=count(list);
   if(state.loading||state.error||!list.length){
     const empty=node("div","empty");
     empty.append(node("div","symbol",state.error?"!":"▷"));
@@ -684,6 +735,7 @@ function renderVideos(){
     picture.append(node("span","play-pill",pending?"…":"▶"));
     const meta=node("div","thumb-meta");
     meta.append(node("h3",null,item.title||item.region||"지역명 미등록"));
+    meta.append(node("small",null,SIDE[item.side]+" · "+siteLabel(item.site)));
     if(pending)meta.append(node("p","pending-notice","영상 파일 연결 대기"));
     else if(item.region&&item.title&&item.title!==item.region)meta.append(node("p",null,item.region));
     b.append(picture,meta);b.addEventListener("click",()=>openViewer(item));root.append(b);
@@ -699,9 +751,18 @@ document.querySelectorAll("button[data-kind]").forEach(b=>b.addEventListener("cl
 document.querySelectorAll("[data-side]").forEach(b=>b.addEventListener("click",()=>{
   if(state.side!==b.dataset.side){state.side=b.dataset.side;resetAfter("side");render()}
 }));
+$("clearFilters").onclick=()=>{resetAfter("map");render()};
+$("copyLineup").onclick=async()=>{
+  const url=new URL(location.pathname,location.origin);
+  url.searchParams.set("lineup",new URL(location.href).searchParams.get("lineup"));
+  try{await navigator.clipboard.writeText(url.href);$("shareStatus").textContent="링크를 복사했어요."}
+  catch{window.prompt("이 라인업 링크를 복사하세요.",url.href)}
+};
 $("closeViewer").addEventListener("click",()=>$("viewer").close());
 $("viewer").addEventListener("click",e=>{if(e.target===$("viewer"))$("viewer").close()});
 $("viewer").addEventListener("close",()=>{
+  const url=new URL(location.href);
+  url.searchParams.delete("lineup");history.replaceState(null,"",url);
   const media=$("viewerMedia"),v=media.querySelector("video");
   if(v){v.pause();v.removeAttribute("src");v.load()}
   media.replaceChildren();
@@ -759,7 +820,10 @@ fetch("data/lineups.json?t="+Date.now(),{cache:"no-store"})
   .then(data=>{
     if(!data||!Array.isArray(data.lineups))throw Error("라인업 데이터 구조 오류");
     state.lineups=data.lineups.filter(x=>x&&CATS[x.kind]&&typeof x.map==="string"&&["atk","def"].includes(x.side)&&typeof x.site==="string");
-    state.loading=false;render();
+    state.loading=false;render();renderRecent();
+    const id=new URL(location.href).searchParams.get("lineup");
+    const shared=id&&state.lineups.find(item=>item.id===id);
+    if(shared){selectContext(shared);openViewer(shared)}
   })
   .catch(error=>{state.loading=false;state.error=true;console.error("V1C 로딩 오류:",error);render()});
 })();
