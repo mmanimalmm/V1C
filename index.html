@@ -234,6 +234,20 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 #videoStage .stage-header{flex-wrap:wrap}
 #shareStatus{margin-inline-start:8px}
 #sideStage .choice{min-height:46px}
+/* Illustrated selectors */
+.category-grid .category{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;isolation:isolate;position:relative;overflow:hidden;min-height:150px;padding:14px;color:white;background:linear-gradient(140deg,#243842,#101722)}
+.category-grid .category[aria-pressed="true"],.maplist .mapbtn[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
+.category-grid .category:focus-visible,.maplist .mapbtn:focus-visible{outline:3px solid #63c9ff;outline-offset:3px}
+.agent-face{position:absolute;right:0;top:0;width:100%;height:100%;object-fit:contain;object-position:80% 20%;z-index:-2}
+.category-grid .category::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#10151ef5,transparent 78%)}
+.category-grid .cat-count{position:absolute;top:8px;right:8px;color:white;background:#111a24cf;border-radius:6px;padding:1px 6px}
+.category-grid .cat-name{margin:0;color:white}.category-grid .cat-desc{margin:0;color:#e0e7eb}
+.maplist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+.maplist .mapbtn{position:relative;isolation:isolate;overflow:hidden;min-height:78px;align-items:flex-end;justify-content:flex-start;padding:10px;color:white;background:#293842;text-shadow:0 1px 3px #000}
+.map-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.maplist .mapbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 10%,#091018e8);z-index:-1}
+.maplist .new-tag{position:absolute;top:6px;right:6px;text-shadow:none}
+@media(max-width:600px){.category-grid .category{min-height:110px}.maplist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body data-kind="ghost">
@@ -253,31 +267,36 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
   <section class="hero">
     <div class="eyebrow">LINEUP ARCHIVE / 이젠 나도 각폭러?</div>
     <h1>원하는 각을,<br><em>필요한 순간에.</em></h1>
-    <p>카테고리와 맵을 고르면 영상이 보여요. 공격·수비와 사이트로 원하는 각을 좁혀보세요.</p>
+    <p>요원과 맵을 고르면 영상이 보여요. 공격·수비와 사이트로 원하는 각을 좁혀보세요.</p>
   </section>
   <section id="recentStage" aria-labelledby="recentTitle" hidden>
     <h2 id="recentTitle">최근 본 라인업</h2><div id="recentItems"></div>
   </section>
-  <section class="category-grid" role="group" aria-label="라인업 유형">
+  <section class="category-grid" role="group" aria-label="요원 선택">
     <button class="category" type="button" data-kind="ghost" aria-pressed="true">
-      <div class="cat-top"><span class="cat-icon" aria-hidden="true">👁</span><span class="cat-count" data-count="ghost">0개</span></div>
-      <div class="cat-name">각귀체</div><div class="cat-desc">페이드 귀체 위치와 활용</div>
+      <img class="agent-face" src="media/selection/ghost.webp" alt="">
+      <span class="cat-count" data-count="ghost">0개</span>
+      <span class="cat-name">페이드</span><span class="cat-desc">각귀체</span>
     </button>
     <button class="category" type="button" data-kind="molly" aria-pressed="false">
-      <div class="cat-top"><span class="cat-icon" aria-hidden="true">🔥</span><span class="cat-count" data-count="molly">0개</span></div>
-      <div class="cat-name">각불</div><div class="cat-desc">화염 스킬 라인업</div>
+      <img class="agent-face" src="media/selection/molly.webp" alt="">
+      <span class="cat-count" data-count="molly">0개</span>
+      <span class="cat-name">브림스톤</span><span class="cat-desc">각불</span>
     </button>
     <button class="category" type="button" data-kind="recon" aria-pressed="false">
-      <div class="cat-top"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" focusable="false"><path fill="#80d9ff" d="m25 3-3 10-2.5-3L9 20.5 7.5 19 18 8.5l-3-2z"/><path fill="#53a7d6" d="m9 14 1 4-4 4-2-1 1-4zm5 5-4 5-5 1 1-4 4-4z"/></svg></span><span class="cat-count" data-count="recon">0개</span></div>
-      <div class="cat-name">각리콘</div><div class="cat-desc">소바 정찰 화살 위치와 활용</div>
+      <img class="agent-face" src="media/selection/recon.webp" alt="">
+      <span class="cat-count" data-count="recon">0개</span>
+      <span class="cat-name">소바</span><span class="cat-desc">각리콘</span>
     </button>
     <button class="category" type="button" data-kind="cypher" aria-pressed="false">
-      <div class="cat-top"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" focusable="false"><g stroke="#8ca9ba" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M3 14v9m0-3h6l4-6"/></g><g transform="rotate(17 16 10)"><path fill="#cee2e8" d="M5 5h20l-2 4H6z"/><path fill="#849cab" d="M7 10h14v5H9z"/><path fill="#354957" d="M20 9h4v6h-4z"/><circle cx="22" cy="12" r="1.4" fill="#68dafa"/></g></svg></span><span class="cat-count" data-count="cypher">0개</span></div>
-      <div class="cat-name">사이퍼 라인업</div><div class="cat-desc">사이퍼 트랩과 장비 배치</div>
+      <img class="agent-face" src="media/selection/cypher.webp" alt="">
+      <span class="cat-count" data-count="cypher">0개</span>
+      <span class="cat-name">사이퍼</span><span class="cat-desc">라인업</span>
     </button>
     <button class="category" type="button" data-kind="viper" aria-pressed="false">
-      <div class="cat-top"><span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" focusable="false"><path fill="#93b8a1" d="M10 2h8v3h-8z"/><path d="M11 6v5l-6 9q-2 4 2 4h14q4 0 2-4l-6-9V6z" fill="#213c34" stroke="#9edf97" stroke-width="1.5"/><path d="m9 16-3 5q-.6 1.5 1.5 1.5h13q2 0 1-1.5l-3-5q-3 2-5 0t-4.5 0" fill="#78df56"/><circle cx="13" cy="13" r="1" fill="#9bea76"/><circle cx="16" cy="19" r="1" fill="#32653b"/></svg></span><span class="cat-count" data-count="viper">0개</span></div>
-      <div class="cat-name">바이퍼 라인업</div><div class="cat-desc">장막 · 연막 · 뱀이빨</div>
+      <img class="agent-face" src="media/selection/viper.webp" alt="">
+      <span class="cat-count" data-count="viper">0개</span>
+      <span class="cat-name">바이퍼</span><span class="cat-desc">라인업</span>
     </button>
   </section>
 
@@ -469,7 +488,10 @@ function renderMaps(){
     section.append(heading);
     const list=node("div","maplist");list.setAttribute("role","group");list.setAttribute("aria-label",title);
     maps.forEach(map=>{
-      const b=node("button","mapbtn",map);
+      const b=node("button","mapbtn");
+      const scene=node("img","map-scene");
+      scene.alt="";scene.loading="lazy";scene.src="media/selection/"+MINIMAPS[map]+".webp";
+      b.append(scene,node("span","map-name",map));
       b.type="button";b.setAttribute("aria-pressed",String(state.map===map));
       if(competitive)b.classList.add("rotation-map");
       if(byKind().some(item=>item.map===map&&isNewVideo(item)))b.append(newTag());
