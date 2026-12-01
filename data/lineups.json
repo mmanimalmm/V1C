@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "lineups": [
     {
       "id": "bind-a-molly-01",
@@ -710,6 +710,123 @@
       "filename": "A장막, B연막 라인업.mp4",
       "video": "바이퍼 라인업 영상파일/선셋/수비/A장막, B연막 라인업.mp4",
       "addedAt": "2026-11-30"
+    },
+    {
+      "id": "bind-atk-a-viper-01",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "atk",
+      "site": "A",
+      "group": "연막",
+      "title": "A로비박스에서 헤븐 연막",
+      "region": "A로비박스에서 헤븐 연막",
+      "filename": "A로비박스에서 헤븐 연막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/A로비박스에서 헤븐 연막.mp4",
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "bind-atk-a-viper-02",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "atk",
+      "site": "A",
+      "group": "장막",
+      "title": "A로비에서 욕탕 장막",
+      "region": "A로비에서 욕탕 장막",
+      "filename": "A로비에서 욕탕 장막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/A로비에서 욕탕 장막.mp4",
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "bind-atk-b-viper-03",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "atk",
+      "site": "B",
+      "group": "장막",
+      "title": "A은신처에서 B사이트 장막",
+      "region": "A은신처에서 B사이트 장막",
+      "filename": "A은신처에서 B사이트 장막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/공격/B사이트/장막/A은신처에서 B사이트 장막.mp4",
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "bind-atk-b-viper-04",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "atk",
+      "site": "B",
+      "group": "장막",
+      "title": "B롱에서 B사이트 장막",
+      "region": "B롱에서 B사이트 장막",
+      "filename": "B롱에서 B사이트 장막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/공격/B사이트/장막/B롱에서 B사이트 장막.mp4",
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "bind-def-a-viper-05",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "def",
+      "site": "A",
+      "group": "연막",
+      "title": "욕탕 원웨이 연막",
+      "region": "욕탕 원웨이 연막",
+      "filename": "욕탕원웨이 연막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/수비/A사이트/연막/욕탕원웨이 연막.mp4",
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "bind-def-a-viper-06",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "def",
+      "site": "A",
+      "group": "장막",
+      "title": "A사이트에서 B윈도우, 롱 장막",
+      "region": "A사이트에서 B윈도우, 롱 장막",
+      "filename": "A사이트에서 B윈도우,롱장막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/수비/A사이트/장막/A사이트에서 B윈도우,롱장막.mp4",
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "bind-def-b-viper-07",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "def",
+      "site": "B",
+      "group": "연막",
+      "title": "B롱 원웨이 연막",
+      "region": "B롱 원웨이 연막",
+      "filename": "B롱 원웨이 연막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/수비/B사이트/연막/B롱 원웨이 연막.mp4",
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "bind-def-b-viper-08",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "def",
+      "site": "B",
+      "group": "장막",
+      "title": "B롱에서 B롱, A욕탕 장막",
+      "region": "B롱에서 B롱, A욕탕 장막",
+      "filename": "B롱에서 B롱,A욕탕 장막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/수비/B사이트/장막/B롱에서 B롱,A욕탕 장막.mp4",
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "bind-def-b-viper-09",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "def",
+      "site": "B",
+      "group": "장막",
+      "title": "B사이트에서 B윈도우, A메인 장막",
+      "region": "B사이트에서 B윈도우, A메인 장막",
+      "filename": "B사이트에서 B윈도우, A 메인 장막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/수비/B사이트/장막/B사이트에서 B윈도우, A 메인 장막.mp4",
+      "addedAt": "2026-12-01"
     }
   ]
 }
