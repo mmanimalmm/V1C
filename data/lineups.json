@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "lineups": [
     {
       "id": "bind-a-molly-01",
@@ -827,6 +827,72 @@
       "filename": "B사이트에서 B윈도우, A 메인 장막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/수비/B사이트/장막/B사이트에서 B윈도우, A 메인 장막.mp4",
       "addedAt": "2026-12-01"
+    },
+    {
+      "id": "abyss-atk-b-recon-01",
+      "kind": "recon",
+      "map": "어비스",
+      "side": "atk",
+      "site": "B",
+      "title": "B메인에서 B사이트 리콘",
+      "region": "B메인에서 B사이트 리콘",
+      "filename": "B메인에서 B사이트리콘.mp4",
+      "video": "각리콘영상파일/어비스_각리콘/공격/B사이트/B메인에서 B사이트리콘.mp4",
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "abyss-def-a-recon-01",
+      "kind": "recon",
+      "map": "어비스",
+      "side": "def",
+      "site": "A",
+      "title": "A사이트에서 A메인 리콘",
+      "region": "A사이트에서 A메인 리콘",
+      "filename": "A사이트에서 A메인 리콘.mp4",
+      "video": "각리콘영상파일/어비스_각리콘/수비/A사이트/A사이트에서 A메인 리콘.mp4",
+      "addedAt": "2026-12-02"
+    },
+    {
+      "id": "abyss-def-a-recon-02",
+      "kind": "recon",
+      "map": "어비스",
+      "side": "def",
+      "site": "A",
+      "title": "A헤븐에서 A궁포 견제 리콘",
+      "region": "A헤븐에서 A궁포 견제 리콘",
+      "filename": "A헤븐에서 A궁포 견제 리콘 (1바운스).mp4",
+      "video": "각리콘영상파일/어비스_각리콘/수비/A사이트/A헤븐에서 A궁포 견제 리콘 (1바운스).mp4",
+      "addedAt": "2026-12-02",
+      "shot": {
+        "bounces": 1
+      }
+    },
+    {
+      "id": "abyss-def-a-recon-03",
+      "kind": "recon",
+      "map": "어비스",
+      "side": "def",
+      "site": "A",
+      "title": "A헤븐에서 A사이트 카운터 리콘",
+      "region": "A헤븐에서 A사이트 카운터 리콘",
+      "filename": "A헤븐에서 A사이트 카운터 리콘(2바운스).mp4",
+      "video": "각리콘영상파일/어비스_각리콘/수비/A사이트/A헤븐에서 A사이트 카운터 리콘(2바운스).mp4",
+      "addedAt": "2026-12-02",
+      "shot": {
+        "bounces": 2
+      }
+    },
+    {
+      "id": "abyss-def-b-recon-01",
+      "kind": "recon",
+      "map": "어비스",
+      "side": "def",
+      "site": "B",
+      "title": "A사이트에서 B카운터 리콘",
+      "region": "A사이트에서 B카운터 리콘",
+      "filename": "A사이트에서 B카운터리콘.mp4",
+      "video": "각리콘영상파일/어비스_각리콘/수비/B사이트/A사이트에서 B카운터리콘.mp4",
+      "addedAt": "2026-12-02"
     }
   ]
 }
