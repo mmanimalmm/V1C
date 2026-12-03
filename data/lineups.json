@@ -895,19 +895,6 @@
       "addedAt": "2026-12-02"
     },
     {
-      "id": "lotus-def-a-viper-rubble",
-      "kind": "viper",
-      "map": "로터스",
-      "side": "def",
-      "site": "A",
-      "directPlay": true,
-      "title": "잔해세게먹기",
-      "region": "잔해세게먹기",
-      "filename": "잔해 세게먹기.mp4",
-      "video": "바이퍼 라인업 영상파일/로터스/수비 A/잔해 세게먹기.mp4",
-      "addedAt": "2026-12-03"
-    },
-    {
       "id": "bind-atk-a-viper-10",
       "kind": "viper",
       "map": "바인드",
