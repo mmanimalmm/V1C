@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "lineups": [
     {
       "id": "bind-a-molly-01",
@@ -721,7 +721,7 @@
       "title": "A로비박스에서 헤븐 연막",
       "region": "A로비박스에서 헤븐 연막",
       "filename": "A로비박스에서 헤븐 연막.mp4",
-      "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/A로비박스에서 헤븐 연막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/연막/A로비박스에서 헤븐 연막.mp4",
       "addedAt": "2026-12-01"
     },
     {
@@ -734,7 +734,7 @@
       "title": "A로비에서 욕탕 장막",
       "region": "A로비에서 욕탕 장막",
       "filename": "A로비에서 욕탕 장막.mp4",
-      "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/A로비에서 욕탕 장막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/장막/A로비에서 욕탕 장막.mp4",
       "addedAt": "2026-12-01"
     },
     {
@@ -893,6 +893,97 @@
       "filename": "A사이트에서 B카운터리콘.mp4",
       "video": "각리콘영상파일/어비스_각리콘/수비/B사이트/A사이트에서 B카운터리콘.mp4",
       "addedAt": "2026-12-02"
+    },
+    {
+      "id": "lotus-def-a-viper-rubble",
+      "kind": "viper",
+      "map": "로터스",
+      "side": "def",
+      "site": "A",
+      "directPlay": true,
+      "title": "잔해세게먹기",
+      "region": "잔해세게먹기",
+      "filename": "잔해 세게먹기.mp4",
+      "video": "바이퍼 라인업 영상파일/로터스/수비 A/잔해 세게먹기.mp4",
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "bind-atk-a-viper-10",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "atk",
+      "site": "A",
+      "group": "연막",
+      "title": "A숏에서 헤븐 연막",
+      "region": "A숏에서 헤븐 연막",
+      "filename": "A숏에서 헤븐 연막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/연막/A숏에서 헤븐 연막.mp4",
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "bind-atk-a-viper-11",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "atk",
+      "site": "A",
+      "group": "장막",
+      "title": "A숏에서 사이트 장막",
+      "region": "A숏에서 사이트 장막",
+      "filename": "A숏에서 사이트장막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/장막/A숏에서 사이트장막.mp4",
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "bind-atk-b-viper-12",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "atk",
+      "site": "B",
+      "fullVideo": true,
+      "title": "B사이트 공격 라인업 영상",
+      "region": "B사이트 공격 라인업 영상",
+      "filename": "B사이트 공격 라인업 영상.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/공격/B사이트/B사이트 공격 라인업 영상.mp4",
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "bind-atk-b-viper-13",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "atk",
+      "site": "B",
+      "group": "연막",
+      "title": "B숏 안쪽에서 CT 연막",
+      "region": "B숏 안쪽에서 CT 연막",
+      "filename": "B숏안쪽에서 CT연막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/공격/B사이트/연막/B숏안쪽에서 CT연막.mp4",
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "bind-atk-b-viper-14",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "atk",
+      "site": "B",
+      "group": "연막",
+      "title": "B숏에서 CT 연막",
+      "region": "B숏에서 CT 연막",
+      "filename": "B숏에서 CT연막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/공격/B사이트/연막/B숏에서 CT연막.mp4",
+      "addedAt": "2026-12-03"
+    },
+    {
+      "id": "bind-atk-b-viper-15",
+      "kind": "viper",
+      "map": "바인드",
+      "side": "atk",
+      "site": "B",
+      "group": "장막",
+      "title": "B숏에서 ㄱ자, B롱 장막",
+      "region": "B숏에서 ㄱ자, B롱 장막",
+      "filename": "B숏에서 ㄱ자, B롱장막.mp4",
+      "video": "바이퍼 라인업 영상파일/바인드/공격/B사이트/장막/B숏에서 ㄱ자, B롱장막.mp4",
+      "addedAt": "2026-12-03"
     }
   ]
 }

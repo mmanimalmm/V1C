@@ -706,15 +706,15 @@ function renderViperChoices(items){
   const box=$("viperChoices");
   box.replaceChildren();
   const full=items.filter(item=>item.fullVideo);
-  for(const item of full){
-    const label=full.length===1?"라인업 풀영상":item.title;
+  for(const item of items.filter(item=>item.fullVideo||item.directPlay)){
+    const label=item.fullVideo&&full.length===1?"라인업 풀영상":item.title;
     const button=node("button","choice site-choice",label);
     button.type="button";
     button.setAttribute("aria-haspopup","dialog");
     button.addEventListener("click",()=>openViewer(item));
     box.append(button);
   }
-  const clips=items.filter(item=>!item.fullVideo);
+  const clips=items.filter(item=>!item.fullVideo&&!item.directPlay);
   for(const group of new Set(clips.map(item=>item.group||"기타"))){
     const button=node("button","choice site-choice");
     button.type="button";
@@ -736,7 +736,7 @@ function renderVideos(){
     (!state.side||item.side===state.side)&&(!state.site||item.site===state.site)&&
     (!molly||!state.plant||fieldsOf(item).plant===state.plant)&&
     (!molly||!state.throwFrom||fieldsOf(item).throwFrom===state.throwFrom)&&
-    (!viper||!state.viperGroup||(!item.fullVideo&&(item.group||"기타")===state.viperGroup))
+    (!viper||!state.viperGroup||(!item.fullVideo&&!item.directPlay&&(item.group||"기타")===state.viperGroup))
   );
   $("videoStep").hidden=true;
   $("clearFilters").hidden=!state.side;
