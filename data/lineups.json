@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-07",
   "lineups": [
     {
       "id": "bind-a-molly-01",
@@ -971,6 +971,18 @@
       "filename": "B숏에서 ㄱ자, B롱장막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/공격/B사이트/장막/B숏에서 ㄱ자, B롱장막.mp4",
       "addedAt": "2026-12-03"
+    },
+    {
+      "id": "corrode-atk-a-fade-courtyard",
+      "kind": "ghost",
+      "map": "코로드",
+      "side": "atk",
+      "site": "A",
+      "title": "A로비에서 A안뜰 귀체",
+      "region": "A안뜰",
+      "filename": "A로비에서 A안뜰귀체.mp4",
+      "video": "각귀체영상파일/코로드/공격/A사이트/A로비에서 A안뜰귀체.mp4",
+      "addedAt": "2026-12-07"
     }
   ]
 }
