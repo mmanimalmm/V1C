@@ -277,8 +277,8 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 #zoneMode{margin-left:auto;flex:none}
 .zone-legend,.zone-heading{display:flex;align-items:center;gap:14px}
 .zone-legend{font-size:12px;color:var(--muted);margin-bottom:12px;flex-wrap:wrap;gap:6px 14px}
-.zone-legend span{font-size:14px;font-weight:800;color:var(--accent)}
-.zone-legend span+span{color:#ff747e}
+.zone-legend>span{font-size:14px;font-weight:800;color:var(--accent)}
+.zone-legend>span+span{color:#ff747e}
 :root[data-theme="light"] .zone-legend span+span{color:#b22e44}
 .zone-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
 .zone-map{position:relative;isolation:isolate;background:#091123;border:1px solid #293b54;border-radius:14px;aspect-ratio:1;align-self:start;overflow:hidden}
@@ -304,6 +304,9 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 #zoneTip small{display:block;color:#c3d4e4}
 #zoneTip video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;margin-top:7px;border-radius:5px}
 .zone-panel{display:flex;flex-direction:column;min-width:0}
+#zoneReset{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:13px}
+#zoneReset span{font-size:20px;line-height:1;color:var(--accent)}
+@media(max-width:600px){#zoneNote:not(:empty){order:1;width:100%}}
 .zone-heading{justify-content:space-between;min-height:42px;margin-bottom:8px}
 #zoneResults{display:grid;align-content:start;gap:6px;overflow:auto;max-height:clamp(350px,44vw,535px)}
 .zone-result{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--stroke);border-radius:10px;padding:11px 12px;font-size:14px;font-weight:700;color:var(--ink);text-align:left}
@@ -397,7 +400,9 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
         <button type="button" class="round" id="zoneMode">목록으로 보기</button>
       </div>
       <div id="zoneView">
-        <div class="zone-legend"><span>● 발사</span><span>◆ 착지</span><small id="zoneNote"></small></div>
+        <div class="zone-legend"><span>● 발사</span><span>◆ 착지</span><small id="zoneNote"></small>
+          <button class="round" type="button" id="zoneReset" aria-label="미니맵 선택 초기화"><span aria-hidden="true">↺</span> 초기화</button>
+        </div>
         <div class="zone-layout">
           <div class="zone-map" id="zoneMap">
             <img src="media/minimaps/haven.png" alt="헤이븐 미니맵 · 위쪽 수비, 아래쪽 공격">
@@ -408,7 +413,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
             <div id="zoneTip" hidden></div>
           </div>
           <div class="zone-panel">
-            <div class="zone-heading"><strong id="zoneSummary" aria-live="polite"></strong><button class="round" type="button" id="zoneReset">전체 보기</button></div>
+            <div class="zone-heading"><strong id="zoneSummary" aria-live="polite"></strong></div>
             <div id="zoneResults"></div>
           </div>
         </div>
@@ -1035,7 +1040,6 @@ function renderZoneMap(items){
     if(matches.length===1&&zone){restore();openViewer(matches[0]);return}
     selected=zone;
     for(const z of zones)z.button.setAttribute("aria-pressed",String(z===zone));
-    $("zoneReset").hidden=!zone;
     $("zoneSummary").textContent=(zone?zone.label+" · ":"지도에 표시된 각불 ")+matches.length+"개";
     results.replaceChildren();
     for(const item of matches){
@@ -1085,6 +1089,9 @@ function renderZoneMap(items){
     };
     buttons.append(button);
   }
+  $("zoneSvg").onclick=event=>{
+    if(!event.target.closest(".zone-area"))choose(null);
+  };
   $("zoneReset").onclick=()=>choose(null);
   choose(null);
 }
