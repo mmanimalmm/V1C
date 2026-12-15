@@ -283,7 +283,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 .zone-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
 .zone-map{position:relative;isolation:isolate;background:#091123;border:1px solid #293b54;border-radius:14px;aspect-ratio:1;align-self:start;overflow:hidden}
 .zone-map img,.zone-map svg{position:absolute;inset:0;width:100%;height:100%}
-.zone-map img{transform:rotate(90deg);opacity:.75}
+.zone-map img{transform:rotate(var(--map-angle,90deg));opacity:.75}
 .zone-map svg{touch-action:manipulation}
 .zone-area{cursor:pointer;color:#38f4bd;outline:none}
 .zone-area.target{color:#ff6876}
@@ -397,7 +397,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
         <button type="button" class="round" id="zoneMode">목록으로 보기</button>
       </div>
       <div id="zoneView">
-        <div class="zone-legend"><span>● 발사</span><span>◆ 착지</span>공격은 영상별 맵 표시 기준 · 수비는 임시 구역</div>
+        <div class="zone-legend"><span>● 발사</span><span>◆ 착지</span><small id="zoneNote"></small></div>
         <div class="zone-layout">
           <div class="zone-map" id="zoneMap">
             <img src="media/minimaps/haven.png" alt="헤이븐 미니맵 · 위쪽 수비, 아래쪽 공격">
@@ -605,7 +605,7 @@ function renderMaps(){
       b.type="button";b.setAttribute("aria-pressed",String(state.map===map));
       if(competitive)b.classList.add("rotation-map");
       if(byKind().some(item=>item.map===map&&isNewVideo(item)))b.append(newTag());
-      b.addEventListener("click",()=>{if(state.map!==map){state.map=map;resetAfter("map");render();if(!$("zoneStage").hidden)$("zoneStage").scrollIntoView({block:"start"})}});
+      b.addEventListener("click",()=>{if(state.map!==map){listMode=false;state.map=map;resetAfter("map");render();if(!$("zoneStage").hidden)$("zoneStage").scrollIntoView({block:"start"})}});
       list.append(b);
     });
     section.append(list);
@@ -721,15 +721,21 @@ function routePath(item,from,to){
   const starts=item.launchArea?[item.launchArea[0],item.launchArea[2]]:[sx];
   return starts.map(x=>"M"+x+" "+sy+" L"+ex+" "+ey).join(" ");
 }
-function renderHavenRoute(panel,item,from,to){
+function setRouteMap(image,map){
+  image.src="media/minimaps/"+MINIMAPS[map]+".png";
+  image.style.setProperty("--map-angle",map==="바인드"?"0deg":"90deg");
+  image.alt=map+" 미니맵";
+}
+function renderLineupRoute(panel,item,from,to){
   const frame=node("div","zone-map route-map");
-  const image=$("zoneMap").querySelector("img").cloneNode();
+  const image=node("img");
+  setRouteMap(image,item.map);
   image.alt=item.throwFrom+" 발사, "+item.plantAt+" 착지";
   const overlay=svgElement("svg",{viewBox:$("zoneSvg").getAttribute("viewBox"),"aria-hidden":"true"});
   overlay.append(svgElement("path",{d:routePath(item,from,to)}));
   for(const [index,zone] of [from,to].entries()){
     const marker=svgElement("g",{class:index===0?"route-start":"route-end"});
-    if(zone.points){
+    if(zone?.points){
       marker.append(svgElement("polygon",{points:zone.points,class:"route-area"}));
     }else if(index===0&&item.launchArea){
       const [x,y,right,bottom]=item.launchArea;
@@ -763,8 +769,8 @@ function renderViewerInfo(item){
   const haven=item.map==="헤이븐"&&item.kind==="molly";
   const from=haven&&havenZones.find(z=>z.role==="launch"&&z.name===item.throwFrom);
   const to=haven&&havenZones.find(z=>z.role==="landing"&&z.name===item.plantAt);
-  if(from&&to&&(item.mapRoute||(from.points&&to.points))){
-    renderHavenRoute(panel,item,from,to);
+  if(item.mapRoute||(from?.points&&to?.points)){
+    renderLineupRoute(panel,item,from,to);
   }else if(map){
     panel.append(node("h3",null,item.map+" 미니맵"));
     const frame=node("div","map-frame"), image=node("img"), key=node("div","map-key");
@@ -980,7 +986,15 @@ function showZonePreview(zone,items){
   },500);
 }
 function renderZoneMap(items){
-  const zones=havenZones.map(zone=>({...zone,items:items.filter(item=>
+  const definitions=state.map==="헤이븐"?havenZones:[];
+  if(state.map!=="헤이븐"){
+    for(const [role,field] of [["launch","throwFrom"],["landing","plantAt"]]){
+      for(const name of new Set(items.map(item=>item[field]))){
+        definitions.push({name,label:name,role});
+      }
+    }
+  }
+  const zones=definitions.map(zone=>({...zone,items:items.filter(item=>
     (zone.points||item.mapRoute)&&zone.name===(zone.role==="launch"?item.throwFrom:item.plantAt)
   )})).filter(zone=>zone.items.length);
   const results=$("zoneResults"),buttons=$("zoneButtons"),lines=$("zoneLines");
@@ -1022,7 +1036,7 @@ function renderZoneMap(items){
     selected=zone;
     for(const z of zones)z.button.setAttribute("aria-pressed",String(z===zone));
     $("zoneReset").hidden=!zone;
-    $("zoneSummary").textContent=(zone?zone.label+" · ":"전체 각불 ")+matches.length+"개";
+    $("zoneSummary").textContent=(zone?zone.label+" · ":"지도에 표시된 각불 ")+matches.length+"개";
     results.replaceChildren();
     for(const item of matches){
       const row=node("button","zone-result");
@@ -1056,7 +1070,7 @@ function renderZoneMap(items){
         const [left,top,right,bottom]=area;
         button.append(svgElement("polygon",{points:[left,top,right,top,right,bottom,left,bottom].join(" ")}));
       }else{
-        button.append(svgElement("circle",{cx,cy,r:19,fill:"transparent"}),
+        button.append(svgElement("circle",{cx,cy,r:state.map==="코로드"&&launch?11:19,fill:"transparent"}),
           svgElement("circle",{cx,cy,r:9,class:"zone-ring"}),
           svgElement("circle",{cx,cy,r:3,fill:"currentColor"}));
       }
@@ -1077,15 +1091,24 @@ function renderZoneMap(items){
 $("zoneMode").onclick=()=>{listMode=!listMode;resetAfter("map");render()};
 function renderFinder(){
   stopZonePreview();
-  const supported=state.kind==="molly"&&state.map==="헤이븐";
+  const all=state.kind==="molly"&&state.map?byMap():[];
+  const mapped=all.filter(item=>item.mapRoute||item.map==="헤이븐");
+  const supported=mapped.length>0;
   $("zoneStage").hidden=!supported;
   if(!supported)listMode=false;
-  $("zoneMode").textContent=listMode?"미니맵으로 보기":"목록으로 보기";
+  if(supported){
+    $("zoneTitle").textContent=state.map+" 각불";
+    $("zoneNote").textContent=state.map==="헤이븐"?"공격은 영상별 맵 표시 기준 · 수비는 임시 구역":
+      mapped.length===all.length?"":"B사이트 공격 "+mapped.length+"개 표시 · 나머지 영상은 목록에서 볼 수 있어요.";
+    $("zoneSvg").setAttribute("aria-label",state.map+" 구역 선택");
+    setRouteMap($("zoneMap").querySelector("img"),state.map);
+  }
+  $("zoneMode").textContent=listMode?"미니맵으로 보기":"목록으로 보기 ("+all.length+")";
   $("zoneView").hidden=listMode;
   if(supported&&!listMode){
     for(const id of ["sideStage","siteStage","plantStage","throwStage","videoStage"])$(id).hidden=true;
     $("results").replaceChildren();
-    renderZoneMap(byMap());
+    renderZoneMap(mapped);
     return;
   }
   renderSides();renderSites();renderMollyStages();renderVideos();
@@ -1165,13 +1188,24 @@ async function checkPageVersion(){
 render();
 void checkPageVersion();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)void checkPageVersion()});
+function openLinkedMap(){
+  const map=Object.keys(MINIMAPS).find(name=>location.hash==="#"+MINIMAPS[name]+"-molly");
+  if(!map||!state.lineups.some(item=>item.map===map&&item.mapRoute))return;
+  listMode=false;
+  resetAfter("map");
+  state.kind="molly";
+  state.map=map;
+  render();
+  $("zoneStage").scrollIntoView();
+}
+window.addEventListener("hashchange",openLinkedMap);
 fetch("data/lineups.json?t="+Date.now(),{cache:"no-store"})
   .then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()})
   .then(data=>{
     if(!data||!Array.isArray(data.lineups))throw Error("라인업 데이터 구조 오류");
     state.lineups=data.lineups.filter(x=>x&&CATS[x.kind]&&typeof x.map==="string"&&["atk","def"].includes(x.side)&&typeof x.site==="string");
     state.loading=false;render();renderRecent();
-    if(location.hash==="#haven-molly"){state.kind="molly";state.map="헤이븐";render();$("zoneStage").scrollIntoView()}
+    openLinkedMap();
     const id=new URL(location.href).searchParams.get("lineup");
     const shared=id&&state.lineups.find(item=>item.id===id);
     if(shared){selectContext(shared);openViewer(shared)}

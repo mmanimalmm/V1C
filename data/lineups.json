@@ -128,14 +128,21 @@
       "map": "바인드",
       "side": "atk",
       "site": "B",
-      "title": "롱에서 메인",
-      "region": "롱에서 메인",
-      "filename": "롱에서 메인.mp4",
-      "throwFrom": "롱",
-      "plantAt": "메인",
-      "video": "각불영상파일/바인드_각불/B사이트/롱에서 메인.mp4",
+      "title": "B롱에서 B사이트",
+      "region": "B롱에서 B사이트",
+      "filename": "B롱에서 B사이트.mp4",
+      "throwFrom": "B롱",
+      "plantAt": "B사이트",
+      "video": "각불영상파일/바인드_각불/B사이트/B롱에서 B사이트.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapImage": "각불영상파일/바인드_각불/B사이트/B롱에서 B사이트(맵이미지).png",
+      "mapRoute": [
+        91,
+        275,
+        133.25,
+        151.75
+      ]
     },
     {
       "id": "bind-b-molly-02",
@@ -143,14 +150,21 @@
       "map": "바인드",
       "side": "atk",
       "site": "B",
-      "title": "윈도우 안에서 메인",
-      "region": "윈도우 안에서 메인",
-      "filename": "윈도우 안에서 메인.mp4",
-      "throwFrom": "윈도우 안",
-      "plantAt": "메인",
-      "video": "각불영상파일/바인드_각불/B사이트/윈도우 안에서 메인.mp4",
+      "title": "B윈도우 안에서 B사이트",
+      "region": "B윈도우 안에서 B사이트",
+      "filename": "B윈도우 안에서 B사이트.mp4",
+      "throwFrom": "B윈도우 안",
+      "plantAt": "B사이트",
+      "video": "각불영상파일/바인드_각불/B사이트/B윈도우 안에서 B사이트.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapImage": "각불영상파일/바인드_각불/B사이트/B윈도우 안에서 B사이트(맵이미지).png",
+      "mapRoute": [
+        156.75,
+        240.25,
+        135,
+        151
+      ]
     },
     {
       "id": "bind-b-molly-03",
@@ -158,14 +172,21 @@
       "map": "바인드",
       "side": "atk",
       "site": "B",
-      "title": "윈도우텔포옆에서 메인",
-      "region": "윈도우텔포옆에서 메인",
-      "filename": "윈도우텔포옆에서 메인.mp4",
+      "title": "윈도우텔포옆에서 B사이트",
+      "region": "윈도우텔포옆에서 B사이트",
+      "filename": "윈도우텔포옆에서 B사이트.mp4",
       "throwFrom": "윈도우텔포옆",
-      "plantAt": "메인",
-      "video": "각불영상파일/바인드_각불/B사이트/윈도우텔포옆에서 메인.mp4",
+      "plantAt": "B사이트",
+      "video": "각불영상파일/바인드_각불/B사이트/윈도우텔포옆에서 B사이트.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapImage": "각불영상파일/바인드_각불/B사이트/윈도우텔포옆에서 B사이트(맵이미지).png",
+      "mapRoute": [
+        212.25,
+        227.25,
+        145.75,
+        153.75
+      ]
     },
     {
       "id": "bind-b-molly-04",
@@ -173,14 +194,21 @@
       "map": "바인드",
       "side": "atk",
       "site": "B",
-      "title": "터널 입구에서 메인",
-      "region": "터널 입구에서 메인",
-      "filename": "터널 입구에서 메인.mp4",
-      "throwFrom": "터널 입구",
-      "plantAt": "메인",
-      "video": "각불영상파일/바인드_각불/B사이트/터널 입구에서 메인.mp4",
+      "title": "B터널 입구에서 B사이트",
+      "region": "B터널 입구에서 B사이트",
+      "filename": "B터널 입구에서 B사이트.mp4",
+      "throwFrom": "B터널 입구",
+      "plantAt": "B사이트",
+      "video": "각불영상파일/바인드_각불/B사이트/B터널 입구에서 B사이트.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapImage": "각불영상파일/바인드_각불/B사이트/B터널 입구에서 B사이트(맵이미지).png",
+      "mapRoute": [
+        85.25,
+        150.75,
+        131.25,
+        151.25
+      ]
     },
     {
       "id": "bind-b-molly-05",
@@ -188,14 +216,21 @@
       "map": "바인드",
       "side": "atk",
       "site": "B",
-      "title": "터널에서 메인",
-      "region": "터널에서 메인",
-      "filename": "터널에서 메인.mp4",
-      "throwFrom": "터널",
-      "plantAt": "메인",
-      "video": "각불영상파일/바인드_각불/B사이트/터널에서 메인.mp4",
+      "title": "B터널에서 B사이트",
+      "region": "B터널에서 B사이트",
+      "filename": "B터널에서 B사이트.mp4",
+      "throwFrom": "B터널",
+      "plantAt": "B사이트",
+      "video": "각불영상파일/바인드_각불/B사이트/B터널에서 B사이트.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapImage": "각불영상파일/바인드_각불/B사이트/B터널에서 B사이트(맵이미지).png",
+      "mapRoute": [
+        109.25,
+        118.25,
+        131,
+        147
+      ]
     },
     {
       "id": "bind-b-molly-06",
@@ -203,14 +238,21 @@
       "map": "바인드",
       "side": "atk",
       "site": "B",
-      "title": "CT에서 메인",
-      "region": "CT에서 메인",
-      "filename": "CT에서 메인.mp4",
+      "title": "CT에서 B사이트",
+      "region": "CT에서 B사이트",
+      "filename": "CT에서 B사이트.mp4",
       "throwFrom": "CT",
-      "plantAt": "메인",
-      "video": "각불영상파일/바인드_각불/B사이트/CT에서 메인.mp4",
+      "plantAt": "B사이트",
+      "video": "각불영상파일/바인드_각불/B사이트/CT에서 B사이트.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapImage": "각불영상파일/바인드_각불/B사이트/CT에서 B사이트(맵이미지).png",
+      "mapRoute": [
+        203.75,
+        95.75,
+        134.75,
+        151.25
+      ]
     },
     {
       "id": "sunset-a-molly-01",
@@ -370,7 +412,14 @@
       "video": "각불영상파일/코로드_각불/A사이트/안뜰문에서 박스.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-05"
+      "addedAt": "2026-11-05",
+      "mapImage": "각불영상파일/코로드_각불/A사이트/안뜰문에서 박스(맵이미지).png",
+      "mapRoute": [
+        414.75,
+        259.75,
+        391.25,
+        184.75
+      ]
     },
     {
       "id": "corrode-atk-a-molly-05",
@@ -386,7 +435,14 @@
       "video": "각불영상파일/코로드_각불/A사이트/포켓에서 박스.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-05"
+      "addedAt": "2026-11-05",
+      "mapImage": "각불영상파일/코로드_각불/A사이트/포켓에서 박스(맵이미지).png",
+      "mapRoute": [
+        430.75,
+        243.75,
+        390.25,
+        186.25
+      ]
     },
     {
       "id": "corrode-atk-b-molly-06",
@@ -402,7 +458,14 @@
       "video": "각불영상파일/코로드_각불/B사이트/메인바깥에서 안쪽.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-05"
+      "addedAt": "2026-11-05",
+      "mapImage": "각불영상파일/코로드_각불/B사이트/메인바깥에서 안쪽(맵 이미지).png",
+      "mapRoute": [
+        162.25,
+        324.25,
+        127.25,
+        200.25
+      ]
     },
     {
       "id": "corrode-atk-b-molly-07",
@@ -418,7 +481,14 @@
       "video": "각불영상파일/코로드_각불/B사이트/메인에서 안쪽.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-05"
+      "addedAt": "2026-11-05",
+      "mapImage": "각불영상파일/코로드_각불/B사이트/메인에서 안쪽(맵이미지).png",
+      "mapRoute": [
+        127.5,
+        277.5,
+        127.75,
+        202.75
+      ]
     },
     {
       "id": "summit-atk-a-molly-01",
