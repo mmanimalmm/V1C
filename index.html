@@ -190,8 +190,15 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 .viewer-info{padding:16px;background:var(--surface2);min-width:0}
 .viewer-info h3{margin:0 0 10px}
 .map-frame{position:relative;background:#242b36;border-radius:8px}
-.map-original{display:block;text-align:center;text-decoration:none;overflow:hidden}
-.map-original small{display:block;padding:5px;color:#89ffda;background:#091123}
+.viewer-info .route-map,#routeZoom .route-map{width:100%;margin:auto;display:block}
+.route-zoom-button{display:block;padding:0;border:0;background:none;color:var(--accent-light);width:100%;font-size:12px;font-weight:700}
+.route-zoom-button small{display:block;margin-top:5px;font-size:inherit}
+#routeZoom{width:min(680px,91vw,78dvh);padding:12px}
+#routeZoom form{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.route-map .route-start{color:#38f4bd}
+.route-map .route-end{color:#ff6876}
+.route-map .route-point{fill:#091123;stroke:currentColor;stroke-width:5}
+.route-map .route-area{fill:currentColor;fill-opacity:.35;stroke:currentColor;stroke-width:4}
 .map-frame img{display:block;width:100%;height:auto}
 .map-pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:15px;height:15px;border:2px solid white;box-shadow:0 0 0 1px #111}
 .launch{background:#00735e}.landing{background:#b22e44;border-radius:2px}
@@ -287,7 +294,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 .zone-area.dim{opacity:.34}
 .zone-area:is(.hot,[aria-pressed=true],:focus-visible) :is(polygon,.zone-ring){fill-opacity:.72;stroke:#fff;filter:drop-shadow(0 0 4px currentColor)}
 .zone-area:focus-visible rect,.zone-area[aria-pressed=true] rect{stroke:white;stroke-width:3}
-#zoneLines path{fill:none;stroke:#8edbff;stroke-width:2.5;stroke-dasharray:5 4}
+#zoneLines path,.route-map path{fill:none;stroke:#8edbff;stroke-width:2.5;stroke-dasharray:5 4}
 #zoneTip{position:absolute;width:min(210px,60%);padding:10px 12px;background:#081326f7;color:#fff;border:1px solid #506984;border-radius:10px;font-size:13px;pointer-events:none;box-shadow:0 8px 24px #0006}
 #zoneTip small{display:block;color:#c3d4e4}
 #zoneTip video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;margin-top:7px;border-radius:5px}
@@ -465,6 +472,10 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
     <aside class="viewer-info" id="viewerInfo" aria-label="라인업 정보"></aside>
   </div>
   <div class="modalbody"><button type="button" id="copyLineup" class="round">이 라인업 링크 복사</button><span id="shareStatus" role="status"></span><p id="viewerNote"></p><a class="external" id="viewerLink" target="_blank" rel="noopener noreferrer" hidden>원본 링크 열기 ↗</a></div>
+</dialog>
+<dialog id="routeZoom" aria-labelledby="routeZoomTitle">
+  <form method="dialog"><strong id="routeZoomTitle"></strong><button class="modalclose" aria-label="지도 닫기">×</button></form>
+  <div id="zoomContent"></div>
 </dialog>
 <script>
 (function(){
@@ -699,22 +710,56 @@ const MINIMAPS={
   "코로드": "corrode",
   "헤이븐": "haven"
 };
+function routePath(item,from,to){
+  const [sx,sy,ex,ey]=item.mapRoute||[from.x,from.y,to.x,to.y];
+  return item.launchArea
+    ? "M"+item.launchArea[0]+" "+sy+" L"+ex+" "+ey+" L"+item.launchArea[2]+" "+sy
+    : "M"+sx+" "+sy+" L"+ex+" "+ey;
+}
+function renderHavenRoute(panel,item,from,to){
+  const frame=node("div","zone-map route-map");
+  const image=$("zoneMap").querySelector("img").cloneNode();
+  image.alt=item.throwFrom+" 발사, "+item.plantAt+" 착지";
+  const overlay=svgElement("svg",{viewBox:$("zoneSvg").getAttribute("viewBox"),"aria-hidden":"true"});
+  overlay.append(svgElement("path",{d:routePath(item,from,to)}));
+  for(const [index,zone] of [from,to].entries()){
+    const marker=svgElement("g",{class:index===0?"route-start":"route-end"});
+    if(zone.points){
+      marker.append(svgElement("polygon",{points:zone.points,class:"route-area"}));
+    }else if(index===0&&item.launchArea){
+      const [x,y,right,bottom]=item.launchArea;
+      marker.append(svgElement("rect",{x,y,width:right-x,height:bottom-y,class:"route-area"}));
+    }else{
+      const [cx,cy]=item.mapRoute.slice(index*2);
+      marker.append(svgElement("circle",{cx,cy,r:13,class:"route-point"}),
+        svgElement("circle",{cx,cy,r:5,fill:"currentColor"}));
+    }
+    overlay.append(marker);
+  }
+  frame.append(image,overlay);
+  const button=node("button","route-zoom-button");
+  button.type="button";
+  button.setAttribute("aria-haspopup","dialog");
+  button.append(frame,node("small",null,"지도 크게 보기 ↗"));
+  const key=node("div","map-key");
+  key.append(node("span","launch","발사 · "+item.throwFrom),node("span","landing","착지 · "+item.plantAt));
+  button.onclick=()=>{
+    $("routeZoomTitle").textContent=item.map+" · "+(item.mapRoute?"각불":"임시 구역");
+    $("zoomContent").replaceChildren(frame.cloneNode(true),key.cloneNode(true));
+    $("routeZoom").showModal();
+  };
+  panel.append(node("h3",null,item.map+" 미니맵"+(item.mapRoute?"":" · 임시 구역")),button,key);
+}
 function renderViewerInfo(item){
   const panel=$("viewerInfo");
   panel.replaceChildren();
   const map=MINIMAPS[item.map];
   const shot=item.shot||{};
-  if(item.mapImage){
-    panel.append(node("h3",null,item.map+" 미니맵"));
-    const link=node("a","map-frame map-original");
-    link.href=item.mapImage;link.target="_blank";link.rel="noopener";
-    const image=node("img");
-    image.src=item.mapImage;
-    image.alt=item.title+" 발사·착지 위치";
-    link.append(image,node("small",null,"원본 크게 보기 ↗"));
-    const key=node("div","map-key");
-    key.append(node("span","launch","발사"),node("span","landing","착지"));
-    panel.append(link,key);
+  const haven=item.map==="헤이븐"&&item.kind==="molly";
+  const from=haven&&havenZones.find(z=>z.role==="launch"&&z.name===item.throwFrom);
+  const to=haven&&havenZones.find(z=>z.role==="landing"&&z.name===item.plantAt);
+  if(from&&to&&(item.mapRoute||(from.points&&to.points))){
+    renderHavenRoute(panel,item,from,to);
   }else if(map){
     panel.append(node("h3",null,item.map+" 미니맵"));
     const frame=node("div","map-frame"), image=node("img"), key=node("div","map-key");
@@ -954,10 +999,7 @@ function renderZoneMap(items){
       const from=zones.find(z=>z.role==="launch"&&z.items.includes(item));
       const to=zones.find(z=>z.role==="landing"&&z.items.includes(item));
       if(!from||!to)continue;
-      const [sx,sy,ex,ey]=item.mapRoute||[from.x,from.y,to.x,to.y];
-      const d=item.launchArea
-        ? "M"+item.launchArea[0]+" "+sy+" L"+ex+" "+ey+" L"+item.launchArea[2]+" "+sy
-        : "M"+sx+" "+sy+" L"+ex+" "+ey;
+      const d=routePath(item,from,to);
       if(!routes.has(d))lines.append(svgElement("path",{d}));
       routes.add(d);
     }
