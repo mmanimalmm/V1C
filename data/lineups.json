@@ -999,7 +999,14 @@
       "shot": {
         "crouch": false
       },
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "mapImage": "각불영상파일/헤이븐_각불/공격/A 사이트/A롱 더 안쪽에서 A 사이트(맵이미지).png",
+      "mapRoute": [
+        361,
+        326,
+        425,
+        203.5
+      ]
     },
     {
       "id": "haven-atk-a-molly-02",
@@ -1016,7 +1023,14 @@
       "shot": {
         "crouch": false
       },
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "mapImage": "각불영상파일/헤이븐_각불/공격/A 사이트/A롱 박스에서 A사이트(맵이미지).png",
+      "mapRoute": [
+        409.5,
+        297,
+        427.5,
+        205
+      ]
     },
     {
       "id": "haven-atk-a-molly-03",
@@ -1033,7 +1047,14 @@
       "shot": {
         "crouch": false
       },
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "mapImage": "각불영상파일/헤이븐_각불/공격/A 사이트/A숏에서 A사이트(맵이미지).png",
+      "mapRoute": [
+        336,
+        246,
+        425,
+        204
+      ]
     },
     {
       "id": "haven-atk-b-molly-01",
@@ -1050,7 +1071,14 @@
       "shot": {
         "crouch": false
       },
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "mapImage": "각불영상파일/헤이븐_각불/공격/B 사이트/A정원에서 B사이트(맵이미지).png",
+      "mapRoute": [
+        275,
+        392,
+        248.5,
+        215.5
+      ]
     },
     {
       "id": "haven-atk-b-molly-02",
@@ -1067,7 +1095,20 @@
       "shot": {
         "crouch": false
       },
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "mapImage": "각불영상파일/헤이븐_각불/공격/B 사이트/윈도우 앞에서 B사이트(맵이미지).png",
+      "mapRoute": [
+        245,
+        307,
+        247.5,
+        216
+      ],
+      "launchArea": [
+        205.5,
+        290.5,
+        284.5,
+        323.5
+      ]
     },
     {
       "id": "haven-atk-c-molly-01",
@@ -1084,7 +1125,14 @@
       "shot": {
         "crouch": false
       },
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "mapImage": "각불영상파일/헤이븐_각불/공격/C 사이트/B사이트 입구에서 C사이트(맵이미지).png",
+      "mapRoute": [
+        203,
+        172,
+        91,
+        204.5
+      ]
     },
     {
       "id": "haven-atk-c-molly-02",
@@ -1101,7 +1149,14 @@
       "shot": {
         "crouch": true
       },
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "mapImage": "각불영상파일/헤이븐_각불/공격/C 사이트/CT에서 C사이트(맵이미지).png",
+      "mapRoute": [
+        208,
+        111,
+        88.5,
+        205.5
+      ]
     },
     {
       "id": "haven-atk-c-molly-03",
@@ -1118,7 +1173,14 @@
       "shot": {
         "crouch": false
       },
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "mapImage": "각불영상파일/헤이븐_각불/공격/C 사이트/C로비에서 C사이트(맵이미지).png",
+      "mapRoute": [
+        130.5,
+        338,
+        91.5,
+        204
+      ]
     },
     {
       "id": "haven-atk-c-molly-04",
@@ -1135,7 +1197,14 @@
       "shot": {
         "crouch": true
       },
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "mapImage": "각불영상파일/헤이븐_각불/공격/C 사이트/C롱에서 C사이트(맵이미지).png",
+      "mapRoute": [
+        60,
+        368.5,
+        92,
+        204.5
+      ]
     },
     {
       "id": "haven-atk-c-molly-05",
@@ -1152,7 +1221,14 @@
       "shot": {
         "crouch": true
       },
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "mapImage": "각불영상파일/헤이븐_각불/공격/C 사이트/가라지 문앞 박스에서 C사이트(맵이미지).png",
+      "mapRoute": [
+        175.5,
+        311.5,
+        91.5,
+        204
+      ]
     },
     {
       "id": "haven-def-a-molly-01",
