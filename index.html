@@ -288,13 +288,18 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 .zone-area{cursor:pointer;color:#38f4bd;outline:none}
 .zone-area.target{color:#ff6876}
 .zone-area polygon,.zone-ring{fill:currentColor;fill-opacity:.31;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
-.zone-area rect{fill:#081427;stroke:currentColor;stroke-width:1.4}
-.zone-area text{fill:#fff;font:bold 15px "Noto Sans KR",sans-serif;text-anchor:middle;pointer-events:none}
-.zone-area .zone-symbol{fill:currentColor;font-size:13px}
 .zone-area.dim{opacity:.34}
 .zone-area:is(.hot,[aria-pressed=true],:focus-visible) :is(polygon,.zone-ring){fill-opacity:.72;stroke:#fff;filter:drop-shadow(0 0 4px currentColor)}
-.zone-area:focus-visible rect,.zone-area[aria-pressed=true] rect{stroke:white;stroke-width:3}
-#zoneLines path,.route-map path{fill:none;stroke:#8edbff;stroke-width:2.5;stroke-dasharray:5 4}
+#zoneLines path,.route-map path{
+  fill:none;stroke:#70caff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:5 7;
+  animation:route-flow 1s linear infinite;
+}
+@keyframes route-flow{to{stroke-dashoffset:-12}}
+#zoneLines path{opacity:.62;transition:opacity .16s,stroke .16s}
+#zoneLines{filter:drop-shadow(0 0 2px #259affaa)}
+#zoneLines path.dim{opacity:.15}
+#zoneLines path.hot,.route-map path{opacity:1;stroke:#91dfff;stroke-width:3.2}
+@media(prefers-reduced-motion:reduce){#zoneLines path,.route-map path{animation:none}}
 #zoneTip{position:absolute;width:min(210px,60%);padding:10px 12px;background:#081326f7;color:#fff;border:1px solid #506984;border-radius:10px;font-size:13px;pointer-events:none;box-shadow:0 8px 24px #0006}
 #zoneTip small{display:block;color:#c3d4e4}
 #zoneTip video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;margin-top:7px;border-radius:5px}
@@ -313,7 +318,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
  .zone-map{width:100%;max-width:550px;justify-self:center}
  .zone-legend{font-size:11px}
 }
-@media(max-width:480px){#zoneStage{padding:12px}.zone-map{width:calc(100% + 12px)}.zone-area text{font-size:16px}.zone-area .zone-symbol{font-size:12px}}
+@media(max-width:480px){#zoneStage{padding:12px}.zone-map{width:calc(100% + 12px)}}
 </style>
 </head>
 <body data-kind="ghost">
@@ -712,9 +717,9 @@ const MINIMAPS={
 };
 function routePath(item,from,to){
   const [sx,sy,ex,ey]=item.mapRoute||[from.x,from.y,to.x,to.y];
-  return item.launchArea
-    ? "M"+item.launchArea[0]+" "+sy+" L"+ex+" "+ey+" L"+item.launchArea[2]+" "+sy
-    : "M"+sx+" "+sy+" L"+ex+" "+ey;
+  // Start each dashed subpath at the launch end, including both edges of an area.
+  const starts=item.launchArea?[item.launchArea[0],item.launchArea[2]]:[sx];
+  return starts.map(x=>"M"+x+" "+sy+" L"+ex+" "+ey).join(" ");
 }
 function renderHavenRoute(panel,item,from,to){
   const frame=node("div","zone-map route-map");
@@ -920,24 +925,24 @@ function renderVideos(){
   });
 }
 // Coordinates follow the uploaded PNGs in the rotated 500 × 500 viewBox.
-// mapRoute stores [startX, startY, endX, endY]. Labels sit beside the markers.
+// mapRoute stores [startX, startY, endX, endY]. Polygon coordinates include the route anchor.
 const havenZones=[
-  ["A사이트","A사이트","landing",429,174],
-  ["B사이트","B사이트","landing",249,247],
-  ["C사이트","C사이트","landing",85,173],
-  ["A숏","A숏","landing",356,203,"359,173 394,173 397,224 359,224"],
-  ["C롱","C롱","landing",83,240,"50,222 124,222 124,252 50,252"],
-  ["B","B","launch",255,144,"234,138 266,138 281,158 280,172 218,172 218,159"],
-  ["A숏","A숏","launch",338,274],
-  ["A롱 안쪽","A롱 더 안쪽","launch",357,356],
-  ["A롱 박스","A롱 박스","launch",447,266],
-  ["A정원","A정원","launch",280,423],
-  ["윈도우 앞","윈도우 앞","launch",245,344],
-  ["B 입구","B사이트 입구","launch",157,145],
-  ["CT","CT","launch",208,81],
-  ["C로비","C로비","launch",141,369],
-  ["C롱","C롱","launch",49,398],
-  ["가라지","가라지 문 앞 박스","launch",150,281]
+  ["A사이트","A사이트","landing"],
+  ["B사이트","B사이트","landing"],
+  ["C사이트","C사이트","landing"],
+  ["A숏","A숏","landing",377,199,"359,173 394,173 397,224 359,224"],
+  ["C롱","C롱","landing",87,237,"50,222 124,222 124,252 50,252"],
+  ["B","B","launch",250,155,"234,138 266,138 281,158 280,172 218,172 218,159"],
+  ["A숏","A숏","launch"],
+  ["A롱 안쪽","A롱 더 안쪽","launch"],
+  ["A롱 박스","A롱 박스","launch"],
+  ["A정원","A정원","launch"],
+  ["윈도우 앞","윈도우 앞","launch"],
+  ["B 입구","B사이트 입구","launch"],
+  ["CT","CT","launch"],
+  ["C로비","C로비","launch"],
+  ["C롱","C롱","launch"],
+  ["가라지","가라지 문 앞 박스","launch"]
 ].map(([label,name,role,x,y,points])=>({label,name,role,x,y,points}));
 function svgElement(tag,attrs){
   const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
@@ -986,22 +991,27 @@ function renderZoneMap(items){
     const common=zone.items.filter(item=>selected.items.includes(item));
     return common.length?common:zone.items;
   }
+  lines.replaceChildren();
+  const paths=new Map();
+  for(const item of items){
+    const from=zones.find(z=>z.role==="launch"&&z.items.includes(item));
+    const to=zones.find(z=>z.role==="landing"&&z.items.includes(item));
+    if(!from||!to)continue;
+    const path=svgElement("path",{d:routePath(item,from,to)});
+    lines.append(path);
+    paths.set(item,path);
+  }
   function highlight(matches){
-    lines.replaceChildren();
     for(const zone of zones){
       const active=matches.some(item=>zone.items.includes(item));
       zone.button.classList.toggle("hot",active);
       zone.button.classList.toggle("dim",matches.length>0&&!active);
     }
     for(const row of results.children)row.classList.toggle("hot",matches.some(item=>item.id===row.dataset.id));
-    const routes=new Set();
-    for(const item of matches){
-      const from=zones.find(z=>z.role==="launch"&&z.items.includes(item));
-      const to=zones.find(z=>z.role==="landing"&&z.items.includes(item));
-      if(!from||!to)continue;
-      const d=routePath(item,from,to);
-      if(!routes.has(d))lines.append(svgElement("path",{d}));
-      routes.add(d);
+    for(const [item,path] of paths){
+      const active=matches.includes(item);
+      path.classList.toggle("hot",active);
+      path.classList.toggle("dim",matches.length>0&&!active);
     }
   }
   function restore(){stopZonePreview();highlight(selected?.items||[])}
@@ -1027,15 +1037,11 @@ function renderZoneMap(items){
     restore();
   }
   for(const zone of zones){
-    const {label,role,points,x,y}=zone;
+    const {label,role,points}=zone;
     const launch=role==="launch";
-    const width=label.length*14+27;
     const button=svgElement("g",{class:"zone-area"+(launch?"":" target"),role:"button",tabindex:0,
       "aria-label":label+(launch?" 발사":" 착지")+" "+zone.items.length+"개"});
     zone.button=button;
-    const symbol=svgElement("text",{x:x-width/2+11,y:y+5,class:"zone-symbol"});
-    symbol.textContent=launch?"●":"◆";
-    const text=svgElement("text",{x:x+8,y:y+5});text.textContent=label;
     if(points){
       button.append(svgElement("polygon",{points}));
     }else{
@@ -1044,17 +1050,17 @@ function renderZoneMap(items){
       const cx=routes.reduce((sum,item)=>sum+item.mapRoute[offset],0)/routes.length;
       const cy=routes.reduce((sum,item)=>sum+item.mapRoute[offset+1],0)/routes.length;
       const area=launch&&routes[0]?.launchArea;
-      button.append(svgElement("line",{x1:x,y1:y,x2:cx,y2:cy,stroke:"currentColor","stroke-width":1.5}));
+      zone.x=cx;
+      zone.y=cy;
       if(area){
         const [left,top,right,bottom]=area;
         button.append(svgElement("polygon",{points:[left,top,right,top,right,bottom,left,bottom].join(" ")}));
       }else{
-        button.append(svgElement("circle",{cx,cy,r:16,fill:"transparent"}),
+        button.append(svgElement("circle",{cx,cy,r:19,fill:"transparent"}),
           svgElement("circle",{cx,cy,r:9,class:"zone-ring"}),
           svgElement("circle",{cx,cy,r:3,fill:"currentColor"}));
       }
     }
-    button.append(svgElement("rect",{x:x-width/2,y:y-14,width,height:28,rx:8}),symbol,text);
     button.onmouseenter=()=>{if(matchMedia("(hover:hover)").matches){const matches=candidates(zone);highlight(matches);showZonePreview(zone,matches)}};
     button.onfocus=()=>highlight(candidates(zone));
     button.onmouseleave=button.onblur=restore;
