@@ -263,6 +263,48 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 .maplist .mapbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 10%,#070e22ef);z-index:-1}
 .maplist .new-tag{position:absolute;top:6px;right:6px;text-shadow:none}
 @media(max-width:600px){.category-grid .category{min-height:110px}.category-grid .category:last-child:nth-child(odd){grid-column:1/-1}.maplist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#zoneStage{scroll-margin-top:85px}
+#zoneMode{margin-left:auto;flex:none}
+.zone-legend,.zone-heading{display:flex;align-items:center;gap:14px}
+.zone-legend{font-size:12px;color:var(--muted);margin-bottom:12px;flex-wrap:wrap;gap:6px 14px}
+.zone-legend span{font-size:14px;font-weight:800;color:var(--accent)}
+.zone-legend span+span{color:#ff747e}
+:root[data-theme="light"] .zone-legend span+span{color:#b22e44}
+.zone-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+.zone-map{position:relative;isolation:isolate;background:#091123;border:1px solid #293b54;border-radius:14px;aspect-ratio:1;align-self:start;overflow:hidden}
+.zone-map img,.zone-map svg{position:absolute;inset:0;width:100%;height:100%}
+.zone-map img{transform:rotate(90deg);opacity:.75}
+.zone-map svg{touch-action:manipulation}
+.zone-area{cursor:pointer;color:#38f4bd;outline:none}
+.zone-area.target{color:#ff6876}
+.zone-area polygon{fill:currentColor;fill-opacity:.31;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.zone-area rect{fill:#081427;stroke:currentColor;stroke-width:1.4}
+.zone-area text{fill:#fff;font:bold 15px "Noto Sans KR",sans-serif;text-anchor:middle;pointer-events:none}
+.zone-area .zone-symbol{fill:currentColor;font-size:13px}
+.zone-area.dim{opacity:.34}
+.zone-area.hot polygon,.zone-area[aria-pressed=true] polygon,.zone-area:focus-visible polygon{fill-opacity:.72;stroke:#fff;filter:drop-shadow(0 0 4px currentColor)}
+.zone-area:focus-visible rect,.zone-area[aria-pressed=true] rect{stroke:white;stroke-width:3}
+#zoneLines path{fill:none;stroke:#fff3dc;stroke-width:2.5;stroke-dasharray:5 4}
+#zoneTip{position:absolute;width:min(210px,60%);padding:10px 12px;background:#081326f7;color:#fff;border:1px solid #506984;border-radius:10px;font-size:13px;pointer-events:none;box-shadow:0 8px 24px #0006}
+#zoneTip small{display:block;color:#c3d4e4}
+#zoneTip video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;margin-top:7px;border-radius:5px}
+.zone-panel{display:flex;flex-direction:column;min-width:0}
+.zone-heading{justify-content:space-between;min-height:42px;margin-bottom:8px}
+#zoneResults{display:grid;align-content:start;gap:6px;overflow:auto;max-height:clamp(350px,44vw,535px)}
+.zone-result{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--stroke);border-radius:10px;padding:11px 12px;font-size:14px;font-weight:700;color:var(--ink);text-align:left}
+.zone-result small{color:var(--accent-light);white-space:nowrap}
+.zone-result small.def,.zone-result::after{color:var(--coral)}
+.zone-result::after{content:"▶";margin-left:auto;font-size:12px}
+.zone-result:hover,.zone-result.hot{border-color:var(--accent);background:var(--faint)}
+@media(max-width:800px){
+ .zone-layout{grid-template-columns:1fr;gap:12px}
+ #zoneStage .stage-header{flex-wrap:wrap;gap:8px}
+ #zoneResults{max-height:none}
+ .zone-map{width:100%;max-width:550px;justify-self:center}
+ .zone-legend{font-size:11px}
+}
+@media(max-width:480px){#zoneStage{padding:12px}.zone-map{width:calc(100% + 12px)}.zone-area text{font-size:16px}.zone-area .zone-symbol{font-size:12px}}
 </style>
 </head>
 <body data-kind="ghost">
@@ -332,6 +374,31 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
         <div><h2 id="mapTitle">맵 선택</h2><p>라인업을 확인할 맵을 골라주세요.</p></div>
       </div>
       <div id="maps" class="map-groups" aria-label="맵 선택"></div>
+    </section>
+
+    <section id="zoneStage" class="stage" aria-labelledby="zoneTitle" hidden>
+      <div class="stage-header">
+        <span class="step-num">02</span>
+        <div><h2 id="zoneTitle">헤이븐 각불</h2><p>발사 또는 착지 구역을 먼저 선택하세요.</p></div>
+        <button type="button" class="round" id="zoneMode">목록으로 보기</button>
+      </div>
+      <div id="zoneView">
+        <div class="zone-legend"><span>● 발사</span><span>◆ 착지</span>영상 제목 기준의 임시 구역이에요.</div>
+        <div class="zone-layout">
+          <div class="zone-map" id="zoneMap">
+            <img src="media/minimaps/haven.png" alt="헤이븐 미니맵 · 위쪽 수비, 아래쪽 공격">
+            <svg viewBox="0 0 500 500" aria-label="헤이븐 구역 선택" id="zoneSvg">
+              <g id="zoneLines" pointer-events="none"></g>
+              <g id="zoneButtons"></g>
+            </svg>
+            <div id="zoneTip" hidden></div>
+          </div>
+          <div class="zone-panel">
+            <div class="zone-heading"><strong id="zoneSummary" aria-live="polite"></strong><button class="round" type="button" id="zoneReset">전체 보기</button></div>
+            <div id="zoneResults"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="stage" id="sideStage" aria-labelledby="sideTitle" hidden>
@@ -520,7 +587,7 @@ function renderMaps(){
       b.type="button";b.setAttribute("aria-pressed",String(state.map===map));
       if(competitive)b.classList.add("rotation-map");
       if(byKind().some(item=>item.map===map&&isNewVideo(item)))b.append(newTag());
-      b.addEventListener("click",()=>{if(state.map!==map){state.map=map;resetAfter("map");render()}});
+      b.addEventListener("click",()=>{if(state.map!==map){state.map=map;resetAfter("map");render();if(!$("zoneStage").hidden)$("zoneStage").scrollIntoView({block:"start"})}});
       list.append(b);
     });
     section.append(list);
@@ -794,9 +861,157 @@ function renderVideos(){
     b.append(picture,meta);b.addEventListener("click",()=>openViewer(item));root.append(b);
   });
 }
+// Haven overview, rotated clockwise. Coordinates use the SVG's 500 × 500 viewBox.
+// Each zone binds to existing source/destination names, never to a precise shot marker.
+const havenZones=[
+  ["A사이트","A사이트","landing","400,164 457,164 457,215 401,215",438,181],
+  ["B사이트","B사이트","landing","221,177 280,177 280,226 220,226",250,201],
+  ["C사이트","C사이트","landing","40,155 114,155 114,211 40,211",78,181],
+  ["A숏","A숏","landing","359,173 394,173 397,224 359,224",356,203],
+  ["C롱","C롱","landing","50,215 124,215 124,252 50,252",83,233],
+  ["B","B","launch","234,138 266,138 281,158 280,172 218,172 218,159",250,150],
+  ["A숏","A숏","launch","292,224 332,224 332,245 319,251 319,291 292,291",316,260],
+  ["A롱 안쪽","A롱 더 안쪽","launch","403,278 422,265 457,265 457,295 419,297 404,305",446,276],
+  ["A롱 박스","A롱 박스","launch","337,295 379,292 401,280 401,306 379,323 337,323",357,317],
+  ["A정원","A정원","launch","264,340 329,340 329,397 264,397",302,380],
+  ["윈도우 앞","윈도우 앞","launch","221,327 267,327 267,353 221,353",219,345],
+  ["B 입구","B사이트 입구","launch","216,238 265,238 265,290 232,290 232,262 216,262",231,252],
+  ["CT","CT","launch","175,80 263,80 263,126 174,126",218,104],
+  ["C로비","C로비","launch","55,332 94,332 94,346 119,346 119,377 55,377",87,360],
+  ["C롱","C롱","launch","70,256 92,256 92,287 108,287 108,313 69,313",86,286],
+  ["가라지","가라지 문 앞 박스","launch","163,278 205,278 205,292 222,292 222,324 163,324",181,303]
+].map(([label,names,role,points,x,y])=>({label,names:names.split("|"),role,points,x,y}));
+function svgElement(tag,attrs){
+  const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
+  return el;
+}
+let listMode=false;
+let previewTimer;
+function stopZonePreview(){
+  clearTimeout(previewTimer);
+  const tip=$("zoneTip");
+  const video=tip.querySelector("video");
+  if(video){video.pause();video.removeAttribute("src");video.load()}
+  tip.hidden=true;
+  tip.replaceChildren();
+}
+function showZonePreview(zone,items){
+  stopZonePreview();
+  const tip=$("zoneTip");
+  tip.append(node("strong",null,zone.label+" · "+items.length+"개"));
+  items.forEach(item=>tip.append(node("small",null,item.title)));
+  tip.style.left=zone.x>250?"3%":"auto";
+  tip.style.right=zone.x>250?"auto":"3%";
+  tip.style.top=zone.y>250?"4%":"auto";
+  tip.style.bottom=zone.y>250?"auto":"4%";
+  tip.hidden=false;
+  if(items.length!==1||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const source=sourceOf(items[0]);
+  if(source.type!=="video")return;
+  previewTimer=setTimeout(()=>{
+    const video=node("video");
+    video.muted=true;video.loop=true;video.playsInline=true;
+    video.src=source.src;tip.append(video);
+    video.play().catch(()=>video.remove());
+  },500);
+}
+function renderZoneMap(items){
+  const zones=havenZones.map(zone=>({...zone,items:items.filter(item=>
+    zone.names.includes(zone.role==="launch"?item.throwFrom:item.plantAt)
+  )})).filter(zone=>zone.items.length);
+  const results=$("zoneResults"),buttons=$("zoneButtons"),lines=$("zoneLines");
+  buttons.replaceChildren();
+  let selected=null;
+  function candidates(zone){
+    if(!selected||zone.role===selected.role)return zone.items;
+    const common=zone.items.filter(item=>selected.items.includes(item));
+    return common.length?common:zone.items;
+  }
+  function highlight(matches){
+    lines.replaceChildren();
+    for(const zone of zones){
+      const active=matches.some(item=>zone.items.includes(item));
+      zone.button.classList.toggle("hot",active);
+      zone.button.classList.toggle("dim",matches.length>0&&!active);
+    }
+    for(const row of results.children)row.classList.toggle("hot",matches.some(item=>item.id===row.dataset.id));
+    const routes=new Set();
+    for(const item of matches){
+      const from=zones.find(z=>z.role==="launch"&&z.items.includes(item));
+      const to=zones.find(z=>z.role==="landing"&&z.items.includes(item));
+      if(!from||!to)continue;
+      const d="M"+from.x+" "+from.y+" Q"+(from.x+to.x)/2+" "+(Math.min(from.y,to.y)-30)+" "+to.x+" "+to.y;
+      if(!routes.has(d))lines.append(svgElement("path",{d}));
+      routes.add(d);
+    }
+  }
+  function restore(){stopZonePreview();highlight(selected?.items||[])}
+  function choose(zone){
+    stopZonePreview();
+    const matches=zone?candidates(zone):items;
+    if(matches.length===1&&zone){restore();openViewer(matches[0]);return}
+    selected=zone;
+    for(const z of zones)z.button.setAttribute("aria-pressed",String(z===zone));
+    $("zoneReset").hidden=!zone;
+    $("zoneSummary").textContent=(zone?zone.label+" · ":"전체 각불 ")+matches.length+"개";
+    results.replaceChildren();
+    for(const item of matches){
+      const row=node("button","zone-result");
+      row.type="button";row.dataset.id=item.id;
+      row.append(node("small",item.side,SIDE[item.side]),node("span",null,item.title));
+      row.onclick=()=>{stopZonePreview();openViewer(item)};
+      row.onmouseenter=row.onfocus=()=>highlight([item]);
+      row.onmouseleave=row.onblur=restore;
+      results.append(row);
+    }
+    results.scrollTop=0;
+    restore();
+  }
+  for(const zone of zones){
+    const {label,role,points,x,y}=zone;
+    const launch=role==="launch";
+    const width=label.length*14+27;
+    const button=svgElement("g",{class:"zone-area"+(launch?"":" target"),role:"button",tabindex:0,
+      "aria-label":label+(launch?" 발사":" 착지")+" "+zone.items.length+"개"});
+    zone.button=button;
+    const symbol=svgElement("text",{x:x-width/2+11,y:y+5,class:"zone-symbol"});
+    symbol.textContent=launch?"●":"◆";
+    const text=svgElement("text",{x:x+8,y:y+5});text.textContent=label;
+    button.append(svgElement("polygon",{points}),svgElement("rect",{x:x-width/2,y:y-14,width,height:28,rx:8}),symbol,text);
+    button.onmouseenter=()=>{if(matchMedia("(hover:hover)").matches){const matches=candidates(zone);highlight(matches);showZonePreview(zone,matches)}};
+    button.onfocus=()=>highlight(candidates(zone));
+    button.onmouseleave=button.onblur=restore;
+    button.onclick=()=>choose(selected===zone?null:zone);
+    button.onkeydown=e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();button.onclick()}
+      if(e.key==="Escape")choose(null);
+    };
+    buttons.append(button);
+  }
+  $("zoneReset").onclick=()=>choose(null);
+  choose(null);
+}
+$("zoneMode").onclick=()=>{listMode=!listMode;resetAfter("map");render()};
+function renderFinder(){
+  stopZonePreview();
+  const supported=state.kind==="molly"&&state.map==="헤이븐";
+  $("zoneStage").hidden=!supported;
+  if(!supported)listMode=false;
+  $("zoneMode").textContent=listMode?"미니맵으로 보기":"목록으로 보기";
+  $("zoneView").hidden=listMode;
+  if(supported&&!listMode){
+    for(const id of ["sideStage","siteStage","plantStage","throwStage","videoStage"])$(id).hidden=true;
+    $("results").replaceChildren();
+    renderZoneMap(byMap());
+    return;
+  }
+  renderSides();renderSites();renderMollyStages();renderVideos();
+}
+
 function render(){
   document.body.dataset.kind=state.kind;
-  renderCats();renderMaps();renderSides();renderSites();renderMollyStages();renderVideos();
+  renderCats();renderMaps();renderFinder();
 }
 document.querySelectorAll("button[data-kind]").forEach(b=>b.addEventListener("click",()=>{
   if(state.kind!==b.dataset.kind){state.kind=b.dataset.kind;resetAfter("kind");render()}
@@ -874,6 +1089,7 @@ fetch("data/lineups.json?t="+Date.now(),{cache:"no-store"})
     if(!data||!Array.isArray(data.lineups))throw Error("라인업 데이터 구조 오류");
     state.lineups=data.lineups.filter(x=>x&&CATS[x.kind]&&typeof x.map==="string"&&["atk","def"].includes(x.side)&&typeof x.site==="string");
     state.loading=false;render();renderRecent();
+    if(location.hash==="#haven-molly"){state.kind="molly";state.map="헤이븐";render();$("zoneStage").scrollIntoView()}
     const id=new URL(location.href).searchParams.get("lineup");
     const shared=id&&state.lineups.find(item=>item.id===id);
     if(shared){selectContext(shared);openViewer(shared)}
