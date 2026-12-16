@@ -15,7 +15,14 @@
       "plantAt": "메인",
       "video": "각불영상파일/바인드_각불/A사이트/램프에서 메인설폭.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapRoute": [
+        296,
+        178,
+        351,
+        172
+      ],
+      "estimated": true
     },
     {
       "id": "bind-a-molly-02",
@@ -30,7 +37,14 @@
       "plantAt": "욕탕",
       "video": "각불영상파일/바인드_각불/A사이트/램프에서 욕탕설폭.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapRoute": [
+        282,
+        184,
+        371,
+        167
+      ],
+      "estimated": true
     },
     {
       "id": "bind-a-molly-03",
@@ -45,7 +59,14 @@
       "plantAt": "메인",
       "video": "각불영상파일/바인드_각불/A사이트/욕탕에서 메인설폭.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapRoute": [
+        431,
+        260,
+        351,
+        172
+      ],
+      "estimated": true
     },
     {
       "id": "bind-a-molly-04",
@@ -60,7 +81,14 @@
       "plantAt": "욕탕",
       "video": "각불영상파일/바인드_각불/A사이트/욕탕에서 욕탕설폭.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapRoute": [
+        422,
+        242,
+        371,
+        167
+      ],
+      "estimated": true
     },
     {
       "id": "bind-a-molly-05",
@@ -75,7 +103,14 @@
       "plantAt": "메인",
       "video": "각불영상파일/바인드_각불/A사이트/짧은 길 오른쪽에서 메인설폭.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapRoute": [
+        338,
+        253,
+        351,
+        172
+      ],
+      "estimated": true
     },
     {
       "id": "bind-a-molly-06",
@@ -90,7 +125,14 @@
       "plantAt": "메인",
       "video": "각불영상파일/바인드_각불/A사이트/짧은 길 왼쪽에서 메인설폭.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapRoute": [
+        283,
+        268,
+        351,
+        172
+      ],
+      "estimated": true
     },
     {
       "id": "bind-a-molly-07",
@@ -105,7 +147,14 @@
       "plantAt": "메인",
       "video": "각불영상파일/바인드_각불/A사이트/텔탄뒤에서 메인설폭.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapRoute": [
+        192,
+        209,
+        351,
+        172
+      ],
+      "estimated": true
     },
     {
       "id": "bind-a-molly-08",
@@ -120,7 +169,14 @@
       "plantAt": "욕탕",
       "video": "각불영상파일/바인드_각불/A사이트/헤븐에서 욕탕설폭.mp4",
       "thumbnail": "",
-      "note": ""
+      "note": "",
+      "mapRoute": [
+        382,
+        111,
+        371,
+        167
+      ],
+      "estimated": true
     },
     {
       "id": "bind-b-molly-01",
@@ -268,7 +324,14 @@
       "video": "각불영상파일/선셋_각불/A사이트/터널에서 배터리.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-04"
+      "addedAt": "2026-11-04",
+      "mapRoute": [
+        472,
+        204,
+        437,
+        170
+      ],
+      "estimated": true
     },
     {
       "id": "sunset-a-molly-02",
@@ -284,7 +347,14 @@
       "video": "각불영상파일/선셋_각불/A사이트/터널에서 사이트.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-04"
+      "addedAt": "2026-11-04",
+      "mapRoute": [
+        472,
+        204,
+        384,
+        162
+      ],
+      "estimated": true
     },
     {
       "id": "sunset-b-molly-03",
@@ -300,7 +370,14 @@
       "video": "각불영상파일/선셋_각불/B사이트/마켓에서 안쪽설.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-04"
+      "addedAt": "2026-11-04",
+      "mapRoute": [
+        192,
+        220,
+        76,
+        224
+      ],
+      "estimated": true
     },
     {
       "id": "sunset-b-molly-04",
@@ -316,7 +393,14 @@
       "video": "각불영상파일/선셋_각불/B사이트/메인에서 안쪽설.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-04"
+      "addedAt": "2026-11-04",
+      "mapRoute": [
+        42,
+        331,
+        76,
+        224
+      ],
+      "estimated": true
     },
     {
       "id": "sunset-b-molly-05",
@@ -332,7 +416,14 @@
       "video": "각불영상파일/선셋_각불/B사이트/백사에서 안쪽설.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-04"
+      "addedAt": "2026-11-04",
+      "mapRoute": [
+        25,
+        169,
+        76,
+        224
+      ],
+      "estimated": true
     },
     {
       "id": "sunset-b-molly-06",
@@ -348,7 +439,14 @@
       "video": "각불영상파일/선셋_각불/B사이트/CT에서 안쪽설.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-04"
+      "addedAt": "2026-11-04",
+      "mapRoute": [
+        165,
+        391,
+        76,
+        224
+      ],
+      "estimated": true
     },
     {
       "id": "bind-def-b-molly-01",
@@ -364,7 +462,14 @@
       "video": "각불영상파일/바인드_각불/수비/A사이트박스에서 B설.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-05"
+      "addedAt": "2026-11-05",
+      "mapRoute": [
+        353,
+        210,
+        143,
+        155
+      ],
+      "estimated": true
     },
     {
       "id": "bind-def-a-molly-02",
@@ -380,7 +485,14 @@
       "video": "각불영상파일/바인드_각불/수비/B에서 A메인.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-05"
+      "addedAt": "2026-11-05",
+      "mapRoute": [
+        98,
+        178,
+        351,
+        172
+      ],
+      "estimated": true
     },
     {
       "id": "bind-def-a-molly-03",
@@ -396,7 +508,14 @@
       "video": "각불영상파일/바인드_각불/수비/B에서 A욕탕.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-05"
+      "addedAt": "2026-11-05",
+      "mapRoute": [
+        133,
+        147,
+        383,
+        200
+      ],
+      "estimated": true
     },
     {
       "id": "corrode-atk-a-molly-04",
@@ -504,7 +623,14 @@
       "video": "각불영상파일/서밋_각불/A사이트/A메인에서 A.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-24"
+      "addedAt": "2026-11-24",
+      "mapRoute": [
+        378,
+        304,
+        445,
+        219
+      ],
+      "estimated": true
     },
     {
       "id": "summit-atk-a-molly-02",
@@ -520,7 +646,14 @@
       "video": "각불영상파일/서밋_각불/A사이트/그림에서 A 설.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-24"
+      "addedAt": "2026-11-24",
+      "mapRoute": [
+        366,
+        141,
+        445,
+        219
+      ],
+      "estimated": true
     },
     {
       "id": "summit-atk-a-molly-03",
@@ -536,7 +669,14 @@
       "video": "각불영상파일/서밋_각불/A사이트/미드에서 A.mp4",
       "thumbnail": "",
       "note": "",
-      "addedAt": "2026-11-24"
+      "addedAt": "2026-11-24",
+      "mapRoute": [
+        239,
+        331,
+        445,
+        219
+      ],
+      "estimated": true
     },
     {
       "id": "sunset-atk-a-recon-01",
@@ -590,7 +730,17 @@
       "region": "B 트랩 1",
       "filename": "B트랩1.mp4",
       "video": "사이퍼 라인업 영상파일/코로드 B 수비/트/B트랩1.mp4",
-      "addedAt": "2026-11-26"
+      "addedAt": "2026-11-26",
+      "mapRoute": [
+        102,
+        219,
+        102,
+        219
+      ],
+      "estimated": true,
+      "throwFrom": "B사이트",
+      "plantAt": "B사이트 트랩",
+      "placementOnly": true
     },
     {
       "id": "lotus-atk-a-viper-01",
@@ -616,7 +766,16 @@
       "title": "A메인에서 나무 뱀이빨",
       "filename": "A메인에서 나무 뱀이빨.mp4",
       "video": "바이퍼 라인업 영상파일/로터스/공격 A 라인업/나무/A메인에서 나무 뱀이빨.mp4",
-      "addedAt": "2026-11-27"
+      "addedAt": "2026-11-27",
+      "mapRoute": [
+        318,
+        315,
+        451,
+        236
+      ],
+      "estimated": true,
+      "throwFrom": "A메인",
+      "plantAt": "나무"
     },
     {
       "id": "lotus-atk-a-viper-03",
@@ -629,7 +788,16 @@
       "title": "A메인에서 나무 연막",
       "filename": "A메인에서 나무 연막.mp4",
       "video": "바이퍼 라인업 영상파일/로터스/공격 A 라인업/나무/A메인에서 나무 연막.mp4",
-      "addedAt": "2026-11-27"
+      "addedAt": "2026-11-27",
+      "mapRoute": [
+        318,
+        315,
+        440,
+        221
+      ],
+      "estimated": true,
+      "throwFrom": "A메인",
+      "plantAt": "나무 연막"
     },
     {
       "id": "lotus-atk-a-viper-04",
@@ -642,7 +810,16 @@
       "title": "A메인에서 백사 뱀이빨",
       "filename": "A메인에서 백사 뱀이빨.mp4",
       "video": "바이퍼 라인업 영상파일/로터스/공격 A 라인업/백사(드롭)/A메인에서 백사 뱀이빨.mp4",
-      "addedAt": "2026-11-27"
+      "addedAt": "2026-11-27",
+      "mapRoute": [
+        318,
+        315,
+        460,
+        130
+      ],
+      "estimated": true,
+      "throwFrom": "A메인",
+      "plantAt": "백사"
     },
     {
       "id": "lotus-atk-a-viper-05",
@@ -655,7 +832,16 @@
       "title": "A메인에서 백사 원웨이 연막",
       "filename": "A메인에서 백사 원웨이 연막.mp4",
       "video": "바이퍼 라인업 영상파일/로터스/공격 A 라인업/백사(드롭)/A메인에서 백사 원웨이 연막.mp4",
-      "addedAt": "2026-11-27"
+      "addedAt": "2026-11-27",
+      "mapRoute": [
+        318,
+        315,
+        449,
+        138
+      ],
+      "estimated": true,
+      "throwFrom": "A메인",
+      "plantAt": "백사 원웨이"
     },
     {
       "id": "lotus-atk-a-viper-06",
@@ -668,7 +854,16 @@
       "title": "A메인에서 장막",
       "filename": "A 메인에서 장막.mp4",
       "video": "바이퍼 라인업 영상파일/로터스/공격 A 라인업/장막/A 메인에서 장막.mp4",
-      "addedAt": "2026-11-27"
+      "addedAt": "2026-11-27",
+      "mapRoute": [
+        318,
+        315,
+        420,
+        100
+      ],
+      "estimated": true,
+      "throwFrom": "A메인",
+      "plantAt": "A 장막 끝"
     },
     {
       "id": "sunset-atk-viper-01",
@@ -681,7 +876,16 @@
       "region": "중앙타일에서 A 사이트 장막",
       "filename": "중앙타일에서 A 사이트 장막.mp4",
       "video": "바이퍼 라인업 영상파일/선셋/공격/A사이트/중앙타일에서 A 사이트 장막.mp4",
-      "addedAt": "2026-11-30"
+      "addedAt": "2026-11-30",
+      "mapRoute": [
+        271,
+        247,
+        446,
+        83
+      ],
+      "estimated": true,
+      "throwFrom": "중앙타일",
+      "plantAt": "A사이트 장막 끝"
     },
     {
       "id": "sunset-atk-viper-02",
@@ -694,7 +898,16 @@
       "region": "중앙타일에서 A 사이트 짧게 먹는 장막",
       "filename": "중앙타일에서 A 사이트 짧게 먹는 장막.mp4",
       "video": "바이퍼 라인업 영상파일/선셋/공격/A사이트/중앙타일에서 A 사이트 짧게 먹는 장막.mp4",
-      "addedAt": "2026-11-30"
+      "addedAt": "2026-11-30",
+      "mapRoute": [
+        294,
+        280,
+        443,
+        116
+      ],
+      "estimated": true,
+      "throwFrom": "중앙타일 안쪽",
+      "plantAt": "A사이트 짧은 장막 끝"
     },
     {
       "id": "sunset-atk-viper-03",
@@ -710,7 +923,16 @@
       "addedAt": "2026-11-30",
       "shot": {
         "jump": true
-      }
+      },
+      "mapRoute": [
+        155,
+        391,
+        89,
+        244
+      ],
+      "estimated": true,
+      "throwFrom": "공격 스폰",
+      "plantAt": "마켓"
     },
     {
       "id": "sunset-atk-viper-04",
@@ -726,7 +948,16 @@
       "addedAt": "2026-11-30",
       "shot": {
         "jump": true
-      }
+      },
+      "mapRoute": [
+        155,
+        391,
+        36,
+        228
+      ],
+      "estimated": true,
+      "throwFrom": "공격 스폰",
+      "plantAt": "백사"
     },
     {
       "id": "sunset-atk-viper-05",
@@ -742,7 +973,16 @@
       "addedAt": "2026-11-30",
       "shot": {
         "jump": true
-      }
+      },
+      "mapRoute": [
+        204,
+        327,
+        77,
+        168
+      ],
+      "estimated": true,
+      "throwFrom": "중앙 하단",
+      "plantAt": "보바"
     },
     {
       "id": "sunset-atk-viper-06",
@@ -758,7 +998,16 @@
       "addedAt": "2026-11-30",
       "shot": {
         "crouch": true
-      }
+      },
+      "mapRoute": [
+        147,
+        381,
+        57,
+        144
+      ],
+      "estimated": true,
+      "throwFrom": "공격 스폰 앞",
+      "plantAt": "B 장막 끝"
     },
     {
       "id": "sunset-def-viper-07",
@@ -771,7 +1020,16 @@
       "region": "A메인 원웨이 연막",
       "filename": "A메인 원웨이 연막.mp4",
       "video": "바이퍼 라인업 영상파일/선셋/수비/A사이트/연막/A메인 원웨이 연막.mp4",
-      "addedAt": "2026-11-30"
+      "addedAt": "2026-11-30",
+      "mapRoute": [
+        336,
+        199,
+        353,
+        232
+      ],
+      "estimated": true,
+      "throwFrom": "A메인",
+      "plantAt": "A메인 원웨이"
     },
     {
       "id": "sunset-def-viper-08",
@@ -784,7 +1042,16 @@
       "region": "A터널에서 A사이트 전체장막",
       "filename": "A터널에서 A사이트 전체장막.mp4",
       "video": "바이퍼 라인업 영상파일/선셋/수비/A사이트/장막/A터널에서 A사이트 전체장막.mp4",
-      "addedAt": "2026-11-30"
+      "addedAt": "2026-11-30",
+      "mapRoute": [
+        482,
+        141,
+        289,
+        274
+      ],
+      "estimated": true,
+      "throwFrom": "A터널",
+      "plantAt": "A 전체 장막 끝"
     },
     {
       "id": "sunset-def-viper-09",
@@ -810,7 +1077,16 @@
       "region": "A로비박스에서 헤븐 연막",
       "filename": "A로비박스에서 헤븐 연막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/연막/A로비박스에서 헤븐 연막.mp4",
-      "addedAt": "2026-12-01"
+      "addedAt": "2026-12-01",
+      "mapRoute": [
+        431,
+        295,
+        383,
+        127
+      ],
+      "estimated": true,
+      "throwFrom": "A로비 박스",
+      "plantAt": "헤븐"
     },
     {
       "id": "bind-atk-a-viper-02",
@@ -823,7 +1099,16 @@
       "region": "A로비에서 욕탕 장막",
       "filename": "A로비에서 욕탕 장막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/장막/A로비에서 욕탕 장막.mp4",
-      "addedAt": "2026-12-01"
+      "addedAt": "2026-12-01",
+      "mapRoute": [
+        360,
+        381,
+        373,
+        126
+      ],
+      "estimated": true,
+      "throwFrom": "A로비",
+      "plantAt": "욕탕 장막 끝"
     },
     {
       "id": "bind-atk-b-viper-03",
@@ -836,7 +1121,16 @@
       "region": "A은신처에서 B사이트 장막",
       "filename": "A은신처에서 B사이트 장막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/공격/B사이트/장막/A은신처에서 B사이트 장막.mp4",
-      "addedAt": "2026-12-01"
+      "addedAt": "2026-12-01",
+      "mapRoute": [
+        318,
+        231,
+        132,
+        87
+      ],
+      "estimated": true,
+      "throwFrom": "A은신처",
+      "plantAt": "B 장막 끝"
     },
     {
       "id": "bind-atk-b-viper-04",
@@ -849,7 +1143,16 @@
       "region": "B롱에서 B사이트 장막",
       "filename": "B롱에서 B사이트 장막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/공격/B사이트/장막/B롱에서 B사이트 장막.mp4",
-      "addedAt": "2026-12-01"
+      "addedAt": "2026-12-01",
+      "mapRoute": [
+        73,
+        222,
+        204,
+        86
+      ],
+      "estimated": true,
+      "throwFrom": "B롱",
+      "plantAt": "B사이트 장막 끝"
     },
     {
       "id": "bind-def-a-viper-05",
@@ -862,7 +1165,16 @@
       "region": "욕탕 원웨이 연막",
       "filename": "욕탕원웨이 연막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/수비/A사이트/연막/욕탕원웨이 연막.mp4",
-      "addedAt": "2026-12-01"
+      "addedAt": "2026-12-01",
+      "mapRoute": [
+        381,
+        140,
+        384,
+        198
+      ],
+      "estimated": true,
+      "throwFrom": "욕탕 앞",
+      "plantAt": "욕탕 원웨이"
     },
     {
       "id": "bind-def-a-viper-06",
@@ -875,7 +1187,16 @@
       "region": "A사이트에서 B윈도우, 롱 장막",
       "filename": "A사이트에서 B윈도우,롱장막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/수비/A사이트/장막/A사이트에서 B윈도우,롱장막.mp4",
-      "addedAt": "2026-12-01"
+      "addedAt": "2026-12-01",
+      "mapRoute": [
+        319,
+        215,
+        90,
+        183
+      ],
+      "estimated": true,
+      "throwFrom": "A사이트",
+      "plantAt": "B롱"
     },
     {
       "id": "bind-def-b-viper-07",
@@ -888,7 +1209,16 @@
       "region": "B롱 원웨이 연막",
       "filename": "B롱 원웨이 연막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/수비/B사이트/연막/B롱 원웨이 연막.mp4",
-      "addedAt": "2026-12-01"
+      "addedAt": "2026-12-01",
+      "mapRoute": [
+        97,
+        188,
+        114,
+        190
+      ],
+      "estimated": true,
+      "throwFrom": "B롱 입구",
+      "plantAt": "B롱 원웨이"
     },
     {
       "id": "bind-def-b-viper-08",
@@ -901,7 +1231,16 @@
       "region": "B롱에서 B롱, A욕탕 장막",
       "filename": "B롱에서 B롱,A욕탕 장막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/수비/B사이트/장막/B롱에서 B롱,A욕탕 장막.mp4",
-      "addedAt": "2026-12-01"
+      "addedAt": "2026-12-01",
+      "mapRoute": [
+        97,
+        208,
+        426,
+        251
+      ],
+      "estimated": true,
+      "throwFrom": "B롱 안쪽",
+      "plantAt": "A욕탕"
     },
     {
       "id": "bind-def-b-viper-09",
@@ -914,7 +1253,16 @@
       "region": "B사이트에서 B윈도우, A메인 장막",
       "filename": "B사이트에서 B윈도우, A 메인 장막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/수비/B사이트/장막/B사이트에서 B윈도우, A 메인 장막.mp4",
-      "addedAt": "2026-12-01"
+      "addedAt": "2026-12-01",
+      "mapRoute": [
+        146,
+        177,
+        338,
+        216
+      ],
+      "estimated": true,
+      "throwFrom": "B사이트",
+      "plantAt": "A메인"
     },
     {
       "id": "abyss-atk-b-recon-01",
@@ -977,8 +1325,8 @@
       "mapRoute": [
         354,
         220,
-        375,
-        302
+        398,
+        319
       ],
       "shockRadius": 20
     },
@@ -1038,7 +1386,16 @@
       "region": "A숏에서 헤븐 연막",
       "filename": "A숏에서 헤븐 연막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/연막/A숏에서 헤븐 연막.mp4",
-      "addedAt": "2026-12-03"
+      "addedAt": "2026-12-03",
+      "mapRoute": [
+        353,
+        252,
+        383,
+        127
+      ],
+      "estimated": true,
+      "throwFrom": "A숏",
+      "plantAt": "헤븐"
     },
     {
       "id": "bind-atk-a-viper-11",
@@ -1051,7 +1408,16 @@
       "region": "A숏에서 사이트 장막",
       "filename": "A숏에서 사이트장막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/장막/A숏에서 사이트장막.mp4",
-      "addedAt": "2026-12-03"
+      "addedAt": "2026-12-03",
+      "mapRoute": [
+        353,
+        252,
+        348,
+        76
+      ],
+      "estimated": true,
+      "throwFrom": "A숏",
+      "plantAt": "A사이트 장막 끝"
     },
     {
       "id": "bind-atk-b-viper-12",
@@ -1077,7 +1443,16 @@
       "region": "B숏 안쪽에서 CT 연막",
       "filename": "B숏안쪽에서 CT연막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/공격/B사이트/연막/B숏안쪽에서 CT연막.mp4",
-      "addedAt": "2026-12-03"
+      "addedAt": "2026-12-03",
+      "mapRoute": [
+        210,
+        280,
+        163,
+        110
+      ],
+      "estimated": true,
+      "throwFrom": "B숏 안쪽",
+      "plantAt": "CT"
     },
     {
       "id": "bind-atk-b-viper-14",
@@ -1090,7 +1465,16 @@
       "region": "B숏에서 CT 연막",
       "filename": "B숏에서 CT연막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/공격/B사이트/연막/B숏에서 CT연막.mp4",
-      "addedAt": "2026-12-03"
+      "addedAt": "2026-12-03",
+      "mapRoute": [
+        210,
+        231,
+        163,
+        110
+      ],
+      "estimated": true,
+      "throwFrom": "B숏",
+      "plantAt": "CT"
     },
     {
       "id": "bind-atk-b-viper-15",
@@ -1103,7 +1487,16 @@
       "region": "B숏에서 ㄱ자, B롱 장막",
       "filename": "B숏에서 ㄱ자, B롱장막.mp4",
       "video": "바이퍼 라인업 영상파일/바인드/공격/B사이트/장막/B숏에서 ㄱ자, B롱장막.mp4",
-      "addedAt": "2026-12-03"
+      "addedAt": "2026-12-03",
+      "mapRoute": [
+        210,
+        280,
+        72,
+        147
+      ],
+      "estimated": true,
+      "throwFrom": "B숏 안쪽",
+      "plantAt": "B롱 방향 장막 끝"
     },
     {
       "id": "corrode-atk-a-fade-courtyard",
@@ -1387,7 +1780,14 @@
       "shot": {
         "crouch": false
       },
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "mapRoute": [
+        294,
+        199,
+        393,
+        205
+      ],
+      "estimated": true
     },
     {
       "id": "haven-def-c-molly-01",
@@ -1404,7 +1804,14 @@
       "shot": {
         "crouch": false
       },
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "mapRoute": [
+        200,
+        170,
+        84,
+        191
+      ],
+      "estimated": true
     },
     {
       "id": "abyss-atk-a-molly-01",

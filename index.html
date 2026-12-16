@@ -277,6 +277,13 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 
 #zoneStage{scroll-margin-top:85px}
 #zoneMode{margin-left:auto;flex:none}
+#mapFilters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+#mapFilters button:disabled{opacity:.45;cursor:default}
+#mapFilters:empty{display:none}
+#mapFilters button{font-size:13px;height:auto;min-height:34px;padding:6px 12px;border-radius:9px;white-space:normal}
+#mapFilters button[aria-pressed=true]{border-color:var(--accent);color:var(--accent-light);background:var(--faint)}
+#mapFilters button[data-filter="충격화살"][aria-pressed=true]{background:#ffdb59;color:#231b06;border-color:#ffdb59}
+#mapFilters .full-link{color:var(--accent-light)}
 .zone-legend,.zone-heading{display:flex;align-items:center;gap:14px}
 .zone-legend{font-size:12px;color:var(--muted);margin-bottom:12px;flex-wrap:wrap;gap:6px 14px}
 .zone-legend>span{font-size:14px;font-weight:800;color:var(--accent)}
@@ -399,11 +406,12 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
     <section id="zoneStage" class="stage" aria-labelledby="zoneTitle" hidden>
       <div class="stage-header">
         <span class="step-num">02</span>
-        <div><h2 id="zoneTitle">헤이븐 각불</h2><p>발사 또는 착지 구역을 먼저 선택하세요.</p></div>
+        <div><h2 id="zoneTitle">헤이븐 각불</h2><p id="zoneHint">발사 또는 착지 구역을 먼저 선택하세요.</p></div>
         <button type="button" class="round" id="zoneMode">목록으로 보기</button>
       </div>
+      <div id="mapFilters" role="group" aria-label="미니맵 영상 분류"></div>
       <div id="zoneView">
-        <div class="zone-legend"><span>● 발사</span><span>◆ 착지</span><small id="zoneNote"></small>
+        <div class="zone-legend"><span id="legendStart">● 발사</span><span id="legendEnd">◆ 착지</span><small id="zoneNote"></small>
           <button class="round" type="button" id="zoneReset" aria-label="미니맵 선택 초기화"><span aria-hidden="true">↺</span> 초기화</button>
         </div>
         <div class="zone-layout">
@@ -557,7 +565,13 @@ function thumbnailFor(item){
   return src.type==="youtube"?"https://i.ytimg.com/vi/"+src.id+"/hqdefault.jpg":null;
 }
 function byKind(){return state.lineups.filter(x=>x.kind===state.kind)}
-function byMap(){return byKind().filter(x=>x.map===state.map)}
+function onMap(){return byKind().filter(x=>x.map===state.map)}
+function mapGroup(item){
+  if(item.kind==="recon")return item.shockRadius?"충격화살":"각리콘";
+  if(item.kind==="viper")return ["장막","뱀이빨","연막"].find(key=>item.title.includes(key))||"기타";
+  return SIDE[item.side];
+}
+function byMap(){return onMap().filter(x=>!state.mapFilter||mapGroup(x)===state.mapFilter)}
 function bySide(){return byMap().filter(x=>x.side===state.side)}
 function atSite(){return bySide().filter(x=>x.site===state.site)}
 function fieldsOf(item){
@@ -574,7 +588,7 @@ function atPlant(){return atSite().filter(x=>fieldsOf(x).plant===state.plant)}
 function atThrow(){return atPlant().filter(x=>fieldsOf(x).throwFrom===state.throwFrom)}
 function resetAfter(level){
   state.viperGroup=null;
-  if(level==="kind"){state.map=null;state.side=null;state.site=null;state.plant=null;state.throwFrom=null}
+  if(level==="kind"){state.mapFilter=null;state.map=null;state.side=null;state.site=null;state.plant=null;state.throwFrom=null}
   if(level==="map"){state.side=null;state.site=null;state.plant=null;state.throwFrom=null}
   if(level==="side"){state.site=null;state.plant=null;state.throwFrom=null}
   if(level==="site"){state.plant=null;state.throwFrom=null}
@@ -613,7 +627,7 @@ function renderMaps(){
       b.type="button";b.setAttribute("aria-pressed",String(state.map===map));
       if(competitive)b.classList.add("rotation-map");
       if(byKind().some(item=>item.map===map&&isNewVideo(item)))b.append(newTag());
-      b.addEventListener("click",()=>{if(state.map!==map){listMode=false;state.map=map;resetAfter("map");render();if(!$("zoneStage").hidden)$("zoneStage").scrollIntoView({block:"start"})}});
+      b.addEventListener("click",()=>{if(state.map!==map){listMode=false;state.mapFilter=null;state.map=map;resetAfter("map");render();if(!$("zoneStage").hidden)$("zoneStage").scrollIntoView({block:"start"})}});
       list.append(b);
     });
     section.append(list);
@@ -723,15 +737,15 @@ const MINIMAPS={
   "코로드": "corrode",
   "헤이븐": "haven"
 };
-function routePath(item,from,to){
-  const [sx,sy,ex,ey]=item.mapRoute||[from.x,from.y,to.x,to.y];
+function routePath(item){
+  const [sx,sy,ex,ey]=item.mapRoute;
   // Start each dashed subpath at the launch end, including both edges of an area.
   const starts=item.launchArea?[item.launchArea[0],item.launchArea[2]]:[sx];
   return starts.map(x=>"M"+x+" "+sy+" L"+ex+" "+ey).join(" ");
 }
 function setRouteMap(image,map){
   image.src="media/minimaps/"+MINIMAPS[map]+".png";
-  image.style.setProperty("--map-angle",["바인드","선셋"].includes(map)?"0deg":"90deg");
+  image.style.setProperty("--map-angle",["바인드","선셋","서밋","로터스"].includes(map)?"0deg":"90deg");
   image.alt=map+" 미니맵";
 }
 const scanNote="예상 탐지 반경 · 벽과 높이 미반영";
@@ -748,19 +762,18 @@ function abilityRange(item){
   return svgElement("circle",{class:"scan-range",cx,cy,r:item.scanRadius,
     fill:"#46e2ff","fill-opacity":.16,stroke:"#73edff","stroke-width":2,"pointer-events":"none"});
 }
-function renderLineupRoute(panel,item,from,to){
+function renderLineupRoute(panel,item){
   const frame=node("div","zone-map route-map");
   const image=node("img");
   setRouteMap(image,item.map);
-  image.alt=item.throwFrom+" 발사, "+item.plantAt+" 착지";
+  image.alt=item.placementOnly?item.plantAt:item.throwFrom+" 발사, "+item.plantAt+" 착지";
   const overlay=svgElement("svg",{viewBox:$("zoneSvg").getAttribute("viewBox"),"aria-hidden":"true"});
   if(hasRange(item))overlay.append(abilityRange(item));
-  overlay.append(svgElement("path",{d:routePath(item,from,to)}));
-  for(const [index,zone] of [from,to].entries()){
+  if(!item.placementOnly)overlay.append(svgElement("path",{d:routePath(item)}));
+  for(const index of [0,1]){
+    if(item.placementOnly&&index===0)continue;
     const marker=svgElement("g",{class:index===0?"route-start":"route-end"});
-    if(zone?.points){
-      marker.append(svgElement("polygon",{points:zone.points,class:"route-area"}));
-    }else if(index===0&&item.launchArea){
+    if(index===0&&item.launchArea){
       const [x,y,right,bottom]=item.launchArea;
       marker.append(svgElement("rect",{x,y,width:right-x,height:bottom-y,class:"route-area"}));
     }else{
@@ -777,31 +790,30 @@ function renderLineupRoute(panel,item,from,to){
   button.setAttribute("aria-haspopup","dialog");
   button.append(frame,node("small",null,"지도 크게 보기 ↗"));
   const key=node("div","map-key");
-  key.append(node("span","launch","발사 · "+item.throwFrom),node("span","landing","착지 · "+item.plantAt));
+  if(item.placementOnly)key.append(node("span","landing","설치 · "+item.plantAt));
+  else key.append(node("span","launch","발사 · "+item.throwFrom),node("span","landing","착지 · "+item.plantAt));
+  if(item.estimated)key.append(node("small",null,"영상 기준 추정 위치"));
   if(item.shockRadius)key.append(node("small","shock-note","⚡ 충격화살 · 예상 피해 반경"));
   if(item.scanRadius)key.append(node("small","scan-note",scanNote));
   button.onclick=()=>{
-    $("routeZoomTitle").textContent=item.map+" · "+(item.shockRadius?"충격화살":item.mapRoute?CATS[item.kind].label:"임시 구역");
+    $("routeZoomTitle").textContent=item.map+" · "+(item.shockRadius?"충격화살":CATS[item.kind].label);
     $("zoomContent").replaceChildren(frame.cloneNode(true),key.cloneNode(true));
     $("routeZoom").showModal();
   };
-  panel.append(node("h3",null,item.map+" 미니맵"+(item.mapRoute?"":" · 임시 구역")),button,key);
+  panel.append(node("h3",null,item.map+" 미니맵"),button,key);
 }
 function renderViewerInfo(item){
   const panel=$("viewerInfo");
   panel.replaceChildren();
   const map=MINIMAPS[item.map];
   const shot=item.shot||{};
-  const haven=item.map==="헤이븐"&&item.kind==="molly";
-  const from=haven&&havenZones.find(z=>z.role==="launch"&&z.name===item.throwFrom);
-  const to=haven&&havenZones.find(z=>z.role==="landing"&&z.name===item.plantAt);
-  if(item.mapRoute||(from?.points&&to?.points)){
-    renderLineupRoute(panel,item,from,to);
+  if(item.mapRoute){
+    renderLineupRoute(panel,item);
   }else if(map){
     panel.append(node("h3",null,item.map+" 미니맵"));
     const frame=node("div","map-frame"), image=node("img"), key=node("div","map-key");
     image.alt=item.map+" 미니맵";
-    image.src="media/minimaps/"+map+".png";
+    setRouteMap(image,item.map);
     frame.append(image);
     for(const [field,label] of [["launch","발사"],["landing","착지"]]){
       const point=shot[field];
@@ -838,7 +850,7 @@ try{
 }catch{}
 function selectContext(item){
   resetAfter("kind");
-  Object.assign(state,{kind:item.kind,map:item.map,side:item.side,site:item.site});
+  Object.assign(state,{mapFilter:item.kind==="recon"?mapGroup(item):null,kind:item.kind,map:item.map,side:item.side,site:item.site});
   render();
 }
 function renderRecent(){
@@ -956,26 +968,7 @@ function renderVideos(){
     b.append(picture,meta);b.addEventListener("click",()=>openViewer(item));root.append(b);
   });
 }
-// Coordinates follow the uploaded PNGs in the rotated 500 × 500 viewBox.
-// mapRoute stores [startX, startY, endX, endY]. Polygon coordinates include the route anchor.
-const havenZones=[
-  ["A사이트","A사이트","landing"],
-  ["B사이트","B사이트","landing"],
-  ["C사이트","C사이트","landing"],
-  ["A숏","A숏","landing",377,199,"359,173 394,173 397,224 359,224"],
-  ["C롱","C롱","landing",87,237,"50,222 124,222 124,252 50,252"],
-  ["B","B","launch",250,155,"234,138 266,138 281,158 280,172 218,172 218,159"],
-  ["A숏","A숏","launch"],
-  ["A롱 안쪽","A롱 더 안쪽","launch"],
-  ["A롱 박스","A롱 박스","launch"],
-  ["A정원","A정원","launch"],
-  ["윈도우 앞","윈도우 앞","launch"],
-  ["B 입구","B사이트 입구","launch"],
-  ["CT","CT","launch"],
-  ["C로비","C로비","launch"],
-  ["C롱","C롱","launch"],
-  ["가라지","가라지 문 앞 박스","launch"]
-].map(([label,name,role,x,y,points])=>({label,name,role,x,y,points}));
+// mapRoute uses the displayed map's 500 × 500 viewBox.
 function svgElement(tag,attrs){
   const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
   for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
@@ -1012,17 +1005,39 @@ function showZonePreview(zone,items){
   },500);
 }
 function renderZoneMap(items){
-  const definitions=state.map==="헤이븐"?havenZones:[];
-  if(state.map!=="헤이븐"){
-    for(const [role,field] of [["launch","throwFrom"],["landing","plantAt"]]){
-      for(const name of new Set(items.map(item=>item[field]))){
-        definitions.push({name,label:name,role});
+  const zones=[];
+  for(const [role,field,offset] of [["launch","throwFrom",0],["landing","plantAt",2]]){
+    for(const item of items){
+      if(item.placementOnly&&role==="launch")continue;
+      const [x,y]=item.mapRoute.slice(offset);
+      const label=item[field];
+      // Keep nearby points selectable as a group. The viewer uses the individual route.
+      const existing=zones.find(z=>z.role===role&&Math.hypot(z.x-x,z.y-y)<(z.label===label?18:11));
+      if(existing){
+        existing.items.push(item);
+        if(!existing.labels.includes(label))existing.labels.push(label);
+        existing.label=existing.labels.join(" / ");
+      }else zones.push({role,label,labels:[label],items:[item],x,y});
+    }
+  }
+  // Spread crowded controls only. Keep the route and the viewer anchored to the video.
+  for(const zone of zones){
+    const offset=zone.role==="launch"?0:2;
+    zone.x=zone.items.reduce((sum,item)=>sum+item.mapRoute[offset],0)/zone.items.length;
+    zone.y=zone.items.reduce((sum,item)=>sum+item.mapRoute[offset+1],0)/zone.items.length;
+    zone.anchor=[zone.x,zone.y];
+  }
+  for(let pass=0;pass<5;pass++){
+    for(const [i,z] of zones.entries()){
+      for(const other of zones.slice(i+1)){
+        const dx=other.x-z.x,dy=other.y-z.y,dist=Math.hypot(dx,dy);
+        if(dist>=23||z.items[0].launchArea||other.items[0].launchArea)continue;
+        const shift=(23-dist)/2,ux=dist?dx/dist:1,uy=dist?dy/dist:0;
+        z.x-=ux*shift;z.y-=uy*shift;
+        other.x+=ux*shift;other.y+=uy*shift;
       }
     }
   }
-  const zones=definitions.map(zone=>({...zone,items:items.filter(item=>
-    (zone.points||item.mapRoute)&&zone.name===(zone.role==="launch"?item.throwFrom:item.plantAt)
-  )})).filter(zone=>zone.items.length);
   const results=$("zoneResults"),buttons=$("zoneButtons"),lines=$("zoneLines");
   buttons.replaceChildren();
   let selected=null;
@@ -1035,10 +1050,8 @@ function renderZoneMap(items){
   lines.replaceChildren(ranges);
   const paths=new Map();
   for(const item of items){
-    const from=zones.find(z=>z.role==="launch"&&z.items.includes(item));
-    const to=zones.find(z=>z.role==="landing"&&z.items.includes(item));
-    if(!from||!to)continue;
-    const path=svgElement("path",{d:routePath(item,from,to)});
+    if(item.placementOnly)continue;
+    const path=svgElement("path",{d:routePath(item)});
     lines.append(path);
     paths.set(item,path);
   }
@@ -1063,7 +1076,7 @@ function renderZoneMap(items){
     if(matches.length===1&&zone){restore();openViewer(matches[0]);return}
     selected=zone;
     for(const z of zones)z.button.setAttribute("aria-pressed",String(z===zone));
-    $("zoneSummary").textContent=(zone?zone.label+" · ":"지도에 표시된 "+(items.some(item=>item.shockRadius)?"라인업":CATS[state.kind].label)+" ")+matches.length+"개";
+    $("zoneSummary").textContent=(zone?zone.label+" · ":"지도에 표시된 "+(items.some(item=>item.shockRadius)?"충격화살":CATS[state.kind].label)+" ")+matches.length+"개";
     results.replaceChildren();
     for(const item of matches){
       const row=node("button","zone-result");
@@ -1078,41 +1091,34 @@ function renderZoneMap(items){
     restore();
   }
   for(const zone of zones){
-    const {label,role,points}=zone;
+    const {label,role}=zone;
     const launch=role==="launch";
     const button=svgElement("g",{class:"zone-area"+(launch?"":" target"),role:"button",tabindex:0,
-      "aria-label":label+(launch?" 발사":" 착지")+" "+zone.items.length+"개"});
+      "aria-label":label+(zone.items[0].placementOnly?" 설치":launch?" 발사":" 착지")+" "+zone.items.length+"개"});
     zone.button=button;
-    if(points){
-      button.append(svgElement("polygon",{points}));
-    }else{
+    {
       const routes=zone.items.filter(item=>item.mapRoute);
-      const offset=launch?0:2;
-      const cx=routes.reduce((sum,item)=>sum+item.mapRoute[offset],0)/routes.length;
-      const cy=routes.reduce((sum,item)=>sum+item.mapRoute[offset+1],0)/routes.length;
+      const {x:cx,y:cy,anchor:[x1,y1]}=zone;
       const area=launch&&routes[0]?.launchArea;
-      zone.x=cx;
-      zone.y=cy;
+      if(Math.hypot(cx-x1,cy-y1)>5){
+        button.append(svgElement("line",{x1,y1,x2:cx,y2:cy,stroke:"currentColor","stroke-width":2,"pointer-events":"none"}));
+      }
       if(area){
         const [left,top,right,bottom]=area;
         button.append(svgElement("polygon",{points:[left,top,right,top,right,bottom,left,bottom].join(" ")}));
       }else{
-        // Keep adjacent launch points independently tappable even when their hit areas overlap.
         let radius=19;
-        if(launch){
-          for(const other of items){
-            if(!other.mapRoute||other.throwFrom===zone.name)continue;
-            const [x,y]=other.mapRoute;
-            radius=Math.min(radius,Math.hypot(cx-x,cy-y)/2);
-          }
+        for(const other of zones){
+          if(other===zone)continue;
+          radius=Math.min(radius,Math.hypot(cx-other.x,cy-other.y)/2);
         }
         const shock=!launch&&routes.every(item=>item.shockRadius);
-        button.append(svgElement("circle",{cx,cy,r:Math.max(10,radius),fill:"transparent"}));
+        button.append(svgElement("circle",{cx,cy,r:Math.max(6,radius),fill:"transparent"}));
         if(shock){
           button.setAttribute("aria-label",label+" 충격화살 착지 "+routes.length+"개");
           button.append(shockIcon(cx,cy));
         }else button.append(
-          svgElement("circle",{cx,cy,r:9,class:"zone-ring"}),
+          svgElement("circle",{cx,cy,r:Math.min(9,Math.max(5,radius-1)),class:"zone-ring"}),
           svgElement("circle",{cx,cy,r:3,fill:"currentColor"}));
       }
     }
@@ -1133,18 +1139,59 @@ function renderZoneMap(items){
   choose(null);
 }
 $("zoneMode").onclick=()=>{listMode=!listMode;resetAfter("map");render()};
+function renderMapFilters(){
+  const box=$("mapFilters");
+  box.replaceChildren();
+  const items=onMap();
+  const groups=new Set(items.filter(x=>x.mapRoute).map(mapGroup));
+  const sova=state.kind==="recon";
+  const options=sova?["각리콘","충격화살"]:state.kind==="viper"?["장막","연막","뱀이빨","기타"]:[SIDE.atk,SIDE.def];
+  if(!groups.has(state.mapFilter))state.mapFilter=sova?options.find(k=>groups.has(k)):null;
+  if(groups.size>1||sova){
+    for(const group of [...(sova?[]:[null]),...options]){
+      if(group&&!groups.has(group)&&!sova)continue;
+      const button=node("button","round",group||"전체");
+      button.type="button";
+      button.dataset.filter=group||"전체";
+      button.disabled=!!group&&!groups.has(group);
+      if(button.disabled)button.title="등록된 영상이 없어요";
+      button.setAttribute("aria-pressed",String(state.mapFilter===group));
+      button.onclick=()=>{
+        resetAfter("map");
+        state.mapFilter=group;
+        if(sova)history.replaceState(null,"","#"+MINIMAPS[state.map]+(group==="충격화살"?"-shock":"-recon"));
+        renderFinder();
+        box.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+      };
+      box.append(button);
+    }
+  }
+  for(const item of items.filter(x=>x.fullVideo)){
+    const button=node("button","round full-link","▶ 풀영상 · "+item.title.replace(/ 풀영상$/,""));
+    button.type="button";
+    button.onclick=()=>openViewer(item);
+    box.append(button);
+  }
+}
 function renderFinder(){
   stopZonePreview();
+  renderMapFilters();
   const all=state.map?byMap():[];
-  const mapped=all.filter(item=>item.mapRoute||(item.kind==="molly"&&item.map==="헤이븐"));
+  const mapped=all.filter(item=>item.mapRoute);
   const supported=mapped.length>0;
   $("zoneStage").hidden=!supported;
   if(!supported)listMode=false;
   if(supported){
-    $("zoneTitle").textContent=state.map+" "+CATS[state.kind].label+(mapped.some(item=>item.shockRadius)?" · 충격화살":"");
-    $("zoneNote").textContent=mapped.some(item=>item.shockRadius)?"착지점에 마우스를 올려 보세요 · 하늘색 탐지 / ⚡ 노란색 피해 · 예상 반경":
-      mapped.some(item=>item.scanRadius)?"착지점에 마우스를 올려 보세요 · "+scanNote:state.map==="헤이븐"?"공격은 영상별 맵 표시 기준 · 수비는 임시 구역":
-      mapped.length===all.length?"":"B사이트 공격 "+mapped.length+"개 표시 · 나머지 영상은 목록에서 볼 수 있어요.";
+    const trap=state.kind==="cypher";
+    const shock=mapped.some(item=>item.shockRadius);
+    $("zoneTitle").textContent=state.map+" "+(state.kind==="recon"?"소바":CATS[state.kind].label);
+    $("zoneHint").textContent=trap?"설치 위치를 선택하세요.":"발사 또는 착지 구역을 먼저 선택하세요.";
+    $("legendStart").hidden=trap;
+    $("legendEnd").style.color=shock?"var(--ink)":"";
+    $("legendEnd").textContent=trap?"● 설치":shock?"⚡ 충격화살":"◆ 착지";
+    $("zoneNote").textContent=shock?"착지점에 마우스를 올리면 예상 피해 반경이 보여요":
+      mapped.some(item=>item.scanRadius)?"착지점에 마우스를 올려 보세요 · "+scanNote:
+      mapped.some(item=>item.estimated)?"영상 기준 추정 위치":"";
     $("zoneSvg").setAttribute("aria-label",state.map+" 구역 선택");
     setRouteMap($("zoneMap").querySelector("img"),state.map);
   }
@@ -1179,6 +1226,7 @@ $("copyLineup").onclick=async()=>{
 $("closeViewer").addEventListener("click",()=>$("viewer").close());
 $("viewer").addEventListener("click",e=>{if(e.target===$("viewer"))$("viewer").close()});
 $("viewer").addEventListener("close",()=>{
+  if($("viewer").open)return;
   const url=new URL(location.href);
   url.searchParams.delete("lineup");history.replaceState(null,"",url);
   const media=$("viewerMedia"),v=media.querySelector("video");
@@ -1234,12 +1282,13 @@ render();
 void checkPageVersion();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)void checkPageVersion()});
 function openLinkedMap(){
-  const linked=state.lineups.find(item=>item.mapRoute&&location.hash==="#"+MINIMAPS[item.map]+"-"+item.kind);
+  const linked=state.lineups.find(item=>item.mapRoute&&location.hash==="#"+MINIMAPS[item.map]+"-"+(item.shockRadius?"shock":item.kind));
   if(!linked)return;
   const map=linked.map;
   listMode=false;
   resetAfter("map");
   state.kind=linked.kind;
+  state.mapFilter=linked.kind==="recon"?mapGroup(linked):null;
   state.map=map;
   render();
   $("zoneStage").scrollIntoView();
