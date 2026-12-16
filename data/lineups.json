@@ -1233,14 +1233,19 @@
       "video": "바이퍼 라인업 영상파일/바인드/수비/B사이트/장막/B롱에서 B롱,A욕탕 장막.mp4",
       "addedAt": "2026-12-01",
       "mapRoute": [
-        97,
-        208,
-        426,
-        251
+        120,
+        222,
+        65,
+        221
       ],
-      "estimated": true,
       "throwFrom": "B롱 안쪽",
-      "plantAt": "A욕탕"
+      "plantAt": "A욕탕",
+      "screenExit": [
+        478,
+        260,
+        407,
+        267
+      ]
     },
     {
       "id": "bind-def-b-viper-09",

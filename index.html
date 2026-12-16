@@ -310,12 +310,18 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 #zoneLines{filter:drop-shadow(0 0 2px #259affaa)}
 #zoneLines path.dim{opacity:.15}
 #zoneLines path.hot,.route-map path{opacity:1;stroke:#91dfff;stroke-width:3.2}
-#zoneLines path.toxic-screen,.route-map path.toxic-screen{
-  stroke:#58f379;stroke-width:4;stroke-dasharray:none;animation:none;opacity:.86;
+#zoneLines .toxic-screen path,.route-map .toxic-screen path{
+  stroke:#68ef8b;stroke-width:1.9;stroke-dasharray:none;animation:none;opacity:.58;
 }
-#zoneLines path.toxic-screen.dim{opacity:.18}
-#zoneLines path.toxic-screen.hot,.route-map path.toxic-screen{stroke:#81ff93;stroke-width:5;opacity:1}
-.screen-map #zoneLines{filter:drop-shadow(0 0 3px #35ed6577)}
+#zoneLines .toxic-screen.dim path{opacity:.13}
+#zoneLines .toxic-screen.hot path,.route-map .toxic-screen path{stroke:#82f89e;stroke-width:2.2;opacity:.79}
+#zoneLines .toxic-screen path.wall,.route-map .toxic-screen path.wall{
+  stroke:#a0a8b3;stroke-width:1.15;opacity:.095;
+}
+#zoneLines .toxic-screen.dim path.wall{opacity:.035}
+.screen-map #zoneLines{filter:none}
+.map-sides:first-child{border:0;padding-left:0;margin-right:5px}
+#mapFilters [data-map-side="def"][aria-pressed=true]{color:var(--coral);border-color:var(--coral)}
 .screen-map .zone-area{color:#71ff8b}
 .zone-area:is(.hot,:focus-visible) .combined-point{filter:drop-shadow(0 0 4px #e5fc70)}
 .zone-legend #combinedLegend{color:#e5fc70}
@@ -592,9 +598,20 @@ function mapGroup(item){
   return "기타";
 }
 function isScreen(item){return item.kind==="viper"&&!item.fullVideo&&mapGroup(item)==="장막"}
-function byMap(){return onMap().filter(x=>!state.mapFilter||mapGroup(x)===state.mapFilter)}
-function routeLine(item){
-  return svgElement("path",{d:routePath(item),class:isScreen(item)?"toxic-screen":"route-line"});
+function byMap(){return onMap().filter(x=>!x.fullVideo&&(!state.mapFilter||mapGroup(x)===state.mapFilter))}
+// Map PNG alpha separates playable floor from walls. Each SVG owns its mask.
+function floorMask(layer,map,id){
+  const mask=svgElement("mask",{id,maskUnits:"userSpaceOnUse",x:0,y:0,width:500,height:500,style:"mask-type:alpha"});
+  mask.append(svgElement("image",{href:mapSrc(map),width:500,height:500,transform:"rotate("+mapAngle(map)+" 250 250)"}));
+  layer.append(mask);
+  return "url(#"+id+")";
+}
+function routeLine(item,mask){
+  const d=routePath(item);
+  if(!isScreen(item))return svgElement("path",{d,class:"route-line"});
+  const group=svgElement("g",{class:"toxic-screen"});
+  group.append(svgElement("path",{d,class:"wall"}),svgElement("path",{d,class:"floor",mask}));
+  return group;
 }
 function bySide(){return byMap().filter(x=>x.side===state.side)}
 function atSite(){return bySide().filter(x=>x.site===state.site)}
@@ -667,7 +684,7 @@ function renderMaps(){
   makeGroup("그 외 맵","현재 경쟁전에서는 제외 · 눌러서 펼치기",NON_ROTATION_MAPS,false);
 }
 function renderSides(){
-  $("sideStage").hidden=!state.map;
+  $("sideStage").hidden=!state.map||state.kind==="viper";
   if(!state.map)return;
   $("sideMap").textContent=state.map;
   document.querySelectorAll("[data-side]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.side===state.side)));
@@ -763,13 +780,20 @@ const MINIMAPS={
 };
 function routePath(item){
   const [sx,sy,ex,ey]=item.mapRoute;
+  // A Bind teleporter splits one screen into two disconnected segments.
+  if(item.screenExit){
+    const [x,y,u,v]=item.screenExit;
+    return "M"+sx+" "+sy+" L"+ex+" "+ey+" M"+x+" "+y+" L"+u+" "+v;
+  }
   // Start each dashed subpath at the launch end, including both edges of an area.
   const starts=item.launchArea?[item.launchArea[0],item.launchArea[2]]:[sx];
   return starts.map(x=>"M"+x+" "+sy+" L"+ex+" "+ey).join(" ");
 }
+function mapSrc(map){return "media/minimaps/"+MINIMAPS[map]+".png"}
+function mapAngle(map){return ["바인드","선셋","서밋","로터스"].includes(map)?0:90}
 function setRouteMap(image,map){
-  image.src="media/minimaps/"+MINIMAPS[map]+".png";
-  image.style.setProperty("--map-angle",["바인드","선셋","서밋","로터스"].includes(map)?"0deg":"90deg");
+  image.src=mapSrc(map);
+  image.style.setProperty("--map-angle",mapAngle(map)+"deg");
   image.alt=map+" 미니맵";
 }
 const scanNote="예상 탐지 반경 · 벽과 높이 미반영";
@@ -799,7 +823,7 @@ function renderLineupRoute(panel,item){
   image.alt=isScreen(item)?item.throwFrom+" 장막 방향":item.combinedPoint?item.plantAt+" 발사·착지":item.placementOnly?item.plantAt:item.throwFrom+" 발사, "+item.plantAt+" 착지";
   const overlay=svgElement("svg",{viewBox:$("zoneSvg").getAttribute("viewBox"),"aria-hidden":"true"});
   if(hasRange(item))overlay.append(abilityRange(item));
-  if(!item.placementOnly&&!item.combinedPoint)overlay.append(routeLine(item));
+  if(!item.placementOnly&&!item.combinedPoint)overlay.append(routeLine(item,isScreen(item)?floorMask(overlay,item.map,"viewerFloor"):null));
   for(const index of [0,1]){
     if(item.placementOnly&&index===0)continue;
     if(index===1&&(isScreen(item)||item.combinedPoint))continue;
@@ -832,7 +856,12 @@ function renderLineupRoute(panel,item){
   if(item.scanRadius)key.append(node("small","scan-note",scanNote));
   button.onclick=()=>{
     $("routeZoomTitle").textContent=item.map+" · "+(item.shockRadius?"충격화살":CATS[item.kind].label);
-    $("zoomContent").replaceChildren(frame.cloneNode(true),key.cloneNode(true));
+    const zoom=frame.cloneNode(true);
+    if(isScreen(item)){
+      zoom.querySelector("mask").id="zoomFloor";
+      zoom.querySelector(".floor").setAttribute("mask","url(#zoomFloor)");
+    }
+    $("zoomContent").replaceChildren(zoom,key.cloneNode(true));
     $("routeZoom").showModal();
   };
   panel.append(node("h3",null,item.map+" 미니맵"),button,key);
@@ -1083,10 +1112,11 @@ function renderZoneMap(items){
   }
   const ranges=svgElement("g",{});
   lines.replaceChildren(ranges);
+  const mask=items.some(isScreen)?floorMask(lines,state.map,"finderFloor"):null;
   const paths=new Map();
   for(const item of items){
     if(item.placementOnly||item.combinedPoint)continue;
-    const path=routeLine(item);
+    const path=routeLine(item,mask);
     lines.append(path);
     paths.set(item,path);
   }
@@ -1177,11 +1207,19 @@ function renderZoneMap(items){
   $("zoneReset").onclick=()=>choose(null);
   choose(null);
 }
-$("zoneMode").onclick=()=>{listMode=!listMode;resetAfter("map");render()};
+$("zoneMode").onclick=()=>{
+  listMode=!listMode;
+  resetAfter(state.kind==="viper"?"side":"map");
+  render();
+};
 function renderMapFilters(){
   const box=$("mapFilters");
   box.replaceChildren();
-  const items=onMap();
+  const allItems=onMap();
+  const viper=state.kind==="viper";
+  const availableSides=new Set(allItems.filter(x=>x.mapRoute).map(x=>x.side));
+  if(viper&&!availableSides.has(state.side))state.side=availableSides.has("atk")?"atk":availableSides.has("def")?"def":null;
+  const items=viper?allItems.filter(x=>x.side===state.side):allItems;
   const groups=new Set(items.filter(x=>x.mapRoute).map(mapGroup));
   const sova=state.kind==="recon";
   const options=skillOrder[state.kind];
@@ -1196,17 +1234,17 @@ function renderMapFilters(){
       if(button.disabled)button.title="등록된 영상이 없어요";
       button.setAttribute("aria-pressed",String(state.mapFilter===group));
       button.onclick=()=>{
-        resetAfter("map");
+        resetAfter(viper?"side":"map");
         state.mapFilter=group;
         if(sova)history.replaceState(null,"","#"+MINIMAPS[state.map]+(group==="충격화살"?"-shock":"-recon"));
         renderFinder();
-        box.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+        box.querySelector('[data-filter][aria-pressed="true"]')?.focus({preventScroll:true});
       };
       box.append(button);
     }
   }
-  const sides=new Set(byMap().map(x=>x.side));
-  if(state.kind==="molly"&&!listMode&&sides.size>1){
+  const sides=viper?availableSides:new Set(byMap().map(x=>x.side));
+  if((viper&&sides.size)||(state.kind==="molly"&&!listMode&&sides.size>1)){
     if(!sides.has(state.side))state.side="atk";
     const sideBox=node("div","map-sides");
     sideBox.setAttribute("role","group");
@@ -1214,14 +1252,18 @@ function renderMapFilters(){
     for(const side of ["atk","def"]){
       const button=node("button","round",SIDE[side]);
       button.type="button";button.dataset.mapSide=side;
+      button.disabled=!sides.has(side);
+      if(button.disabled)button.title="등록된 영상이 없어요";
       button.setAttribute("aria-pressed",String(state.side===side));
       button.onclick=()=>{
-        resetAfter("map");state.side=side;renderFinder();
+        resetAfter("map");state.side=side;
+        if(viper)history.replaceState(null,"","#"+MINIMAPS[state.map]+"-viper-"+side);
+        renderFinder();
         box.querySelector('[data-map-side="'+side+'"]').focus({preventScroll:true});
       };
       sideBox.append(button);
     }
-    box.append(sideBox);
+    if(viper)box.prepend(sideBox);else box.append(sideBox);
   }
   for(const item of items.filter(x=>x.fullVideo)){
     const button=node("button","round full-link","▶ 풀영상 · "+item.title.replace(/ 풀영상$/,""));
@@ -1233,7 +1275,7 @@ function renderMapFilters(){
 function renderFinder(){
   stopZonePreview();
   renderMapFilters();
-  const all=state.map?byMap():[];
+  const all=state.map?(state.kind==="viper"?bySide():byMap()):[];
   const mapped=all.filter(item=>item.mapRoute&&(listMode||state.kind!=="molly"||!state.side||item.side===state.side));
   const supported=mapped.length>0;
   $("zoneStage").hidden=!supported;
@@ -1260,7 +1302,7 @@ function renderFinder(){
   $("zoneMode").textContent=listMode?"미니맵으로 보기":"목록으로 보기 ("+all.length+")";
   $("zoneView").hidden=listMode;
   if(supported&&!listMode){
-    for(const id of ["sideStage","siteStage","plantStage","throwStage","videoStage"])$(id).hidden=true;
+    for(const id of ["sideStage","siteStage","plantStage","throwStage","viperStage","videoStage"])$(id).hidden=true;
     $("results").replaceChildren();
     renderZoneMap(mapped);
     return;
@@ -1344,12 +1386,15 @@ render();
 void checkPageVersion();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)void checkPageVersion()});
 function openLinkedMap(){
-  const linked=state.lineups.find(item=>item.mapRoute&&location.hash==="#"+MINIMAPS[item.map]+"-"+(item.shockRadius?"shock":item.kind));
+  const sideLink=location.hash.match(/^#([a-z]+)-viper-(atk|def)$/);
+  const linked=state.lineups.find(item=>item.mapRoute&&(sideLink?
+    item.kind==="viper"&&MINIMAPS[item.map]===sideLink[1]&&item.side===sideLink[2]:location.hash==="#"+MINIMAPS[item.map]+"-"+(item.shockRadius?"shock":item.kind)));
   if(!linked)return;
   const map=linked.map;
   listMode=false;
   resetAfter("map");
   state.kind=linked.kind;
+  if(sideLink)state.side=sideLink[2];
   state.mapFilter=linked.kind==="recon"?mapGroup(linked):null;
   state.map=map;
   render();
