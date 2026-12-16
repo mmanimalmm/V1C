@@ -195,6 +195,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 .route-zoom-button small{display:block;margin-top:5px;font-size:inherit}
 #routeZoom{width:min(680px,91vw,78dvh);padding:12px}
 #routeZoom form{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.shock-note{color:#ffdb59;flex-basis:100%;font-weight:700}
 .scan-note{color:#73edff;flex-basis:100%}
 .route-map .route-start{color:#38f4bd}
 .route-map .route-end{color:#ff6876}
@@ -289,6 +290,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 .zone-area{cursor:pointer;color:#38f4bd;outline:none}
 .zone-area.target{color:#ff6876}
 .zone-area polygon,.zone-ring{fill:currentColor;fill-opacity:.31;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.zone-area:is(.hot,:focus-visible) .shock-icon{filter:drop-shadow(0 0 3px #ffd643)}
 .zone-area.dim{opacity:.34}
 .zone-area:is(.hot,[aria-pressed=true],:focus-visible) :is(polygon,.zone-ring){fill-opacity:.72;stroke:#fff;filter:drop-shadow(0 0 4px currentColor)}
 #zoneLines path,.route-map path{
@@ -733,8 +735,16 @@ function setRouteMap(image,map){
   image.alt=map+" 미니맵";
 }
 const scanNote="예상 탐지 반경 · 벽과 높이 미반영";
-function scanCircle(item){
+function shockIcon(cx,cy){
+  return svgElement("polyline",{class:"shock-icon",transform:"translate("+cx+" "+cy+")",
+    points:"2,-15 -10,2 -2,2 -5,15 10,-4 2,-4 7,-15 2,-15",fill:"#ffe15b",
+    stroke:"#241a05","stroke-width":2,"stroke-linejoin":"round","pointer-events":"none"});
+}
+function hasRange(item){return item.scanRadius||item.shockRadius}
+function abilityRange(item){
   const [,,cx,cy]=item.mapRoute;
+  if(item.shockRadius)return svgElement("circle",{class:"shock-range",cx,cy,r:item.shockRadius,
+    fill:"#ffab23","fill-opacity":.32,stroke:"#ffdc59","stroke-width":2,"pointer-events":"none"});
   return svgElement("circle",{class:"scan-range",cx,cy,r:item.scanRadius,
     fill:"#46e2ff","fill-opacity":.16,stroke:"#73edff","stroke-width":2,"pointer-events":"none"});
 }
@@ -744,7 +754,7 @@ function renderLineupRoute(panel,item,from,to){
   setRouteMap(image,item.map);
   image.alt=item.throwFrom+" 발사, "+item.plantAt+" 착지";
   const overlay=svgElement("svg",{viewBox:$("zoneSvg").getAttribute("viewBox"),"aria-hidden":"true"});
-  if(item.scanRadius)overlay.append(scanCircle(item));
+  if(hasRange(item))overlay.append(abilityRange(item));
   overlay.append(svgElement("path",{d:routePath(item,from,to)}));
   for(const [index,zone] of [from,to].entries()){
     const marker=svgElement("g",{class:index===0?"route-start":"route-end"});
@@ -755,7 +765,8 @@ function renderLineupRoute(panel,item,from,to){
       marker.append(svgElement("rect",{x,y,width:right-x,height:bottom-y,class:"route-area"}));
     }else{
       const [cx,cy]=item.mapRoute.slice(index*2);
-      marker.append(svgElement("circle",{cx,cy,r:13,class:"route-point"}),
+      if(index===1&&item.shockRadius)marker.append(shockIcon(cx,cy));
+      else marker.append(svgElement("circle",{cx,cy,r:13,class:"route-point"}),
         svgElement("circle",{cx,cy,r:5,fill:"currentColor"}));
     }
     overlay.append(marker);
@@ -767,9 +778,10 @@ function renderLineupRoute(panel,item,from,to){
   button.append(frame,node("small",null,"지도 크게 보기 ↗"));
   const key=node("div","map-key");
   key.append(node("span","launch","발사 · "+item.throwFrom),node("span","landing","착지 · "+item.plantAt));
+  if(item.shockRadius)key.append(node("small","shock-note","⚡ 충격화살 · 예상 피해 반경"));
   if(item.scanRadius)key.append(node("small","scan-note",scanNote));
   button.onclick=()=>{
-    $("routeZoomTitle").textContent=item.map+" · "+(item.mapRoute?CATS[item.kind].label:"임시 구역");
+    $("routeZoomTitle").textContent=item.map+" · "+(item.shockRadius?"충격화살":item.mapRoute?CATS[item.kind].label:"임시 구역");
     $("zoomContent").replaceChildren(frame.cloneNode(true),key.cloneNode(true));
     $("routeZoom").showModal();
   };
@@ -858,7 +870,7 @@ function openViewer(item){
   const src=sourceOf(item);
   $("viewerTitle").textContent=item.region||item.title||"라인업 영상";
   const extra=item.kind==="molly"?[fieldsOf(item).plant,fieldsOf(item).throwFrom+"에서"]: [];
-  $("viewerMeta").textContent=[CATS[item.kind]?.label,item.map,SIDE[item.side],siteLabel(item.site),...extra].filter(Boolean).join(" · ");
+  $("viewerMeta").textContent=[item.shockRadius?"충격화살":CATS[item.kind]?.label,item.map,SIDE[item.side],siteLabel(item.site),...extra].filter(Boolean).join(" · ");
   $("viewerNote").textContent=item.note||"";
   $("viewerNote").hidden=!item.note;
   const link=$("viewerLink");link.hidden=!src.original;
@@ -1031,7 +1043,7 @@ function renderZoneMap(items){
     paths.set(item,path);
   }
   function highlight(matches,showScan=false){
-    ranges.replaceChildren(...(showScan?matches.filter(item=>item.scanRadius).map(scanCircle):[]));
+    ranges.replaceChildren(...(showScan?matches.filter(hasRange).map(abilityRange):[]));
     for(const zone of zones){
       const active=matches.some(item=>zone.items.includes(item));
       zone.button.classList.toggle("hot",active);
@@ -1051,7 +1063,7 @@ function renderZoneMap(items){
     if(matches.length===1&&zone){restore();openViewer(matches[0]);return}
     selected=zone;
     for(const z of zones)z.button.setAttribute("aria-pressed",String(z===zone));
-    $("zoneSummary").textContent=(zone?zone.label+" · ":"지도에 표시된 "+CATS[state.kind].label+" ")+matches.length+"개";
+    $("zoneSummary").textContent=(zone?zone.label+" · ":"지도에 표시된 "+(items.some(item=>item.shockRadius)?"라인업":CATS[state.kind].label)+" ")+matches.length+"개";
     results.replaceChildren();
     for(const item of matches){
       const row=node("button","zone-result");
@@ -1094,7 +1106,12 @@ function renderZoneMap(items){
             radius=Math.min(radius,Math.hypot(cx-x,cy-y)/2);
           }
         }
-        button.append(svgElement("circle",{cx,cy,r:Math.max(10,radius),fill:"transparent"}),
+        const shock=!launch&&routes.every(item=>item.shockRadius);
+        button.append(svgElement("circle",{cx,cy,r:Math.max(10,radius),fill:"transparent"}));
+        if(shock){
+          button.setAttribute("aria-label",label+" 충격화살 착지 "+routes.length+"개");
+          button.append(shockIcon(cx,cy));
+        }else button.append(
           svgElement("circle",{cx,cy,r:9,class:"zone-ring"}),
           svgElement("circle",{cx,cy,r:3,fill:"currentColor"}));
       }
@@ -1124,8 +1141,9 @@ function renderFinder(){
   $("zoneStage").hidden=!supported;
   if(!supported)listMode=false;
   if(supported){
-    $("zoneTitle").textContent=state.map+" "+CATS[state.kind].label;
-    $("zoneNote").textContent=mapped.some(item=>item.scanRadius)?"착지점에 마우스를 올려 보세요 · "+scanNote:state.map==="헤이븐"?"공격은 영상별 맵 표시 기준 · 수비는 임시 구역":
+    $("zoneTitle").textContent=state.map+" "+CATS[state.kind].label+(mapped.some(item=>item.shockRadius)?" · 충격화살":"");
+    $("zoneNote").textContent=mapped.some(item=>item.shockRadius)?"착지점에 마우스를 올려 보세요 · 하늘색 탐지 / ⚡ 노란색 피해 · 예상 반경":
+      mapped.some(item=>item.scanRadius)?"착지점에 마우스를 올려 보세요 · "+scanNote:state.map==="헤이븐"?"공격은 영상별 맵 표시 기준 · 수비는 임시 구역":
       mapped.length===all.length?"":"B사이트 공격 "+mapped.length+"개 표시 · 나머지 영상은 목록에서 볼 수 있어요.";
     $("zoneSvg").setAttribute("aria-label",state.map+" 구역 선택");
     setRouteMap($("zoneMap").querySelector("img"),state.map);
