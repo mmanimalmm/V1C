@@ -1167,14 +1167,14 @@
       "video": "바이퍼 라인업 영상파일/바인드/수비/A사이트/연막/욕탕원웨이 연막.mp4",
       "addedAt": "2026-12-01",
       "mapRoute": [
-        381,
-        140,
+        384,
+        198,
         384,
         198
       ],
-      "estimated": true,
-      "throwFrom": "욕탕 앞",
-      "plantAt": "욕탕 원웨이"
+      "throwFrom": "욕탕 원웨이",
+      "plantAt": "욕탕 원웨이",
+      "combinedPoint": true
     },
     {
       "id": "bind-def-a-viper-06",

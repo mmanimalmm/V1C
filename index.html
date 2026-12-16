@@ -279,6 +279,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 #zoneMode{margin-left:auto;flex:none}
 #mapFilters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
 #mapFilters button:disabled{opacity:.45;cursor:default}
+.map-sides{display:flex;gap:6px;border-left:1px solid var(--stroke);padding-left:10px}
 #mapFilters:empty{display:none}
 #mapFilters button{font-size:13px;height:auto;min-height:34px;padding:6px 12px;border-radius:9px;white-space:normal}
 #mapFilters button[aria-pressed=true]{border-color:var(--accent);color:var(--accent-light);background:var(--faint)}
@@ -309,6 +310,17 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 #zoneLines{filter:drop-shadow(0 0 2px #259affaa)}
 #zoneLines path.dim{opacity:.15}
 #zoneLines path.hot,.route-map path{opacity:1;stroke:#91dfff;stroke-width:3.2}
+#zoneLines path.toxic-screen,.route-map path.toxic-screen{
+  stroke:#58f379;stroke-width:4;stroke-dasharray:none;animation:none;opacity:.86;
+}
+#zoneLines path.toxic-screen.dim{opacity:.18}
+#zoneLines path.toxic-screen.hot,.route-map path.toxic-screen{stroke:#81ff93;stroke-width:5;opacity:1}
+.screen-map #zoneLines{filter:drop-shadow(0 0 3px #35ed6577)}
+.screen-map .zone-area{color:#71ff8b}
+.zone-area:is(.hot,:focus-visible) .combined-point{filter:drop-shadow(0 0 4px #e5fc70)}
+.zone-legend #combinedLegend{color:#e5fc70}
+:root[data-theme="light"] .zone-legend #combinedLegend{color:#586904}
+.map-key .combined-key{background:#e5fc70;color:#172516}
 @media(prefers-reduced-motion:reduce){#zoneLines path,.route-map path{animation:none}}
 #zoneTip{position:absolute;width:min(210px,60%);padding:10px 12px;background:#081326f7;color:#fff;border:1px solid #506984;border-radius:10px;font-size:13px;pointer-events:none;box-shadow:0 8px 24px #0006}
 #zoneTip small{display:block;color:#c3d4e4}
@@ -411,7 +423,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
       </div>
       <div id="mapFilters" role="group" aria-label="미니맵 영상 분류"></div>
       <div id="zoneView">
-        <div class="zone-legend"><span id="legendStart">● 발사</span><span id="legendEnd">◆ 착지</span><small id="zoneNote"></small>
+        <div class="zone-legend"><span id="legendStart">● 발사</span><span id="legendEnd">◆ 착지</span><span id="combinedLegend" hidden>◉ 발사·착지</span><small id="zoneNote"></small>
           <button class="round" type="button" id="zoneReset" aria-label="미니맵 선택 초기화"><span aria-hidden="true">↺</span> 초기화</button>
         </div>
         <div class="zone-layout">
@@ -566,12 +578,24 @@ function thumbnailFor(item){
 }
 function byKind(){return state.lineups.filter(x=>x.kind===state.kind)}
 function onMap(){return byKind().filter(x=>x.map===state.map)}
+const skillOrder={
+  molly:["연막","각불"],recon:["각리콘","충격화살"],ghost:["각귀체"],
+  viper:["장막","연막","뱀이빨","기타"],cypher:["CCTV","트랩","기타"]
+};
 function mapGroup(item){
+  if(item.skill)return item.skill;
+  if(item.kind==="molly")return item.title.includes("연막")?"연막":"각불";
+  if(item.kind==="cypher")return /CCTV|카메라|캠/i.test(item.title)?"CCTV":/트랩|함정/.test(item.title)?"트랩":"기타";
+  if(item.kind==="ghost")return "각귀체";
   if(item.kind==="recon")return item.shockRadius?"충격화살":"각리콘";
   if(item.kind==="viper")return ["장막","뱀이빨","연막"].find(key=>item.title.includes(key))||"기타";
-  return SIDE[item.side];
+  return "기타";
 }
+function isScreen(item){return item.kind==="viper"&&!item.fullVideo&&mapGroup(item)==="장막"}
 function byMap(){return onMap().filter(x=>!state.mapFilter||mapGroup(x)===state.mapFilter)}
+function routeLine(item){
+  return svgElement("path",{d:routePath(item),class:isScreen(item)?"toxic-screen":"route-line"});
+}
 function bySide(){return byMap().filter(x=>x.side===state.side)}
 function atSite(){return bySide().filter(x=>x.site===state.site)}
 function fieldsOf(item){
@@ -762,18 +786,27 @@ function abilityRange(item){
   return svgElement("circle",{class:"scan-range",cx,cy,r:item.scanRadius,
     fill:"#46e2ff","fill-opacity":.16,stroke:"#73edff","stroke-width":2,"pointer-events":"none"});
 }
+function combinedMarker(cx,cy,r){
+  const marker=svgElement("g",{class:"combined-point","pointer-events":"none"});
+  marker.append(svgElement("circle",{cx,cy,r,fill:"#172516",stroke:"#e5fc70","stroke-width":3}),
+    svgElement("circle",{cx,cy,r:r*.5,fill:"#e5fc70"}));
+  return marker;
+}
 function renderLineupRoute(panel,item){
   const frame=node("div","zone-map route-map");
   const image=node("img");
   setRouteMap(image,item.map);
-  image.alt=item.placementOnly?item.plantAt:item.throwFrom+" 발사, "+item.plantAt+" 착지";
+  image.alt=isScreen(item)?item.throwFrom+" 장막 방향":item.combinedPoint?item.plantAt+" 발사·착지":item.placementOnly?item.plantAt:item.throwFrom+" 발사, "+item.plantAt+" 착지";
   const overlay=svgElement("svg",{viewBox:$("zoneSvg").getAttribute("viewBox"),"aria-hidden":"true"});
   if(hasRange(item))overlay.append(abilityRange(item));
-  if(!item.placementOnly)overlay.append(svgElement("path",{d:routePath(item)}));
+  if(!item.placementOnly&&!item.combinedPoint)overlay.append(routeLine(item));
   for(const index of [0,1]){
     if(item.placementOnly&&index===0)continue;
+    if(index===1&&(isScreen(item)||item.combinedPoint))continue;
     const marker=svgElement("g",{class:index===0?"route-start":"route-end"});
-    if(index===0&&item.launchArea){
+    if(item.combinedPoint){
+      marker.append(combinedMarker(...item.mapRoute.slice(0,2),14));
+    }else if(index===0&&item.launchArea){
       const [x,y,right,bottom]=item.launchArea;
       marker.append(svgElement("rect",{x,y,width:right-x,height:bottom-y,class:"route-area"}));
     }else{
@@ -790,7 +823,9 @@ function renderLineupRoute(panel,item){
   button.setAttribute("aria-haspopup","dialog");
   button.append(frame,node("small",null,"지도 크게 보기 ↗"));
   const key=node("div","map-key");
-  if(item.placementOnly)key.append(node("span","landing","설치 · "+item.plantAt));
+  if(item.combinedPoint)key.append(node("span","combined-key","발사·착지 · "+item.plantAt));
+  else if(isScreen(item))key.append(node("span","launch","장막 시작 · "+item.throwFrom));
+  else if(item.placementOnly)key.append(node("span","landing","설치 · "+item.plantAt));
   else key.append(node("span","launch","발사 · "+item.throwFrom),node("span","landing","착지 · "+item.plantAt));
   if(item.estimated)key.append(node("small",null,"영상 기준 추정 위치"));
   if(item.shockRadius)key.append(node("small","shock-note","⚡ 충격화살 · 예상 피해 반경"));
@@ -850,7 +885,7 @@ try{
 }catch{}
 function selectContext(item){
   resetAfter("kind");
-  Object.assign(state,{mapFilter:item.kind==="recon"?mapGroup(item):null,kind:item.kind,map:item.map,side:item.side,site:item.site});
+  Object.assign(state,{mapFilter:item.fullVideo?null:mapGroup(item),kind:item.kind,map:item.map,side:item.side,site:item.site});
   render();
 }
 function renderRecent(){
@@ -1008,7 +1043,7 @@ function renderZoneMap(items){
   const zones=[];
   for(const [role,field,offset] of [["launch","throwFrom",0],["landing","plantAt",2]]){
     for(const item of items){
-      if(item.placementOnly&&role==="launch")continue;
+      if((item.placementOnly&&role==="launch")||((isScreen(item)||item.combinedPoint)&&role==="landing"))continue;
       const [x,y]=item.mapRoute.slice(offset);
       const label=item[field];
       // Keep nearby points selectable as a group. The viewer uses the individual route.
@@ -1050,8 +1085,8 @@ function renderZoneMap(items){
   lines.replaceChildren(ranges);
   const paths=new Map();
   for(const item of items){
-    if(item.placementOnly)continue;
-    const path=svgElement("path",{d:routePath(item)});
+    if(item.placementOnly||item.combinedPoint)continue;
+    const path=routeLine(item);
     lines.append(path);
     paths.set(item,path);
   }
@@ -1076,7 +1111,7 @@ function renderZoneMap(items){
     if(matches.length===1&&zone){restore();openViewer(matches[0]);return}
     selected=zone;
     for(const z of zones)z.button.setAttribute("aria-pressed",String(z===zone));
-    $("zoneSummary").textContent=(zone?zone.label+" · ":"지도에 표시된 "+(items.some(item=>item.shockRadius)?"충격화살":CATS[state.kind].label)+" ")+matches.length+"개";
+    $("zoneSummary").textContent=(zone?zone.label+" · ":"지도에 표시된 "+state.mapFilter+" ")+matches.length+"개";
     results.replaceChildren();
     for(const item of matches){
       const row=node("button","zone-result");
@@ -1095,6 +1130,7 @@ function renderZoneMap(items){
     const launch=role==="launch";
     const button=svgElement("g",{class:"zone-area"+(launch?"":" target"),role:"button",tabindex:0,
       "aria-label":label+(zone.items[0].placementOnly?" 설치":launch?" 발사":" 착지")+" "+zone.items.length+"개"});
+    if(isScreen(zone.items[0]))button.setAttribute("aria-label",label+" 장막 시작점 "+zone.items.length+"개");
     zone.button=button;
     {
       const routes=zone.items.filter(item=>item.mapRoute);
@@ -1114,7 +1150,10 @@ function renderZoneMap(items){
         }
         const shock=!launch&&routes.every(item=>item.shockRadius);
         button.append(svgElement("circle",{cx,cy,r:Math.max(6,radius),fill:"transparent"}));
-        if(shock){
+        if(routes[0].combinedPoint){
+          button.setAttribute("aria-label",label+" 발사·착지");
+          button.append(combinedMarker(cx,cy,10));
+        }else if(shock){
           button.setAttribute("aria-label",label+" 충격화살 착지 "+routes.length+"개");
           button.append(shockIcon(cx,cy));
         }else button.append(
@@ -1145,15 +1184,15 @@ function renderMapFilters(){
   const items=onMap();
   const groups=new Set(items.filter(x=>x.mapRoute).map(mapGroup));
   const sova=state.kind==="recon";
-  const options=sova?["각리콘","충격화살"]:state.kind==="viper"?["장막","연막","뱀이빨","기타"]:[SIDE.atk,SIDE.def];
-  if(!groups.has(state.mapFilter))state.mapFilter=sova?options.find(k=>groups.has(k)):null;
-  if(groups.size>1||sova){
-    for(const group of [...(sova?[]:[null]),...options]){
-      if(group&&!groups.has(group)&&!sova)continue;
-      const button=node("button","round",group||"전체");
+  const options=skillOrder[state.kind];
+  if(!groups.has(state.mapFilter))state.mapFilter=options.find(key=>groups.has(key))||null;
+  if(groups.size){
+    for(const group of options){
+      if(!groups.has(group)&&group!==options[0]&&!sova)continue;
+      const button=node("button","round",group);
       button.type="button";
-      button.dataset.filter=group||"전체";
-      button.disabled=!!group&&!groups.has(group);
+      button.dataset.filter=group;
+      button.disabled=!groups.has(group);
       if(button.disabled)button.title="등록된 영상이 없어요";
       button.setAttribute("aria-pressed",String(state.mapFilter===group));
       button.onclick=()=>{
@@ -1166,6 +1205,24 @@ function renderMapFilters(){
       box.append(button);
     }
   }
+  const sides=new Set(byMap().map(x=>x.side));
+  if(state.kind==="molly"&&!listMode&&sides.size>1){
+    if(!sides.has(state.side))state.side="atk";
+    const sideBox=node("div","map-sides");
+    sideBox.setAttribute("role","group");
+    sideBox.setAttribute("aria-label","진영");
+    for(const side of ["atk","def"]){
+      const button=node("button","round",SIDE[side]);
+      button.type="button";button.dataset.mapSide=side;
+      button.setAttribute("aria-pressed",String(state.side===side));
+      button.onclick=()=>{
+        resetAfter("map");state.side=side;renderFinder();
+        box.querySelector('[data-map-side="'+side+'"]').focus({preventScroll:true});
+      };
+      sideBox.append(button);
+    }
+    box.append(sideBox);
+  }
   for(const item of items.filter(x=>x.fullVideo)){
     const button=node("button","round full-link","▶ 풀영상 · "+item.title.replace(/ 풀영상$/,""));
     button.type="button";
@@ -1177,16 +1234,21 @@ function renderFinder(){
   stopZonePreview();
   renderMapFilters();
   const all=state.map?byMap():[];
-  const mapped=all.filter(item=>item.mapRoute);
+  const mapped=all.filter(item=>item.mapRoute&&(listMode||state.kind!=="molly"||!state.side||item.side===state.side));
   const supported=mapped.length>0;
   $("zoneStage").hidden=!supported;
   if(!supported)listMode=false;
   if(supported){
-    const trap=state.kind==="cypher";
+    const trap=mapped.every(item=>item.placementOnly);
+    const screen=mapped.every(isScreen);
+    $("zoneMap").classList.toggle("screen-map",screen);
+    $("combinedLegend").hidden=!mapped.some(item=>item.combinedPoint);
     const shock=mapped.some(item=>item.shockRadius);
     $("zoneTitle").textContent=state.map+" "+(state.kind==="recon"?"소바":CATS[state.kind].label);
-    $("zoneHint").textContent=trap?"설치 위치를 선택하세요.":"발사 또는 착지 구역을 먼저 선택하세요.";
+    $("zoneHint").textContent=trap?"설치 위치를 선택하세요.":screen?"장막의 시작점을 선택하세요.":"발사 또는 착지 구역을 먼저 선택하세요.";
     $("legendStart").hidden=trap;
+    $("legendStart").textContent=screen?"● 장막 시작점":"● 발사";
+    $("legendEnd").hidden=screen;
     $("legendEnd").style.color=shock?"var(--ink)":"";
     $("legendEnd").textContent=trap?"● 설치":shock?"⚡ 충격화살":"◆ 착지";
     $("zoneNote").textContent=shock?"착지점에 마우스를 올리면 예상 피해 반경이 보여요":
