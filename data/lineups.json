@@ -548,7 +548,16 @@
       "region": "A문에서 A 사이트",
       "filename": "A문에서 A 사이트.mp4",
       "video": "각리콘영상파일/선셋_각리콘/공격/A사이트/A문에서 A 사이트.mp4",
-      "addedAt": "2026-11-26"
+      "addedAt": "2026-11-26",
+      "throwFrom": "A문",
+      "plantAt": "A사이트",
+      "mapRoute": [
+        363,
+        329,
+        381,
+        221
+      ],
+      "scanRadius": 114
     },
     {
       "id": "sunset-atk-b-recon-01",
@@ -560,7 +569,16 @@
       "region": "T베이스에서 B사이트 백사",
       "filename": "T베이스에서 B사이트 백사.mp4",
       "video": "각리콘영상파일/선셋_각리콘/공격/B사이트/T베이스에서 B사이트 백사.mp4",
-      "addedAt": "2026-11-26"
+      "addedAt": "2026-11-26",
+      "throwFrom": "T베이스",
+      "plantAt": "B사이트 백사",
+      "mapRoute": [
+        221,
+        392,
+        88,
+        178
+      ],
+      "scanRadius": 114
     },
     {
       "id": "corrode-def-b-cypher-01",
@@ -908,7 +926,16 @@
       "region": "B메인에서 B사이트 리콘",
       "filename": "B메인에서 B사이트리콘.mp4",
       "video": "각리콘영상파일/어비스_각리콘/공격/B사이트/B메인에서 B사이트리콘.mp4",
-      "addedAt": "2026-12-02"
+      "addedAt": "2026-12-02",
+      "throwFrom": "B메인",
+      "plantAt": "B사이트",
+      "mapRoute": [
+        145,
+        345,
+        32,
+        230
+      ],
+      "scanRadius": 114
     },
     {
       "id": "abyss-def-a-recon-01",
@@ -920,7 +947,16 @@
       "region": "A사이트에서 A메인 리콘",
       "filename": "A사이트에서 A메인 리콘.mp4",
       "video": "각리콘영상파일/어비스_각리콘/수비/A사이트/A사이트에서 A메인 리콘.mp4",
-      "addedAt": "2026-12-02"
+      "addedAt": "2026-12-02",
+      "throwFrom": "A사이트",
+      "plantAt": "A메인",
+      "mapRoute": [
+        489,
+        163,
+        419,
+        314
+      ],
+      "scanRadius": 114
     },
     {
       "id": "abyss-def-a-recon-02",
@@ -935,7 +971,16 @@
       "addedAt": "2026-12-02",
       "shot": {
         "bounces": 1
-      }
+      },
+      "throwFrom": "A헤븐 안쪽",
+      "plantAt": "A궁포",
+      "mapRoute": [
+        354,
+        220,
+        375,
+        302
+      ],
+      "scanRadius": 114
     },
     {
       "id": "abyss-def-a-recon-03",
@@ -950,7 +995,16 @@
       "addedAt": "2026-12-02",
       "shot": {
         "bounces": 2
-      }
+      },
+      "throwFrom": "A헤븐 입구",
+      "plantAt": "A사이트",
+      "mapRoute": [
+        385,
+        262,
+        478,
+        211
+      ],
+      "scanRadius": 114
     },
     {
       "id": "abyss-def-b-recon-01",
@@ -962,7 +1016,16 @@
       "region": "A사이트에서 B카운터 리콘",
       "filename": "A사이트에서 B카운터리콘.mp4",
       "video": "각리콘영상파일/어비스_각리콘/수비/B사이트/A사이트에서 B카운터리콘.mp4",
-      "addedAt": "2026-12-02"
+      "addedAt": "2026-12-02",
+      "throwFrom": "A사이트 안쪽",
+      "plantAt": "B사이트 카운터",
+      "mapRoute": [
+        426,
+        176,
+        33,
+        201
+      ],
+      "scanRadius": 114
     },
     {
       "id": "bind-atk-a-viper-10",
@@ -1052,7 +1115,16 @@
       "region": "A안뜰",
       "filename": "A로비에서 A안뜰귀체.mp4",
       "video": "각귀체영상파일/코로드/공격/A사이트/A로비에서 A안뜰귀체.mp4",
-      "addedAt": "2026-12-07"
+      "addedAt": "2026-12-07",
+      "throwFrom": "A로비",
+      "plantAt": "A안뜰",
+      "mapRoute": [
+        368,
+        337,
+        355,
+        246
+      ],
+      "scanRadius": 99
     },
     {
       "id": "haven-atk-a-molly-01",

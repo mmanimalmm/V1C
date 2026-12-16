@@ -195,6 +195,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 .route-zoom-button small{display:block;margin-top:5px;font-size:inherit}
 #routeZoom{width:min(680px,91vw,78dvh);padding:12px}
 #routeZoom form{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.scan-note{color:#73edff;flex-basis:100%}
 .route-map .route-start{color:#38f4bd}
 .route-map .route-end{color:#ff6876}
 .route-map .route-point{fill:#091123;stroke:currentColor;stroke-width:5}
@@ -728,8 +729,14 @@ function routePath(item,from,to){
 }
 function setRouteMap(image,map){
   image.src="media/minimaps/"+MINIMAPS[map]+".png";
-  image.style.setProperty("--map-angle",map==="바인드"?"0deg":"90deg");
+  image.style.setProperty("--map-angle",["바인드","선셋"].includes(map)?"0deg":"90deg");
   image.alt=map+" 미니맵";
+}
+const scanNote="예상 탐지 반경 · 벽과 높이 미반영";
+function scanCircle(item){
+  const [,,cx,cy]=item.mapRoute;
+  return svgElement("circle",{class:"scan-range",cx,cy,r:item.scanRadius,
+    fill:"#46e2ff","fill-opacity":.16,stroke:"#73edff","stroke-width":2,"pointer-events":"none"});
 }
 function renderLineupRoute(panel,item,from,to){
   const frame=node("div","zone-map route-map");
@@ -737,6 +744,7 @@ function renderLineupRoute(panel,item,from,to){
   setRouteMap(image,item.map);
   image.alt=item.throwFrom+" 발사, "+item.plantAt+" 착지";
   const overlay=svgElement("svg",{viewBox:$("zoneSvg").getAttribute("viewBox"),"aria-hidden":"true"});
+  if(item.scanRadius)overlay.append(scanCircle(item));
   overlay.append(svgElement("path",{d:routePath(item,from,to)}));
   for(const [index,zone] of [from,to].entries()){
     const marker=svgElement("g",{class:index===0?"route-start":"route-end"});
@@ -759,8 +767,9 @@ function renderLineupRoute(panel,item,from,to){
   button.append(frame,node("small",null,"지도 크게 보기 ↗"));
   const key=node("div","map-key");
   key.append(node("span","launch","발사 · "+item.throwFrom),node("span","landing","착지 · "+item.plantAt));
+  if(item.scanRadius)key.append(node("small","scan-note",scanNote));
   button.onclick=()=>{
-    $("routeZoomTitle").textContent=item.map+" · "+(item.mapRoute?"각불":"임시 구역");
+    $("routeZoomTitle").textContent=item.map+" · "+(item.mapRoute?CATS[item.kind].label:"임시 구역");
     $("zoomContent").replaceChildren(frame.cloneNode(true),key.cloneNode(true));
     $("routeZoom").showModal();
   };
@@ -1010,7 +1019,8 @@ function renderZoneMap(items){
     const common=zone.items.filter(item=>selected.items.includes(item));
     return common.length?common:zone.items;
   }
-  lines.replaceChildren();
+  const ranges=svgElement("g",{});
+  lines.replaceChildren(ranges);
   const paths=new Map();
   for(const item of items){
     const from=zones.find(z=>z.role==="launch"&&z.items.includes(item));
@@ -1020,7 +1030,8 @@ function renderZoneMap(items){
     lines.append(path);
     paths.set(item,path);
   }
-  function highlight(matches){
+  function highlight(matches,showScan=false){
+    ranges.replaceChildren(...(showScan?matches.filter(item=>item.scanRadius).map(scanCircle):[]));
     for(const zone of zones){
       const active=matches.some(item=>zone.items.includes(item));
       zone.button.classList.toggle("hot",active);
@@ -1040,14 +1051,14 @@ function renderZoneMap(items){
     if(matches.length===1&&zone){restore();openViewer(matches[0]);return}
     selected=zone;
     for(const z of zones)z.button.setAttribute("aria-pressed",String(z===zone));
-    $("zoneSummary").textContent=(zone?zone.label+" · ":"지도에 표시된 각불 ")+matches.length+"개";
+    $("zoneSummary").textContent=(zone?zone.label+" · ":"지도에 표시된 "+CATS[state.kind].label+" ")+matches.length+"개";
     results.replaceChildren();
     for(const item of matches){
       const row=node("button","zone-result");
       row.type="button";row.dataset.id=item.id;
       row.append(node("small",item.side,SIDE[item.side]),node("span",null,item.title));
       row.onclick=()=>{stopZonePreview();openViewer(item)};
-      row.onmouseenter=row.onfocus=()=>highlight([item]);
+      row.onmouseenter=row.onfocus=()=>highlight([item],true);
       row.onmouseleave=row.onblur=restore;
       results.append(row);
     }
@@ -1088,8 +1099,8 @@ function renderZoneMap(items){
           svgElement("circle",{cx,cy,r:3,fill:"currentColor"}));
       }
     }
-    button.onmouseenter=()=>{if(matchMedia("(hover:hover)").matches){const matches=candidates(zone);highlight(matches);showZonePreview(zone,matches)}};
-    button.onfocus=()=>highlight(candidates(zone));
+    button.onmouseenter=()=>{if(matchMedia("(hover:hover)").matches){const matches=candidates(zone);highlight(matches,!launch);showZonePreview(zone,matches)}};
+    button.onfocus=()=>highlight(candidates(zone),!launch);
     button.onmouseleave=button.onblur=restore;
     button.onclick=()=>choose(selected===zone?null:zone);
     button.onkeydown=e=>{
@@ -1107,14 +1118,14 @@ function renderZoneMap(items){
 $("zoneMode").onclick=()=>{listMode=!listMode;resetAfter("map");render()};
 function renderFinder(){
   stopZonePreview();
-  const all=state.kind==="molly"&&state.map?byMap():[];
-  const mapped=all.filter(item=>item.mapRoute||item.map==="헤이븐");
+  const all=state.map?byMap():[];
+  const mapped=all.filter(item=>item.mapRoute||(item.kind==="molly"&&item.map==="헤이븐"));
   const supported=mapped.length>0;
   $("zoneStage").hidden=!supported;
   if(!supported)listMode=false;
   if(supported){
-    $("zoneTitle").textContent=state.map+" 각불";
-    $("zoneNote").textContent=state.map==="헤이븐"?"공격은 영상별 맵 표시 기준 · 수비는 임시 구역":
+    $("zoneTitle").textContent=state.map+" "+CATS[state.kind].label;
+    $("zoneNote").textContent=mapped.some(item=>item.scanRadius)?"착지점에 마우스를 올려 보세요 · "+scanNote:state.map==="헤이븐"?"공격은 영상별 맵 표시 기준 · 수비는 임시 구역":
       mapped.length===all.length?"":"B사이트 공격 "+mapped.length+"개 표시 · 나머지 영상은 목록에서 볼 수 있어요.";
     $("zoneSvg").setAttribute("aria-label",state.map+" 구역 선택");
     setRouteMap($("zoneMap").querySelector("img"),state.map);
@@ -1205,11 +1216,12 @@ render();
 void checkPageVersion();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)void checkPageVersion()});
 function openLinkedMap(){
-  const map=Object.keys(MINIMAPS).find(name=>location.hash==="#"+MINIMAPS[name]+"-molly");
-  if(!map||!state.lineups.some(item=>item.map===map&&item.mapRoute))return;
+  const linked=state.lineups.find(item=>item.mapRoute&&location.hash==="#"+MINIMAPS[item.map]+"-"+item.kind);
+  if(!linked)return;
+  const map=linked.map;
   listMode=false;
   resetAfter("map");
-  state.kind="molly";
+  state.kind=linked.kind;
   state.map=map;
   render();
   $("zoneStage").scrollIntoView();
