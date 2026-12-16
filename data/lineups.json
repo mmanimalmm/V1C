@@ -1101,12 +1101,11 @@
       "video": "바이퍼 라인업 영상파일/바인드/공격/A사이트/장막/A로비에서 욕탕 장막.mp4",
       "addedAt": "2026-12-01",
       "mapRoute": [
-        360,
-        381,
-        373,
-        126
+        374,
+        300,
+        369,
+        82
       ],
-      "estimated": true,
       "throwFrom": "A로비",
       "plantAt": "욕탕 장막 끝"
     },
@@ -1125,12 +1124,17 @@
       "mapRoute": [
         318,
         231,
-        132,
-        87
+        281,
+        201
       ],
-      "estimated": true,
       "throwFrom": "A은신처",
-      "plantAt": "B 장막 끝"
+      "plantAt": "B 장막 끝",
+      "screenExit": [
+        248,
+        213,
+        116,
+        119
+      ]
     },
     {
       "id": "bind-atk-b-viper-04",
