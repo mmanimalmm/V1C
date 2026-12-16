@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "lineups": [
     {
       "id": "bind-a-molly-01",
@@ -1333,6 +1333,222 @@
         "crouch": false
       },
       "addedAt": "2026-12-15"
+    },
+    {
+      "id": "abyss-atk-a-molly-01",
+      "kind": "molly",
+      "map": "어비스",
+      "side": "atk",
+      "site": "A",
+      "title": "A로비 박스에서 A사이트",
+      "region": "A로비 박스에서 A사이트",
+      "filename": "A로비박스에서 A사이트.mp4",
+      "throwFrom": "A로비 박스",
+      "plantAt": "A사이트",
+      "video": "각불영상파일/어비스_각불/공격/A사이트/A로비박스에서 A사이트.mp4",
+      "shot": {
+        "crouch": false
+      },
+      "addedAt": "2026-12-16",
+      "mapImage": "각불영상파일/어비스_각불/공격/A사이트/A로비박스에서 A사이트(맵이미지).png",
+      "mapRoute": [
+        367.5,
+        412.5,
+        440.5,
+        238
+      ]
+    },
+    {
+      "id": "abyss-atk-a-molly-02",
+      "kind": "molly",
+      "map": "어비스",
+      "side": "atk",
+      "site": "A",
+      "title": "A로비에서 A사이트",
+      "region": "A로비에서 A사이트",
+      "filename": "A로비에서 A사이트.mp4",
+      "throwFrom": "A로비",
+      "plantAt": "A사이트",
+      "video": "각불영상파일/어비스_각불/공격/A사이트/A로비에서 A사이트.mp4",
+      "shot": {
+        "crouch": false
+      },
+      "addedAt": "2026-12-16",
+      "mapImage": "각불영상파일/어비스_각불/공격/A사이트/A로비에서 A사이트(맵이미지).png",
+      "mapRoute": [
+        352,
+        430,
+        440.75,
+        235.75
+      ]
+    },
+    {
+      "id": "abyss-atk-a-molly-03",
+      "kind": "molly",
+      "map": "어비스",
+      "side": "atk",
+      "site": "A",
+      "title": "A메인 우측에서 A사이트",
+      "region": "A메인 우측에서 A사이트",
+      "filename": "A메인우측에서 A사이트.mp4",
+      "throwFrom": "A메인 우측",
+      "plantAt": "A사이트",
+      "video": "각불영상파일/어비스_각불/공격/A사이트/A메인우측에서 A사이트.mp4",
+      "shot": {
+        "crouch": false
+      },
+      "addedAt": "2026-12-16",
+      "mapImage": "각불영상파일/어비스_각불/공격/A사이트/A메인우측에서 A사이트(맵이미지).png",
+      "mapRoute": [
+        488.75,
+        308.25,
+        441,
+        237
+      ]
+    },
+    {
+      "id": "abyss-atk-a-molly-04",
+      "kind": "molly",
+      "map": "어비스",
+      "side": "atk",
+      "site": "A",
+      "title": "A메인 좌측에서 A사이트",
+      "region": "A메인 좌측에서 A사이트",
+      "filename": "A메인좌측에서 A사이트.mp4",
+      "throwFrom": "A메인 좌측",
+      "plantAt": "A사이트",
+      "video": "각불영상파일/어비스_각불/공격/A사이트/A메인좌측에서 A사이트.mp4",
+      "shot": {
+        "crouch": false
+      },
+      "addedAt": "2026-12-16",
+      "mapImage": "각불영상파일/어비스_각불/공격/A사이트/A메인좌측에서 A사이트(맵이미지).png",
+      "mapRoute": [
+        423.5,
+        339,
+        440.25,
+        236.25
+      ]
+    },
+    {
+      "id": "abyss-atk-a-molly-05",
+      "kind": "molly",
+      "map": "어비스",
+      "side": "atk",
+      "site": "A",
+      "title": "A헤븐에서 A사이트",
+      "region": "A헤븐에서 A사이트",
+      "filename": "A헤븐에서 A사이트.mp4",
+      "throwFrom": "A헤븐",
+      "plantAt": "A사이트",
+      "video": "각불영상파일/어비스_각불/공격/A사이트/A헤븐에서 A사이트.mp4",
+      "shot": {
+        "crouch": false
+      },
+      "addedAt": "2026-12-16",
+      "mapImage": "각불영상파일/어비스_각불/공격/A사이트/A헤븐에서 A사이트(맵이미지).png",
+      "mapRoute": [
+        361.25,
+        222.25,
+        439.75,
+        237.75
+      ]
+    },
+    {
+      "id": "abyss-atk-a-molly-06",
+      "kind": "molly",
+      "map": "어비스",
+      "side": "atk",
+      "site": "A",
+      "title": "CT에서 A사이트",
+      "region": "CT에서 A사이트",
+      "filename": "CT에서 A사이트.mp4",
+      "throwFrom": "CT",
+      "plantAt": "A사이트",
+      "video": "각불영상파일/어비스_각불/공격/A사이트/CT에서 A사이트.mp4",
+      "shot": {
+        "crouch": false
+      },
+      "addedAt": "2026-12-16",
+      "mapImage": "각불영상파일/어비스_각불/공격/A사이트/CT에서 A사이트(맵이미지).png",
+      "mapRoute": [
+        454.5,
+        117.5,
+        439.75,
+        236.25
+      ]
+    },
+    {
+      "id": "abyss-atk-b-molly-01",
+      "kind": "molly",
+      "map": "어비스",
+      "side": "atk",
+      "site": "B",
+      "title": "B메인 드럼통에서 B사이트 오픈설",
+      "region": "B메인 드럼통에서 B사이트 오픈설",
+      "filename": "B메인드럼통에서 B사이트 오픈설.mp4",
+      "throwFrom": "B메인 드럼통",
+      "plantAt": "B사이트 오픈설",
+      "video": "각불영상파일/어비스_각불/공격/B사이트/B메인드럼통에서 B사이트 오픈설.mp4",
+      "shot": {
+        "crouch": false
+      },
+      "addedAt": "2026-12-16",
+      "mapImage": "각불영상파일/어비스_각불/공격/B사이트/B메인드럼통에서 B사이트 오픈설(맵이미지).png",
+      "mapRoute": [
+        138.25,
+        326.25,
+        64.5,
+        214
+      ]
+    },
+    {
+      "id": "abyss-atk-b-molly-02",
+      "kind": "molly",
+      "map": "어비스",
+      "side": "atk",
+      "site": "B",
+      "title": "B메인 박스에서 B사이트 안쪽 오픈설",
+      "region": "B메인 박스에서 B사이트 안쪽 오픈설",
+      "filename": "B메인박스에서 B사이트 안쪽 오픈설.mp4",
+      "throwFrom": "B메인 박스",
+      "plantAt": "B사이트 안쪽 오픈설",
+      "video": "각불영상파일/어비스_각불/공격/B사이트/B메인박스에서 B사이트 안쪽 오픈설.mp4",
+      "shot": {
+        "crouch": false
+      },
+      "addedAt": "2026-12-16",
+      "mapImage": "각불영상파일/어비스_각불/공격/B사이트/B메인박스에서 B사이트 안쪽 오픈설(맵이미지).png",
+      "mapRoute": [
+        41.25,
+        322.75,
+        70.75,
+        171.75
+      ]
+    },
+    {
+      "id": "abyss-atk-b-molly-03",
+      "kind": "molly",
+      "map": "어비스",
+      "side": "atk",
+      "site": "B",
+      "title": "B메인 박스에서 B사이트 안쪽설",
+      "region": "B메인 박스에서 B사이트 안쪽설",
+      "filename": "B메인박스에서 B사이트 안쪽설.mp4",
+      "throwFrom": "B메인 박스",
+      "plantAt": "B사이트 안쪽설",
+      "video": "각불영상파일/어비스_각불/공격/B사이트/B메인박스에서 B사이트 안쪽설.mp4",
+      "shot": {
+        "crouch": false
+      },
+      "addedAt": "2026-12-16",
+      "mapImage": "각불영상파일/어비스_각불/공격/B사이트/B메인박스에서 B사이트 안쪽설(맵이미지).png",
+      "mapRoute": [
+        40.25,
+        321.75,
+        22.5,
+        211
+      ]
     }
   ]
 }

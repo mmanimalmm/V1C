@@ -1074,7 +1074,16 @@ function renderZoneMap(items){
         const [left,top,right,bottom]=area;
         button.append(svgElement("polygon",{points:[left,top,right,top,right,bottom,left,bottom].join(" ")}));
       }else{
-        button.append(svgElement("circle",{cx,cy,r:state.map==="코로드"&&launch?11:19,fill:"transparent"}),
+        // Keep adjacent launch points independently tappable even when their hit areas overlap.
+        let radius=19;
+        if(launch){
+          for(const other of items){
+            if(!other.mapRoute||other.throwFrom===zone.name)continue;
+            const [x,y]=other.mapRoute;
+            radius=Math.min(radius,Math.hypot(cx-x,cy-y)/2);
+          }
+        }
+        button.append(svgElement("circle",{cx,cy,r:Math.max(10,radius),fill:"transparent"}),
           svgElement("circle",{cx,cy,r:9,class:"zone-ring"}),
           svgElement("circle",{cx,cy,r:3,fill:"currentColor"}));
       }
