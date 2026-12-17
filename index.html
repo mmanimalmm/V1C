@@ -350,6 +350,45 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
  .zone-legend{font-size:11px}
 }
 @media(max-width:480px){#zoneStage{padding:12px}.zone-map{width:calc(100% + 12px)}}
+body[data-kind=killjoy]{--agent-portrait:url("https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/fullportrait.png")}
+.category-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.category-grid [data-kind=killjoy]{background:linear-gradient(135deg,#253756,#907a30)}
+@media(max-width:990px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qty{background:#081326c9;color:white;border-radius:6px;padding:2px 6px}
+#stars{padding:14px;border:1px solid var(--stroke);border-radius:14px;margin:-18px 0 25px}
+#stars summary,#report summary{cursor:pointer;color:var(--accent-light);font-weight:750}
+#stars h4{margin:14px 0 6px}
+#stars button,#facts button,.modalbody .round{margin:3px}
+#report{margin:8px 0;font-size:13px}
+#report select{padding:7px;border-radius:6px;margin:7px 0}
+#report a,footer a{color:var(--accent-light)}
+#facts:not(:empty){display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 20px;font-size:13px}
+#facts span{padding:6px 9px;background:var(--surface2);border-radius:7px}
+#photos{grid-column:2;grid-row:1;padding:10px;background:var(--surface2)}
+#photos button{position:relative;width:100%;display:block;border:0;padding:0;background:#081326;border-radius:8px;overflow:hidden;margin:0 0 6px;color:white}
+#photos img{display:block;width:100%;max-height:20vh;object-fit:contain}
+#photos span{position:absolute;bottom:4px;left:5px;background:#061122df;padding:4px 8px;border-radius:4px;font-size:12px}
+#photos:not([hidden])~#viewerInfo{grid-column:1/-1;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#photos:not([hidden])~#viewerInfo>*{max-width:min(100%,280px)}
+#photoZoom{width:min(1440px,97vw);overflow:auto}
+#photoZoom form{display:flex;align-items:center;justify-content:space-between;padding:8px 15px}
+#photoZoom img{display:block;width:100%;max-height:82dvh;object-fit:contain;cursor:zoom-in}
+#photoZoom img.large{width:auto;max-height:none;max-width:none;cursor:zoom-out}
+@media(max-width:740px){#photos{grid-column:1;grid-row:2;display:flex;gap:5px}#photos span{position:static;display:block}#photos button{align-self:start}}
+#plane{position:absolute;inset:0;transform-origin:0 0}
+#zoneMap,#zoneMap svg{touch-action:none}
+#magnify{display:flex;align-items:center}
+#magnify button,.pin{border:1px solid var(--stroke);color:var(--ink);background:var(--surface2);border-radius:7px;padding:7px 10px;font-weight:bold}
+.setupBoard{position:relative;width:100%;aspect-ratio:1;background:#091123;border-radius:12px}
+.setupBoard img{width:100%;transform:rotate(var(--map-angle))}
+.pin{position:absolute;transform:translate(-50%,-50%);background:#fed959;color:#121621;padding:5px 9px}
+.pin:hover,.pin:focus{z-index:1;background:#53efc1}
+#stars button,#facts button{height:auto;min-height:38px;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#viewerInfo .setupBoard{max-width:300px;margin:auto}
+#photoZoom:has(.large) form{position:sticky;top:0;left:0;background:var(--surface)}
+#report select{max-width:100%}
+#zoneMap:has(#plane){min-width:0}
 </style>
 </head>
 <body data-kind="ghost">
@@ -410,8 +449,14 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
       <span class="cat-count" data-count="viper">0개</span>
       <span class="cat-name">바이퍼</span><span class="cat-desc">라인업</span>
     </button>
+    <button class="category" type="button" data-kind="killjoy" aria-pressed="false">
+      <img class="agent-face" src="https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/displayicon.png" alt="">
+      <span class="cat-count" data-count="killjoy"></span>
+      <span class="cat-name">킬조이</span><span class="cat-desc">나노스웜 · 세팅</span>
+    </button>
   </section>
 
+  <details id="stars" hidden><summary></summary><div></div></details>
   <div class="steps" aria-label="맵과 영상 선택">
     <section class="stage" id="mapStage" aria-labelledby="mapTitle">
       <div class="stage-header">
@@ -430,16 +475,17 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
       <div id="mapFilters" role="group" aria-label="미니맵 영상 분류"></div>
       <div id="zoneView">
         <div class="zone-legend"><span id="legendStart">● 발사</span><span id="legendEnd">◆ 착지</span><span id="combinedLegend" hidden>◉ 발사·착지</span><small id="zoneNote"></small>
+          <div id="magnify"><button aria-label="축소">−</button><button aria-label="원래 크기">100%</button><button aria-label="확대">+</button></div>
           <button class="round" type="button" id="zoneReset" aria-label="미니맵 선택 초기화"><span aria-hidden="true">↺</span> 초기화</button>
         </div>
         <div class="zone-layout">
           <div class="zone-map" id="zoneMap">
-            <img src="media/minimaps/haven.png" alt="헤이븐 미니맵 · 위쪽 수비, 아래쪽 공격">
+            <div id="plane"><img src="media/minimaps/haven.png" alt="헤이븐 미니맵 · 위쪽 수비, 아래쪽 공격">
             <svg viewBox="0 0 500 500" aria-label="헤이븐 구역 선택" id="zoneSvg">
               <g id="zoneLines" pointer-events="none"></g>
               <g id="zoneButtons"></g>
             </svg>
-            <div id="zoneTip" hidden></div>
+            </div><div id="zoneTip" hidden></div>
           </div>
           <div class="zone-panel">
             <div class="zone-heading"><strong id="zoneSummary" aria-live="polite"></strong></div>
@@ -499,19 +545,23 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
     </section>
   </div>
 </main>
-<footer class="footer shell"><span>이젠 나도 각폭러? · Valorant Lineup Library</span><span>개인용 비공식 팬 프로젝트 · Riot Games와 무관합니다</span></footer>
+<footer class="footer shell"><a href="studio.html">관리 도구</a><span>이젠 나도 각폭러? · Valorant Lineup Library</span><span>개인용 비공식 팬 프로젝트 · Riot Games와 무관합니다</span></footer>
 
 <dialog id="viewer" aria-labelledby="viewerTitle">
   <div class="modalhead">
     <div><p id="viewerMeta"></p><h2 id="viewerTitle"></h2></div>
     <button class="modalclose" type="button" id="closeViewer" aria-label="영상 닫기">×</button>
   </div>
+  <div id="facts"></div>
   <div class="viewer-layout">
+    <aside id="photos" hidden></aside>
     <div class="modalmedia" id="viewerMedia"></div>
     <aside class="viewer-info" id="viewerInfo" aria-label="라인업 정보"></aside>
   </div>
-  <div class="modalbody"><button type="button" id="copyLineup" class="round">이 라인업 링크 복사</button><span id="shareStatus" role="status"></span><p id="viewerNote"></p><a class="external" id="viewerLink" target="_blank" rel="noopener noreferrer" hidden>원본 링크 열기 ↗</a></div>
+  <div class="modalbody"><button class="round" id="star"></button>
+    <details id="report"><summary>오류 제보</summary><select aria-label="오류 유형"><option>라인업이 작동하지 않아요</option><option>좌표가 달라요</option><option>영상 재생 오류</option><option>기타</option></select> <a target="_blank" rel="noopener noreferrer">GitHub에서 작성 ↗</a><small> 로그인 후 공개 등록</small></details><button type="button" id="copyLineup" class="round">이 라인업 링크 복사</button><span id="shareStatus" role="status"></span><p id="viewerNote"></p><a class="external" id="viewerLink" target="_blank" rel="noopener noreferrer" hidden>원본 링크 열기 ↗</a></div>
 </dialog>
+<dialog id="photoZoom"><form method="dialog"><strong></strong><button class="modalclose" aria-label="사진 닫기">×</button></form><img alt=""></dialog>
 <dialog id="routeZoom" aria-labelledby="routeZoomTitle">
   <form method="dialog"><strong id="routeZoomTitle"></strong><button class="modalclose" aria-label="지도 닫기">×</button></form>
   <div id="zoomContent"></div>
@@ -519,7 +569,7 @@ dialog::backdrop{background:rgba(0,0,0,.80);backdrop-filter:blur(3px)}
 <script>
 (function(){
 "use strict";
-const CATS={ghost:{label:"각귀체",icon:"👁"},molly:{label:"각불",icon:"🔥"},recon:{label:"각리콘",icon:"◎"},cypher:{label:"사이퍼 라인업",icon:"◇"},viper:{label:"바이퍼 라인업",icon:"⬡"}};
+const CATS={killjoy:{label:"킬조이",icon:"◎"},ghost:{label:"각귀체",icon:"👁"},molly:{label:"각불",icon:"🔥"},recon:{label:"각리콘",icon:"◎"},cypher:{label:"사이퍼 라인업",icon:"◇"},viper:{label:"바이퍼 라인업",icon:"⬡"}};
 const MAPS=["어센트","어비스","헤이븐","로터스","스플릿","선셋","서밋","바인드","브리즈","아이스박스","펄","프랙처","코로드"];
 // V26 액트 6 경쟁전 로테이션: 2026-10-13 패치 13.08, 2026-10-27 패치 13.09 확인.
 // 업데이트할 때는 아래 배열만 수정하세요. 나머지 맵은 자동으로 "그 외 맵"에 유지됩니다.
@@ -584,11 +634,12 @@ function thumbnailFor(item){
 }
 function byKind(){return state.lineups.filter(x=>x.kind===state.kind)}
 function onMap(){return byKind().filter(x=>x.map===state.map)}
-const skillOrder={
+const skillOrder={killjoy:["나노스웜","세팅","기타"],
   molly:["연막","각불"],recon:["각리콘","충격화살"],ghost:["각귀체"],
   viper:["장막","연막","뱀이빨","기타"],cypher:["CCTV","트랩","기타"]
 };
 function mapGroup(item){
+  if(item.setup?.length)return "세팅";
   if(item.skill)return item.skill;
   if(item.kind==="molly")return item.title.includes("연막")?"연막":"각불";
   if(item.kind==="cypher")return /CCTV|카메라|캠/i.test(item.title)?"CCTV":/트랩|함정/.test(item.title)?"트랩":"기타";
@@ -664,7 +715,7 @@ function renderMaps(){
       const b=node("button","mapbtn");
       const scene=node("img","map-scene");
       scene.alt="";scene.loading="lazy";scene.src="media/selection/"+MINIMAPS[map]+".webp";
-      b.append(scene,node("span","map-name",map));
+      b.append(scene,node("span","map-name",map),node("small","qty",byKind().filter(i=>i.map===map).length));
       b.type="button";b.setAttribute("aria-pressed",String(state.map===map));
       if(competitive)b.classList.add("rotation-map");
       if(byKind().some(item=>item.map===map&&isNewVideo(item)))b.append(newTag());
@@ -850,7 +901,7 @@ function renderLineupRoute(panel,item){
   if(item.combinedPoint)key.append(node("span","combined-key","발사·착지 · "+item.plantAt));
   else if(isScreen(item))key.append(node("span","launch","장막 시작 · "+item.throwFrom));
   else if(item.placementOnly)key.append(node("span","landing","설치 · "+item.plantAt));
-  else key.append(node("span","launch","발사 · "+item.throwFrom),node("span","landing","착지 · "+item.plantAt));
+  else key.append(node("span","launch","발사 · "+(item.throwFrom||"시작점")),node("span","landing","착지 · "+(item.plantAt||"도착점")));
   if(item.estimated)key.append(node("small",null,"영상 기준 추정 위치"));
   if(item.shockRadius)key.append(node("small","shock-note","⚡ 충격화살 · 예상 피해 반경"));
   if(item.scanRadius)key.append(node("small","scan-note",scanNote));
@@ -968,7 +1019,8 @@ function openViewer(item){
     const p=node("p","no-video",src.type==="link"?"이 링크는 페이지 내 동영상 재생을 지원하지 않아요. 아래 원본 링크를 이용해 주세요.":"아직 등록된 영상이 없어요.");
     media.append(p);
   }
-  $("viewer").showModal();
+  showExtras(item);
+  $("viewer").showModal();$("viewer").scrollTop=0;
   const video=media.querySelector("video");if(video){const p=video.play();if(p&&p.catch)p.catch(()=>{})}
 }
 function renderViperChoices(items){
@@ -1074,7 +1126,7 @@ function renderZoneMap(items){
     for(const item of items){
       if((item.placementOnly&&role==="launch")||((isScreen(item)||item.combinedPoint)&&role==="landing"))continue;
       const [x,y]=item.mapRoute.slice(offset);
-      const label=item[field];
+      const label=item[field]||item.title;
       // Keep nearby points selectable as a group. The viewer uses the individual route.
       const existing=zones.find(z=>z.role===role&&Math.hypot(z.x-x,z.y-y)<(z.label===label?18:11));
       if(existing){
@@ -1084,9 +1136,20 @@ function renderZoneMap(items){
       }else zones.push({role,label,labels:[label],items:[item],x,y});
     }
   }
+  // Every device can lead to the same setup. Keep the underlying lineup unique.
+  for(const item of items){
+    if(!item.setup?.length)continue;
+    for(const point of item.setup.slice(1)){
+      const near=zones.find(z=>z.role==="landing"&&Math.hypot(point.x-z.x,point.y-z.y)<11);
+      if(near){
+        if(!near.items.includes(item))near.items.push(item);
+      }else zones.push({role:"landing",label:point.label,labels:[point.label],items:[item],x:point.x,y:point.y});
+    }
+  }
   // Spread crowded controls only. Keep the route and the viewer anchored to the video.
   for(const zone of zones){
     const offset=zone.role==="launch"?0:2;
+    if(zone.items.some(i=>i.setup?.length)){zone.anchor=[zone.x,zone.y];continue}
     zone.x=zone.items.reduce((sum,item)=>sum+item.mapRoute[offset],0)/zone.items.length;
     zone.y=zone.items.reduce((sum,item)=>sum+item.mapRoute[offset+1],0)/zone.items.length;
     zone.anchor=[zone.x,zone.y];
@@ -1199,12 +1262,17 @@ function renderZoneMap(items){
       if(e.key==="Enter"||e.key===" "){e.preventDefault();button.onclick()}
       if(e.key==="Escape")choose(null);
     };
+    const routes=zone.items,cx=zone.x,cy=zone.y;
+    if(routes.length>1){
+      const badge=svgElement("text",{x:cx+8,y:cy-7,fill:"white",stroke:"#081326","stroke-width":3,"paint-order":"stroke","font-size":12,"font-weight":800});
+      badge.textContent=routes.length;button.append(badge);
+    }
     buttons.append(button);
   }
   $("zoneSvg").onclick=event=>{
     if(!event.target.closest(".zone-area"))choose(null);
   };
-  $("zoneReset").onclick=()=>choose(null);
+  $("zoneReset").onclick=()=>{resetZoom();choose(null)};
   choose(null);
 }
 $("zoneMode").onclick=()=>{
@@ -1222,7 +1290,7 @@ function renderMapFilters(){
   const items=viper?allItems.filter(x=>x.side===state.side):allItems;
   const groups=new Set(items.filter(x=>x.mapRoute).map(mapGroup));
   const sova=state.kind==="recon";
-  const options=skillOrder[state.kind];
+  const options=[...new Set([...skillOrder[state.kind],...groups])];
   if(!groups.has(state.mapFilter))state.mapFilter=options.find(key=>groups.has(key))||null;
   if(groups.size){
     for(const group of options){
@@ -1274,7 +1342,10 @@ function renderMapFilters(){
 }
 function renderFinder(){
   stopZonePreview();
+  resetZoom();
   renderMapFilters();
+  const empty=state.map&&!onMap().length;
+  $("mapTitle").nextElementSibling.textContent=empty?state.map+" · "+CATS[state.kind].label+" 영상 준비 중":"라인업을 확인할 맵을 골라주세요.";
   const all=state.map?(state.kind==="viper"?bySide():byMap()):[];
   const mapped=all.filter(item=>item.mapRoute&&(listMode||state.kind!=="molly"||!state.side||item.side===state.side));
   const supported=mapped.length>0;
@@ -1308,14 +1379,16 @@ function renderFinder(){
     return;
   }
   renderSides();renderSites();renderMollyStages();renderVideos();
+  if(empty)$("sideStage").hidden=true;
 }
 
 function render(){
   document.body.dataset.kind=state.kind;
-  renderCats();renderMaps();renderFinder();
+  renderCats();renderMaps();renderFinder();renderStars();
 }
 document.querySelectorAll("button[data-kind]").forEach(b=>b.addEventListener("click",()=>{
-  if(state.kind!==b.dataset.kind){state.kind=b.dataset.kind;resetAfter("kind");render()}
+  if(state.kind!==b.dataset.kind){state.kind=b.dataset.kind;state.mapFilter=null;listMode=false;resetAfter("map");
+    history.replaceState(null,"",location.pathname+location.search);render()}
 }));
 document.querySelectorAll("[data-side]").forEach(b=>b.addEventListener("click",()=>{
   if(state.side!==b.dataset.side){state.side=b.dataset.side;resetAfter("side");render()}
@@ -1356,6 +1429,142 @@ function signatureHash(value){
   return (hash>>>0).toString(36);
 }
 const initialPageSignature=pageSignature(document);
+const storageKey="v1c:stars", metricsKey="v1c:metrics";
+function readLocal(key,fallback){
+  try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+}
+function saveLocal(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}
+}
+function record(id){
+  const counts=readLocal(metricsKey,{});
+  counts[id]=(counts[id]||0)+1;
+  saveLocal(metricsKey,counts);
+}
+const saved=readLocal(storageKey,[]),savedIds=new Set(Array.isArray(saved)?saved:[]);
+function renderStars(){
+  const box=$("stars"),list=box.lastElementChild;
+  const saved=state.lineups.filter(i=>savedIds.has(i.id));
+  box.hidden=!saved.length;
+  box.firstElementChild.textContent="★ 즐겨찾기 · "+saved.length;
+  list.replaceChildren();
+  for(const map of new Set(saved.map(i=>i.map))){
+    list.append(node("h4",null,map));
+    for(const i of saved.filter(i=>i.map===map)){
+      const b=node("button","round",CATS[i.kind].label+" · "+SIDE[i.side]+" · "+i.title);
+      b.onclick=()=>{selectContext(i);openViewer(i)};
+      list.append(b);
+    }
+  }
+}
+function showExtras(item){
+  record(item.id);
+  const star=$("star"),facts=$("facts"),photos=$("photos"),report=$("report");
+  const refresh=()=>{
+    star.textContent=savedIds.has(item.id)?"★ 저장됨":"☆ 즐겨찾기";
+    star.setAttribute("aria-pressed",String(savedIds.has(item.id)));
+  };
+  refresh();
+  star.onclick=()=>{
+    if(savedIds.has(item.id))savedIds.delete(item.id);else savedIds.add(item.id);
+    refresh();renderStars();
+    if(!saveLocal(storageKey,[...savedIds]))$("shareStatus").textContent="이 창에서만 저장돼요";
+  };
+  report.open=false;
+  const select=report.querySelector("select");
+  select.selectedIndex=0;
+  select.onchange=()=>{
+    const p=new URLSearchParams({title:"["+select.value+"] "+item.map+" "+item.title,
+      body:item.id+"\n"+location.origin+location.pathname+"?lineup="+encodeURIComponent(item.id)+"\n\n재현 상황과 세부 내용을 적어 주세요. 개인정보는 적지 마세요."});
+    report.querySelector("a").href="https://github.com/mmanimalmm/V1C/issues/new?"+p;
+  };
+  select.onchange();
+  facts.replaceChildren();
+  if(item.method)facts.append(node("span",null,item.method));
+  if(item.difficulty)facts.append(node("span",null,"난이도 "+item.difficulty));
+  if(item.flightSeconds>0)facts.append(node("span",null,"도착 "+item.flightSeconds+"초"));
+  if(item.verifiedAt)facts.append(node("span",null,"검증 "+item.verifiedAt));
+  photos.replaceChildren();photos.hidden=true;
+  for(const [key,label] of [["stand","서 있는 위치"],["aim","조준점"],["land","착지 위치"]]){
+    const path=item.images?.[key];
+    if(!path)continue;
+    const b=node("button"),img=node("img");
+    img.alt=item.title+" · "+label;
+    img.onerror=()=>{b.remove();photos.hidden=!photos.childElementCount};
+    img.src=path;
+    b.append(img,node("span",null,label+" ⤢"));
+    b.onclick=()=>{
+      const dlg=$("photoZoom"),full=dlg.querySelector("img");
+      full.className="";full.src=img.src;full.alt=img.alt;
+      full.onclick=()=>full.classList.toggle("large");
+      dlg.querySelector("strong").textContent=img.alt;
+      dlg.showModal();dlg.scrollTo(0,0);
+    };
+    photos.append(b);photos.hidden=false;
+  }
+  if(!item.setup?.length)return;
+  const board=node("div","setupBoard"),image=node("img");
+  setRouteMap(image,item.map);board.append(image);
+  $("viewerInfo").replaceChildren(node("h3",null,item.map+" · "+item.site+" 세팅"),board);
+  const jump=sec=>{
+    const v=$("viewerMedia").querySelector("video");
+    if(v){v.currentTime=sec;v.play().catch(()=>{})}
+  };
+  const all=node("button","round","전체 영상");all.onclick=()=>jump(0);facts.append(all);
+  item.setup.forEach(({x,y,label,seconds},k)=>{
+    const pin=node("button","pin",k+1),key=node("button","round",(k+1)+" "+label);
+    pin.style.left=x/5+"%";pin.style.top=y/5+"%";pin.title=label;
+    pin.setAttribute("aria-label",label);
+    pin.onclick=key.onclick=()=>jump(seconds||0);
+    board.append(pin);facts.append(key);
+  });
+}
+const stage=$("zoneMap"),plane=$("plane"),zoomBtns=$("magnify").children;
+let scale=1,dx=0,dy=0,dragged=false;
+const contacts=new Map();
+function paintZoom(){
+  dx=Math.max(stage.clientWidth*(1-scale),Math.min(0,dx));
+  dy=Math.max(stage.clientHeight*(1-scale),Math.min(0,dy));
+  plane.style.transform="translate("+dx+"px,"+dy+"px) scale("+scale+")";
+  zoomBtns[1].textContent=Math.round(100*scale)+"%";
+}
+function resetZoom(){scale=1;dx=dy=0;paintZoom()}
+function zoomTo(value,x=stage.clientWidth/2,y=stage.clientHeight/2){
+  const next=Math.max(1,Math.min(4,value));
+  dx=x-(x-dx)*next/scale;dy=y-(y-dy)*next/scale;scale=next;paintZoom();
+}
+zoomBtns[0].onclick=()=>zoomTo(scale/1.35);
+zoomBtns[1].onclick=resetZoom;
+zoomBtns[2].onclick=()=>zoomTo(scale*1.35);
+stage.onwheel=e=>{
+  if(e.ctrlKey)return;
+  e.preventDefault();
+  const r=stage.getBoundingClientRect();
+  zoomTo(scale*Math.exp(-e.deltaY*.002),e.clientX-r.left,e.clientY-r.top);
+};
+function focusPoint(){
+  const [a,b=a]=contacts.values();
+  return [(a.x+b.x)/2,(a.y+b.y)/2,Math.hypot(a.x-b.x,a.y-b.y)];
+}
+stage.onpointerdown=e=>{
+  if(!contacts.size)dragged=false;
+  contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(contacts.size>1)dragged=true;
+};
+stage.onpointermove=e=>{
+  if(!contacts.has(e.pointerId))return;
+  const [x,y,d]=focusPoint(),p=contacts.get(e.pointerId);
+  if(!dragged&&Math.hypot(p.x-e.clientX,p.y-e.clientY)<5)return;
+  dragged=true;stage.setPointerCapture(e.pointerId);
+  contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const [a,b,l]=focusPoint(),r=stage.getBoundingClientRect();
+  dx+=a-x;dy+=b-y;
+  zoomTo(d?scale*l/d:scale,a-r.left,b-r.top);
+};
+for(const name of ["pointerup","pointercancel"])window.addEventListener(name,e=>contacts.delete(e.pointerId));
+stage.addEventListener("click",e=>{if(dragged&&e.detail){e.stopImmediatePropagation();dragged=false}},true);
+window.addEventListener("resize",paintZoom);
+
 let lastPageVersionCheck=0;
 async function checkPageVersion(){
   const now=Date.now();
@@ -1406,7 +1615,13 @@ fetch("data/lineups.json?t="+Date.now(),{cache:"no-store"})
   .then(data=>{
     if(!data||!Array.isArray(data.lineups))throw Error("라인업 데이터 구조 오류");
     state.lineups=data.lineups.filter(x=>x&&CATS[x.kind]&&typeof x.map==="string"&&["atk","def"].includes(x.side)&&typeof x.site==="string");
-    state.loading=false;render();renderRecent();
+    for(const i of state.lineups){
+      if(i.setup?.length){
+        const {x,y}=i.setup[0];
+        Object.assign(i,{mapRoute:[x,y,x,y],placementOnly:true,plantAt:i.title});
+      }
+    }
+    state.loading=false;render();renderRecent();record("visit");
     openLinkedMap();
     const id=new URL(location.href).searchParams.get("lineup");
     const shared=id&&state.lineups.find(item=>item.id===id);
