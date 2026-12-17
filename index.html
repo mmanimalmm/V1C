@@ -545,7 +545,7 @@ body[data-kind=killjoy]{--agent-portrait:url("https://media.valorant-api.com/age
     </section>
   </div>
 </main>
-<footer class="footer shell"><a href="studio.html">관리 도구</a><span>이젠 나도 각폭러? · Valorant Lineup Library</span><span>개인용 비공식 팬 프로젝트 · Riot Games와 무관합니다</span></footer>
+<footer class="footer shell"><a href="studio.html">관리 도구</a><span>이젠 나도 각폭러? · Valorant Lineup Library</span><span>Supabase로 페이지·라인업 열람 수 집계 · 개인용 비공식 팬 프로젝트 · Riot Games와 무관합니다</span></footer>
 
 <dialog id="viewer" aria-labelledby="viewerTitle">
   <div class="modalhead">
@@ -566,6 +566,7 @@ body[data-kind=killjoy]{--agent-portrait:url("https://media.valorant-api.com/age
   <form method="dialog"><strong id="routeZoomTitle"></strong><button class="modalclose" aria-label="지도 닫기">×</button></form>
   <div id="zoomContent"></div>
 </dialog>
+<script src="metrics.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -1437,6 +1438,7 @@ function saveLocal(key,value){
   try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}
 }
 function record(id){
+  window.v1cStats?.record(id);
   const counts=readLocal(metricsKey,{});
   counts[id]=(counts[id]||0)+1;
   saveLocal(metricsKey,counts);

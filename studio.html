@@ -21,7 +21,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
 <header><a href="./">← V1C</a><h1>라인업 관리</h1><button id="export">JSON 내보내기</button></header>
 <small>이 화면에서는 내 브라우저의 초안만 수정돼요. 내보낸 파일을 개인 GitHub의 data/lineups.json에 반영하면 공개됩니다.</small>
 <div id="status" role="status"></div>
-<details><summary>조회 통계</summary><pre id="stats"></pre></details>
+<details><summary>조회 통계</summary>
+  <p>공개 누적 열람 수예요. 새로고침과 반복 열람도 포함돼요.</p>
+  <button id="globalStats">전체 집계</button> <button id="localStats">이 브라우저</button>
+  <div id="notice" role="status"></div><pre id="stats"></pre></details>
 <details><summary>누락 검사 · 새 영상 찾기</summary>
 <p>열 때 GitHub main의 파일 목록과 비교해요. 새 영상을 선택하면 초안을 만들 수 있어요.</p>
 <button id="scan">다시 검사</button><pre id="audit"></pre><div id="pending"></div></details>
@@ -32,7 +35,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
 <label>진영<select required id="side"><option value="atk">공격</option><option value="def">수비</option></select></label>
 <label>사이트<input id="site" required></label></div>
 <label>제목<input id="title" required></label>
-<label>저장소 영상 경로<input id="video" required></label>
+<label>영상 경로 또는 외부 MP4 주소<input id="video" required></label>
 <video id="preview" controls preload="metadata"></video>
 <div class="row"><button type="button" id="start">발사 시점</button><button type="button" id="end">착지 시점</button><span id="time"></span></div>
 <div class="two">
@@ -55,6 +58,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
 <p>기존 발사·착지 좌표를 바꾸려면 좌표를 지운 뒤 순서대로 두 점을 찍으세요.</p>
 <button class="primary">초안에 적용</button>
 </section></main></form>
+<script src="metrics.js?v=1"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -214,6 +218,24 @@ function stats(counts,scope){
 fetch("data/lineups.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   data=d;list();select(0);audit();
   let counts={};try{counts=JSON.parse(localStorage.getItem("v1c:metrics")||"{}")}catch{}
-  stats(counts,"이 브라우저");
+  let request=0;
+  $("localStats").onclick=()=>{
+    request++;$("notice").textContent="";stats(counts,"이 브라우저");
+  };
+  $("globalStats").onclick=async()=>{
+    const seq=++request;
+    $("notice").textContent="전체 집계 불러오는 중…";
+    try{
+      const global=await window.v1cStats.totals();
+      if(request!==seq)return;
+      stats(global,"전체");$("notice").textContent="서버 집계 · 2026.12.17 시작";
+    }catch{
+      if(request!==seq)return;
+      $("localStats").click();
+      $("notice").textContent="전체 집계에 연결할 수 없어 이 브라우저 기록만 표시해요.";
+    }
+  };
+  $("stats").parentElement.ontoggle=e=>{if(e.target.open)$("globalStats").click()};
+  $("localStats").click();
 }).catch(()=>say("라인업을 불러오지 못했어요."));
 </script></html>
