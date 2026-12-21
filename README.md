@@ -2,7 +2,9 @@
 
 발로란트 **각귀체 / 각불 / 각리콘 / 라인업(사이퍼), 바이퍼 라인업** 라인업 영상을 맵·진영·사이트 순서대로 찾아보는 개인용 웹사이트입니다.
 
-**사이트:** https://mmanimalmm.github.io/V1C/ (표시 이름은 '이젠 나도 각폭러?'이며, GitHub 저장소명/URL은 V1C 그대로 유지합니다.)
+**[이젠 나도 각폭러?](https://mmanimalmm.github.io/inagak/)** · [관리 도구](https://mmanimalmm.github.io/inagak/studio.html)
+
+기존 V1C 사이트 링크는 새 주소로 연결됩니다. 이 저장소는 영상, 이미지, 라인업 데이터와 통계 모듈을 제공합니다. 화면을 변경할 때는 [inagak 저장소](https://github.com/mmanimalmm/inagak)를 사용하세요.
 
 ## 화면 이용 순서
 1. **카테고리** 선택 — 각귀체, 각불, 각리콘, 라인업(사이퍼), 바이퍼 라인업
@@ -25,7 +27,7 @@
 
 2026-10-13 발로란트 [공식 패치 13.08](https://playvalorant.com/ko-kr/news/game-updates/valorant-patch-notes-13-08/)에서 바인드·코로드 추가, 어센트·스플릿 제외를 발표했고, [13.09 패치](https://playvalorant.com/ko-kr/news/game-updates/valorant-patch-notes-1309/)에서는 맵 로테이션 변경이 발표되지 않았습니다.
 
-> 맵 로테이션은 자동 갱신되지 않습니다. 새 액트에서 변경되면 `index.html`의 `COMPETITIVE_MAPS` 배열을 수정하세요. 그 외 맵은 자동으로 계산됩니다.
+> 맵 로테이션은 자동 갱신되지 않습니다. 새 액트에서 변경되면 `inagak/index.html`의 `COMPETITIVE_MAPS` 배열을 수정하세요. 그 외 맵은 자동으로 계산됩니다.
 
 
 ## 영상 등록
@@ -112,3 +114,4 @@
 - 라인업 리메이크 첫 버전: `backup/v1c-lineup-v1-2026-11-02`
 
 이 사이트는 Riot Games와 관계없는 비공식 팬 프로젝트입니다.
+
