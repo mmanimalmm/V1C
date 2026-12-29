@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-29",
   "lineups": [
     {
       "id": "bind-a-molly-01",
@@ -687,7 +687,7 @@
       "title": "A문에서 A 사이트",
       "region": "A문에서 A 사이트",
       "filename": "A문에서 A 사이트.mp4",
-      "video": "각리콘영상파일/선셋_각리콘/공격/A사이트/A문에서 A 사이트.mp4",
+      "video": "각리콘, 각화살영상파일/선셋_각리콘,화살/공격/A사이트/A문에서 A 사이트.mp4",
       "addedAt": "2026-11-26",
       "throwFrom": "A문",
       "plantAt": "A사이트",
@@ -708,7 +708,7 @@
       "title": "T베이스에서 B사이트 백사",
       "region": "T베이스에서 B사이트 백사",
       "filename": "T베이스에서 B사이트 백사.mp4",
-      "video": "각리콘영상파일/선셋_각리콘/공격/B사이트/T베이스에서 B사이트 백사.mp4",
+      "video": "각리콘, 각화살영상파일/선셋_각리콘,화살/공격/B사이트/T베이스에서 B사이트 백사.mp4",
       "addedAt": "2026-11-26",
       "throwFrom": "T베이스",
       "plantAt": "B사이트 백사",
@@ -719,6 +719,110 @@
         178
       ],
       "scanRadius": 114
+    },
+    {
+      "id": "sunset-atk-b-recon-02",
+      "kind": "recon",
+      "map": "선셋",
+      "side": "atk",
+      "site": "B",
+      "title": "B 로비에서 B사이트 백사 리콘",
+      "region": "B 로비에서 B사이트 백사 리콘",
+      "filename": "B로비에서 B사이트백사.mp4",
+      "video": "각리콘, 각화살영상파일/선셋_각리콘,화살/공격/B사이트/B로비에서 B사이트백사.mp4",
+      "addedAt": "2026-12-29",
+      "shot": {
+        "charge": "full",
+        "bounces": 1
+      },
+      "throwFrom": "B 로비",
+      "plantAt": "B사이트 백사",
+      "mapRoute": [
+        166,
+        390,
+        83,
+        166
+      ],
+      "scanRadius": 114,
+      "estimated": true
+    },
+    {
+      "id": "sunset-atk-mid-recon-01",
+      "kind": "recon",
+      "map": "선셋",
+      "side": "atk",
+      "site": "미드",
+      "title": "중앙 타일에서 미드 리콘",
+      "region": "중앙 타일에서 미드 리콘",
+      "filename": "중앙 타일에서 미드 리콘.mp4",
+      "video": "각리콘, 각화살영상파일/선셋_각리콘,화살/공격/미드/중앙 타일에서 미드 리콘.mp4",
+      "addedAt": "2026-12-29",
+      "shot": {
+        "charge": "full",
+        "bounces": 0
+      },
+      "throwFrom": "중앙 타일",
+      "plantAt": "미드",
+      "mapRoute": [
+        308,
+        312,
+        208,
+        172
+      ],
+      "scanRadius": 114,
+      "estimated": true
+    },
+    {
+      "id": "sunset-def-b-shock-01",
+      "kind": "recon",
+      "map": "선셋",
+      "side": "def",
+      "site": "B",
+      "title": "B백사이트에서 B메인 궁포 견제 충격화살",
+      "region": "B백사이트에서 B메인 궁포 견제 충격화살",
+      "filename": "B백사이트에서 B메인 궁포 견제 각화살.mp4",
+      "video": "각리콘, 각화살영상파일/선셋_각리콘,화살/수비/B사이트/B백사이트에서 B메인 궁포 견제 각화살.mp4",
+      "addedAt": "2026-12-29",
+      "shot": {
+        "charge": "full",
+        "bounces": 2
+      },
+      "throwFrom": "B백사이트",
+      "plantAt": "B메인 궁포",
+      "mapRoute": [
+        35,
+        171,
+        90,
+        301
+      ],
+      "shockRadius": 20,
+      "estimated": true
+    },
+    {
+      "id": "sunset-def-b-shock-02",
+      "kind": "recon",
+      "map": "선셋",
+      "side": "def",
+      "site": "B",
+      "title": "B사이트에서 B메인 궁포 견제 충격화살",
+      "region": "B사이트에서 B메인 궁포 견제 충격화살",
+      "filename": "B사이트에서 B메인 궁포 견제 각화살.mp4",
+      "video": "각리콘, 각화살영상파일/선셋_각리콘,화살/수비/B사이트/B사이트에서 B메인 궁포 견제 각화살.mp4",
+      "addedAt": "2026-12-29",
+      "shot": {
+        "charge": "full",
+        "bounces": 2
+      },
+      "throwFrom": "B사이트",
+      "plantAt": "B메인 궁포",
+      "mapRoute": [
+        116,
+        219,
+        90,
+        301
+      ],
+      "shockRadius": 20,
+      "estimated": true
     },
     {
       "id": "corrode-def-b-cypher-01",
@@ -1282,7 +1386,7 @@
       "title": "B메인에서 B사이트 리콘",
       "region": "B메인에서 B사이트 리콘",
       "filename": "B메인에서 B사이트리콘.mp4",
-      "video": "각리콘영상파일/어비스_각리콘/공격/B사이트/B메인에서 B사이트리콘.mp4",
+      "video": "각리콘, 각화살영상파일/어비스_각리콘/공격/B사이트/B메인에서 B사이트리콘.mp4",
       "addedAt": "2026-12-02",
       "throwFrom": "B메인",
       "plantAt": "B사이트",
@@ -1303,7 +1407,7 @@
       "title": "A사이트에서 A메인 리콘",
       "region": "A사이트에서 A메인 리콘",
       "filename": "A사이트에서 A메인 리콘.mp4",
-      "video": "각리콘영상파일/어비스_각리콘/수비/A사이트/A사이트에서 A메인 리콘.mp4",
+      "video": "각리콘, 각화살영상파일/어비스_각리콘/수비/A사이트/A사이트에서 A메인 리콘.mp4",
       "addedAt": "2026-12-02",
       "throwFrom": "A사이트",
       "plantAt": "A메인",
@@ -1324,7 +1428,7 @@
       "title": "A헤븐에서 A궁포 견제 충격화살",
       "region": "A헤븐에서 A궁포 견제 충격화살",
       "filename": "A헤븐에서 A궁포 견제 충격화살 (1바운스).mp4",
-      "video": "각리콘영상파일/어비스_각리콘/수비/A사이트/A헤븐에서 A궁포 견제 충격화살 (1바운스).mp4",
+      "video": "각리콘, 각화살영상파일/어비스_각리콘/수비/A사이트/A헤븐에서 A궁포 견제 충격화살 (1바운스).mp4",
       "addedAt": "2026-12-02",
       "shot": {
         "bounces": 1
@@ -1348,7 +1452,7 @@
       "title": "A헤븐에서 A사이트 카운터 리콘",
       "region": "A헤븐에서 A사이트 카운터 리콘",
       "filename": "A헤븐에서 A사이트 카운터 리콘(2바운스).mp4",
-      "video": "각리콘영상파일/어비스_각리콘/수비/A사이트/A헤븐에서 A사이트 카운터 리콘(2바운스).mp4",
+      "video": "각리콘, 각화살영상파일/어비스_각리콘/수비/A사이트/A헤븐에서 A사이트 카운터 리콘(2바운스).mp4",
       "addedAt": "2026-12-02",
       "shot": {
         "bounces": 2
@@ -1372,7 +1476,7 @@
       "title": "A사이트에서 B카운터 리콘",
       "region": "A사이트에서 B카운터 리콘",
       "filename": "A사이트에서 B카운터리콘.mp4",
-      "video": "각리콘영상파일/어비스_각리콘/수비/B사이트/A사이트에서 B카운터리콘.mp4",
+      "video": "각리콘, 각화살영상파일/어비스_각리콘/수비/B사이트/A사이트에서 B카운터리콘.mp4",
       "addedAt": "2026-12-02",
       "throwFrom": "A사이트 안쪽",
       "plantAt": "B사이트 카운터",
