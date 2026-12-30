@@ -2080,8 +2080,8 @@
       "map": "어비스",
       "side": "atk",
       "site": "A",
-      "title": "A헤븐에서 A사이트",
-      "region": "A헤븐에서 A사이트",
+      "title": "A헤븐에서 A사이트 설대",
+      "region": "A헤븐에서 A사이트 설대",
       "filename": "A헤븐에서 A사이트.mp4",
       "throwFrom": "A헤븐",
       "plantAt": "A사이트",
@@ -2096,6 +2096,10 @@
         222.25,
         439.75,
         237.75
+      ],
+      "sides": [
+        "atk",
+        "def"
       ]
     },
     {
@@ -2104,10 +2108,10 @@
       "map": "어비스",
       "side": "atk",
       "site": "A",
-      "title": "CT에서 A사이트",
-      "region": "CT에서 A사이트",
+      "title": "A백사(CT)에서 A사이트 설대",
+      "region": "A백사(CT)에서 A사이트 설대",
       "filename": "CT에서 A사이트.mp4",
-      "throwFrom": "CT",
+      "throwFrom": "A백사(CT)",
       "plantAt": "A사이트",
       "video": "각불영상파일/어비스_각불/공격/A사이트/CT에서 A사이트.mp4",
       "shot": {
@@ -2120,6 +2124,10 @@
         117.5,
         439.75,
         236.25
+      ],
+      "sides": [
+        "atk",
+        "def"
       ]
     },
     {
