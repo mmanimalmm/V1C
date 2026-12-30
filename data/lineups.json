@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "lineups": [
     {
       "id": "bind-a-molly-01",
@@ -1468,6 +1468,32 @@
       "scanRadius": 114
     },
     {
+      "id": "abyss-def-a-shock-01",
+      "kind": "recon",
+      "map": "어비스",
+      "side": "def",
+      "site": "A",
+      "title": "A백사이트에서 A궁포 견제 충격화살",
+      "region": "A백사이트에서 A궁포 견제 충격화살",
+      "filename": "A 백사이트에서 A궁포 견제 충격화살(2바운스).mp4",
+      "video": "각리콘, 각화살영상파일/어비스_각리콘/수비/A사이트/A 백사이트에서 A궁포 견제 충격화살(2바운스).mp4",
+      "addedAt": "2026-12-30",
+      "throwFrom": "A백사이트",
+      "plantAt": "A궁포",
+      "mapRoute": [
+        488,
+        181,
+        398,
+        319
+      ],
+      "estimated": true,
+      "shot": {
+        "charge": 2,
+        "bounces": 2
+      },
+      "shockRadius": 20
+    },
+    {
       "id": "abyss-def-b-recon-01",
       "kind": "recon",
       "map": "어비스",
@@ -2141,6 +2167,69 @@
         22.5,
         211
       ]
+    },
+    {
+      "id": "abyss-def-b-molly-01",
+      "kind": "molly",
+      "map": "어비스",
+      "side": "def",
+      "site": "B",
+      "title": "B사이트에서 B메인 궁포 각불",
+      "region": "B사이트에서 B메인 궁포 각불",
+      "filename": "B사이트에서 B메인 궁포 각불.mp4",
+      "video": "각불영상파일/어비스_각불/수비/B사이트/B사이트에서 B메인 궁포 각불.mp4",
+      "addedAt": "2026-12-30",
+      "throwFrom": "B사이트",
+      "plantAt": "B메인 궁포",
+      "mapRoute": [
+        112,
+        170,
+        62,
+        314
+      ],
+      "estimated": true
+    },
+    {
+      "id": "abyss-def-b-molly-02",
+      "kind": "molly",
+      "map": "어비스",
+      "side": "def",
+      "site": "B",
+      "title": "B사이트에서 B메인 박스 옆 각불",
+      "region": "B사이트에서 B메인 박스 옆 각불",
+      "filename": "B사이트에서 B메인 박스 옆각불.mp4",
+      "video": "각불영상파일/어비스_각불/수비/B사이트/B사이트에서 B메인 박스 옆각불.mp4",
+      "addedAt": "2026-12-30",
+      "throwFrom": "B사이트",
+      "plantAt": "B메인 박스 옆",
+      "mapRoute": [
+        112,
+        170,
+        21,
+        315
+      ],
+      "estimated": true
+    },
+    {
+      "id": "abyss-def-b-molly-03",
+      "kind": "molly",
+      "map": "어비스",
+      "side": "def",
+      "site": "B",
+      "title": "B사이트에서 윈도우 각불",
+      "region": "B사이트에서 윈도우 각불",
+      "filename": "B사이트에서 윈도우 각불.mp4",
+      "video": "각불영상파일/어비스_각불/수비/B사이트/B사이트에서 윈도우 각불.mp4",
+      "addedAt": "2026-12-30",
+      "throwFrom": "B사이트",
+      "plantAt": "윈도우",
+      "mapRoute": [
+        112,
+        170,
+        55,
+        338
+      ],
+      "estimated": true
     }
   ]
 }
