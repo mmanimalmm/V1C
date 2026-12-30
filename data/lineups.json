@@ -1494,6 +1494,32 @@
       "shockRadius": 20
     },
     {
+      "id": "abyss-def-a-shock-02",
+      "kind": "recon",
+      "map": "어비스",
+      "side": "def",
+      "site": "A",
+      "title": "A백사이트에서 A사이트 설치 방해 충격화살",
+      "region": "A백사이트에서 A사이트 설치 방해 충격화살",
+      "filename": "A 백사이트에서 A 설치 방해 충격화살 ( 1바운스).mp4",
+      "video": "각리콘, 각화살영상파일/어비스_각리콘/수비/A사이트/A 백사이트에서 A 설치 방해 충격화살 ( 1바운스).mp4",
+      "addedAt": "2026-12-30",
+      "throwFrom": "A백사이트(보안실)",
+      "plantAt": "A사이트 설치 지점",
+      "mapRoute": [
+        457,
+        121,
+        451,
+        202
+      ],
+      "estimated": true,
+      "shot": {
+        "charge": "full",
+        "bounces": 1
+      },
+      "shockRadius": 20
+    },
+    {
       "id": "abyss-def-b-recon-01",
       "kind": "recon",
       "map": "어비스",
