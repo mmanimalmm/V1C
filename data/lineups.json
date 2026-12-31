@@ -2471,6 +2471,72 @@
       ],
       "estimated": true,
       "note": "아치 위 보라색 창과 오른쪽 천장이 만나는 모서리를 기준으로 조준하세요."
+    },
+    {
+      "id": "corrode-atk-a-molly-08",
+      "kind": "molly",
+      "map": "코로드",
+      "side": "atk",
+      "site": "A",
+      "title": "미드 창문에서 A사이트 박스",
+      "region": "미드 창문에서 A사이트 박스",
+      "filename": "미드에서 박스.mp4",
+      "video": "각불영상파일/코로드_각불/A사이트/미드에서 박스.mp4",
+      "addedAt": "2026-12-31",
+      "throwFrom": "미드 창문",
+      "plantAt": "A사이트 박스",
+      "mapRoute": [
+        282,
+        158,
+        391,
+        185
+      ],
+      "estimated": true,
+      "note": "바닥의 글자로 발 위치를 맞춘 뒤, 창문 위 가로보 아래쪽에서 세로 기둥 왼편의 틈으로 발사하세요."
+    },
+    {
+      "id": "corrode-atk-b-molly-09",
+      "kind": "molly",
+      "map": "코로드",
+      "side": "atk",
+      "site": "B",
+      "title": "B아치에서 B사이트 구석설",
+      "region": "B아치에서 B사이트 구석설",
+      "filename": "B아치에서 사이트 구석설.mp4",
+      "video": "각불영상파일/코로드_각불/B사이트/B아치에서 사이트 구석설.mp4",
+      "addedAt": "2026-12-31",
+      "throwFrom": "B아치",
+      "plantAt": "B사이트 구석설",
+      "mapRoute": [
+        114,
+        94,
+        102,
+        218
+      ],
+      "estimated": true,
+      "note": "맞은편 발코니 난간 모서리로 위치를 맞춘 뒤, 오른쪽 벽의 조명 위쪽 가장자리 왼편으로 발사하세요."
+    },
+    {
+      "id": "corrode-atk-b-molly-10",
+      "kind": "molly",
+      "map": "코로드",
+      "side": "atk",
+      "site": "B",
+      "title": "B헤븐에서 B사이트 구석설",
+      "region": "B헤븐에서 B사이트 구석설",
+      "filename": "헤븐에서 사이트 구석설.mp4",
+      "video": "각불영상파일/코로드_각불/B사이트/헤븐에서 사이트 구석설.mp4",
+      "addedAt": "2026-12-31",
+      "throwFrom": "B헤븐",
+      "plantAt": "B사이트 구석설",
+      "mapRoute": [
+        151,
+        141,
+        102,
+        218
+      ],
+      "estimated": true,
+      "note": "헤븐 안쪽에서 출입구 너머 파란 지붕의 처마 아래, 나뭇가지 위쪽 벽을 조준하세요."
     }
   ]
 }
