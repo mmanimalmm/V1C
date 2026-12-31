@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "lineups": [
     {
       "id": "bind-a-molly-01",
@@ -2264,6 +2264,213 @@
         338
       ],
       "estimated": true
+    },
+    {
+      "id": "corrode-atk-a-fade-courtyard-box",
+      "kind": "ghost",
+      "map": "코로드",
+      "side": "atk",
+      "site": "A",
+      "title": "A로비 박스에서 A안뜰 귀체",
+      "region": "A로비 박스에서 A안뜰 귀체",
+      "filename": "A로비 박스에서 A 안뜰 귀체( w + 점프 ).mp4",
+      "video": "각귀체영상파일/코로드/공격/A사이트/A로비 박스에서 A 안뜰 귀체( w + 점프 ).mp4",
+      "addedAt": "2026-12-31",
+      "throwFrom": "A로비 박스",
+      "plantAt": "A안뜰",
+      "mapRoute": [
+        336,
+        335,
+        358,
+        251
+      ],
+      "estimated": true,
+      "note": "W로 전진하면서 점프해 귀체를 던지세요.",
+      "scanRadius": 99,
+      "shot": {
+        "jump": true
+      }
+    },
+    {
+      "id": "corrode-atk-b-fade-01",
+      "kind": "ghost",
+      "map": "코로드",
+      "side": "atk",
+      "site": "B",
+      "title": "B로비에서 B사이트 귀체",
+      "region": "B로비에서 B사이트 귀체",
+      "filename": "B로비에서 B사이트 귀체.mp4",
+      "video": "각귀체영상파일/코로드/공격/B사이트/B로비에서 B사이트 귀체.mp4",
+      "addedAt": "2026-12-31",
+      "throwFrom": "B로비",
+      "plantAt": "B사이트",
+      "mapRoute": [
+        169,
+        324,
+        163,
+        237
+      ],
+      "estimated": true,
+      "note": "오른쪽 벽에 붙어 보라색 돔 왼쪽의 하늘을 조준하세요.",
+      "scanRadius": 99
+    },
+    {
+      "id": "corrode-def-b-fade-01",
+      "kind": "ghost",
+      "map": "코로드",
+      "side": "def",
+      "site": "B",
+      "title": "B사이트 지붕에서 B메인 귀체 1",
+      "region": "B사이트 지붕에서 B메인 귀체 1",
+      "filename": "B사이트 지붕에서 B메인 리콘 1.mp4",
+      "video": "각귀체영상파일/코로드/수비/B사이트/B사이트 지붕에서 B메인 리콘 1.mp4",
+      "addedAt": "2026-12-31",
+      "throwFrom": "B사이트 지붕",
+      "plantAt": "B메인",
+      "mapRoute": [
+        135,
+        204,
+        134,
+        286
+      ],
+      "estimated": true,
+      "note": "붉은 담장 위 두 돌출부 사이를 기준으로 조준하세요.",
+      "scanRadius": 99
+    },
+    {
+      "id": "corrode-def-b-fade-02",
+      "kind": "ghost",
+      "map": "코로드",
+      "side": "def",
+      "site": "B",
+      "title": "B사이트 지붕에서 B메인 귀체 2",
+      "region": "B사이트 지붕에서 B메인 귀체 2",
+      "filename": "B사이트 지붕에서 B메인 리콘 2.mp4",
+      "video": "각귀체영상파일/코로드/수비/B사이트/B사이트 지붕에서 B메인 리콘 2.mp4",
+      "addedAt": "2026-12-31",
+      "throwFrom": "B사이트 지붕",
+      "plantAt": "B메인",
+      "mapRoute": [
+        135,
+        204,
+        170,
+        276
+      ],
+      "estimated": true,
+      "note": "왼쪽 지붕과 붉은 담장이 만나는 지점 위를 조준하세요.",
+      "scanRadius": 99
+    },
+    {
+      "id": "corrode-def-b-fade-03",
+      "kind": "ghost",
+      "map": "코로드",
+      "side": "def",
+      "site": "B",
+      "title": "B사이트 지붕에서 B메인 귀체 3",
+      "region": "B사이트 지붕에서 B메인 귀체 3",
+      "filename": "B사이트 지붕에서 B메인 리콘 3.mp4",
+      "video": "각귀체영상파일/코로드/수비/B사이트/B사이트 지붕에서 B메인 리콘 3.mp4",
+      "addedAt": "2026-12-31",
+      "throwFrom": "B사이트 지붕",
+      "plantAt": "B메인",
+      "mapRoute": [
+        135,
+        204,
+        165,
+        247
+      ],
+      "estimated": true,
+      "note": "기울어진 지붕 끝의 보라색 장식 위를 조준하세요.",
+      "scanRadius": 99
+    },
+    {
+      "id": "corrode-def-mid-fade-01",
+      "kind": "ghost",
+      "map": "코로드",
+      "side": "def",
+      "site": "미드",
+      "title": "B메인에서 미드 카운터 귀체",
+      "region": "B메인에서 미드 카운터 귀체",
+      "filename": "B메인에서 미드 카운터 리콘.mp4",
+      "video": "각귀체영상파일/코로드/수비/미드/B메인에서 미드 카운터 리콘.mp4",
+      "addedAt": "2026-12-31",
+      "throwFrom": "B메인",
+      "plantAt": "미드",
+      "mapRoute": [
+        143,
+        269,
+        224,
+        268
+      ],
+      "estimated": true,
+      "note": "정면 건물의 지붕 위에 튀어나온 작은 창을 기준으로 조준하세요.",
+      "scanRadius": 99
+    },
+    {
+      "id": "corrode-atk-a-molly-01",
+      "kind": "molly",
+      "map": "코로드",
+      "side": "atk",
+      "site": "A",
+      "title": "A메인에서 A사이트 박스 1",
+      "region": "A메인에서 A사이트 박스 1",
+      "filename": "A메인에서 박스.mp4",
+      "video": "각불영상파일/코로드_각불/A사이트/A메인에서 박스.mp4",
+      "addedAt": "2026-12-31",
+      "throwFrom": "A메인",
+      "plantAt": "A사이트 박스",
+      "mapRoute": [
+        402,
+        315,
+        391,
+        185
+      ],
+      "estimated": true,
+      "note": "크레인 왼쪽의 구름과 아래쪽 보라색 구조물을 기준으로 조준하세요."
+    },
+    {
+      "id": "corrode-atk-a-molly-02",
+      "kind": "molly",
+      "map": "코로드",
+      "side": "atk",
+      "site": "A",
+      "title": "A메인에서 A사이트 박스 2",
+      "region": "A메인에서 A사이트 박스 2",
+      "filename": "A메인에서 박스2.mp4",
+      "video": "각불영상파일/코로드_각불/A사이트/A메인에서 박스2.mp4",
+      "addedAt": "2026-12-31",
+      "throwFrom": "A메인",
+      "plantAt": "A사이트 박스",
+      "mapRoute": [
+        396,
+        310,
+        391,
+        185
+      ],
+      "estimated": true,
+      "note": "보라색 구조물 두 개가 화면 아래에 보이도록 맞춘 뒤 크레인 왼쪽을 조준하세요."
+    },
+    {
+      "id": "corrode-atk-a-molly-03",
+      "kind": "molly",
+      "map": "코로드",
+      "side": "atk",
+      "site": "A",
+      "title": "A크레인에서 A사이트 박스",
+      "region": "A크레인에서 A사이트 박스",
+      "filename": "A크레인에서 박스.mp4",
+      "video": "각불영상파일/코로드_각불/A사이트/A크레인에서 박스.mp4",
+      "addedAt": "2026-12-31",
+      "throwFrom": "A크레인",
+      "plantAt": "A사이트 박스",
+      "mapRoute": [
+        380,
+        144,
+        391,
+        185
+      ],
+      "estimated": true,
+      "note": "아치 위 보라색 창과 오른쪽 천장이 만나는 모서리를 기준으로 조준하세요."
     }
   ]
 }
